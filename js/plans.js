@@ -637,3 +637,80 @@
 
   render();
 })();
+
+/* ==========================================================================
+   Мини-шапка каталога на телефоне: когда панель с комнатностью и «Фильтрами»
+   уезжает вверх, под шапкой сайта выезжает её компактная копия и держится,
+   пока на экране карточки квартир. Кнопки копии нажимают оригинальные —
+   логика фильтров одна, состояние синхронизируется само.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var plans = document.getElementById('flats');
+  if (!plans) return;
+  var bar = plans.querySelector('.results__bar');
+  var cards = plans.querySelector('[data-cards]');
+  var quick = [].slice.call(plans.querySelectorAll('.chips--quick .chip'));
+  var openBtn = plans.querySelector('[data-open-filters]');
+  var badge = plans.querySelector('[data-filters-badge]');
+  if (!bar || !cards || !quick.length || !openBtn) return;
+  var mq = window.matchMedia('(max-width: 1023.98px)');
+  var header = document.querySelector('.site-header');
+
+  var mini = document.createElement('div');
+  mini.className = 'pl-mini';
+  mini.setAttribute('aria-hidden', 'true');
+  mini.innerHTML = '<div class="pl-mini__chips">' + quick.map(function (c, i) {
+    return '<button type="button" class="pl-mini__chip" tabindex="-1" data-i="' + i + '" aria-pressed="' + c.getAttribute('aria-pressed') + '">' + c.textContent + '</button>';
+  }).join('') + '</div>' +
+    '<button type="button" class="pl-mini__btn" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="pl-mini__txt">Фильтры</span><span class="pl-mini__badge" hidden></span></button>';
+  document.body.appendChild(mini);
+  var mChips = [].slice.call(mini.querySelectorAll('.pl-mini__chip'));
+  var mBadge = mini.querySelector('.pl-mini__badge');
+
+  mini.addEventListener('click', function (e) {
+    var c = e.target.closest('.pl-mini__chip');
+    if (c) {
+      quick[+c.getAttribute('data-i')].click();
+      // список стал короче или длиннее — возвращаем к началу каталога: панель фильтров, счётчик и первые карточки
+      requestAnimationFrame(function () {
+        var top = (header ? header.getBoundingClientRect().bottom : 0) + 12;
+        var y = bar.getBoundingClientRect().top + window.pageYOffset - top;
+        if (window.pageYOffset > y) window.scrollTo({ top: y, behavior: 'smooth' });
+        kick();
+      });
+      return;
+    }
+    if (e.target.closest('.pl-mini__btn')) openBtn.click();
+  });
+
+  function sync() {
+    quick.forEach(function (c, i) { mChips[i].setAttribute('aria-pressed', c.getAttribute('aria-pressed')); });
+    if (badge) { mBadge.hidden = badge.hidden; mBadge.textContent = badge.textContent; }
+  }
+  var mo = new MutationObserver(sync);
+  quick.forEach(function (c) { mo.observe(c, { attributes: true, attributeFilter: ['aria-pressed'] }); });
+  if (badge) mo.observe(badge, { attributes: true, childList: true, characterData: true, subtree: true });
+
+  var on = false, raf = 0;
+  function check() {
+    raf = 0;
+    var top = header ? header.getBoundingClientRect().bottom : 0;
+    var want = false;
+    if (mq.matches && !document.documentElement.classList.contains('is-locked')) {
+      var b = bar.getBoundingClientRect(), c = cards.getBoundingClientRect();
+      want = b.bottom < top && c.bottom > top + 160;      // панель ушла вверх, а карточки ещё на экране
+    }
+    if (want !== on) {
+      on = want;
+      if (on) mini.style.setProperty('--pl-mini-top', Math.round(top) + 'px');
+      mini.classList.toggle('is-on', on);
+      mini.setAttribute('aria-hidden', on ? 'false' : 'true');
+      mChips.concat(mini.querySelector('.pl-mini__btn')).forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+    }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(check); }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  sync(); kick();
+})();

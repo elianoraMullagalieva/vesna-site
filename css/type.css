@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Типографика по стилям Figma («Недвижка итог», Text styles)
+   Каждый размер: минимум (телефон 390) → размер из макета (1920) → максимум (2560+).
+   clamp(min, rem + vw, max) — rem-часть реагирует на масштаб страницы (правило Notion),
+   round(…, 1px) — только целые пиксели. Семейство: Onest (текст), Geologica (цифры, декор).
+   ========================================================================== */
+:root {
+  --t-display: round(nearest, clamp(7.5rem, 3.0392rem + 18.3007vw, 32.3125rem), 1px);   /* 120 → 400 → 517: Парк, Бассейн, Карта — декоративные слова */
+  --t-num-xl: round(nearest, clamp(2.75rem, 2.1765rem + 2.3529vw, 5.9375rem), 1px);   /* 44 → 80 → 95: «122» — счётчик квартир */
+  --t-h2: round(nearest, clamp(2rem, max(1.6286rem + 1.5238vw, -0.9375rem + 4.375vw), 5.5rem), 1px);   /* 32 → 48 (1440) → 69 (1920, стиль H2 из макета) → 88 max: H2 — заголовок блока */
+  --t-num: round(nearest, clamp(1.875rem, 1.6838rem + 0.7843vw, 2.9375rem), 1px);   /* 30 → 42 → 47: Цифра — площадь в карточке */
+  --t-h3: round(nearest, clamp(1.625rem, 1.4338rem + 0.7843vw, 2.6875rem), 1px);   /* 26 → 38 → 43: H3 — подзаголовок, крупные цифры */
+  --t-num-s: round(nearest, clamp(1.5rem, 1.3885rem + 0.4575vw, 2.125rem), 1px);   /* 24 → 31 → 34: цифры «от — до» в фильтрах */
+  --t-h4: round(nearest, clamp(1.25rem, 1.1703rem + 0.3268vw, 1.6875rem), 1px);   /* 20 → 25 → 27: H4 — название карточки */
+  --t-m: round(nearest, clamp(1rem, 0.9363rem + 0.2614vw, 1.375rem), 1px);   /* 16 → 20 → 22: Text M — вводный текст, цена */
+  --t-s: round(nearest, clamp(0.875rem, 0.8431rem + 0.1307vw, 1.0625rem), 1px);   /* 14 → 16 → 17: Text S — описание, кнопки, подписи */
+  --t-cap: round(nearest, clamp(0.75rem, 0.7181rem + 0.1307vw, 0.9375rem), 1px);   /* 12 → 14 → 15: Caption — плашки, мелкие подписи */
+}
+@supports not (width: round(nearest, 1px, 1px)) {
+  :root {
+    --t-display: clamp(7.5rem, 3.0392rem + 18.3007vw, 32.3125rem);
+    --t-num-xl: clamp(2.75rem, 2.1765rem + 2.3529vw, 5.9375rem);
+    --t-h2: clamp(2rem, max(1.6286rem + 1.5238vw, -0.9375rem + 4.375vw), 5.5rem);
+    --t-num: clamp(1.875rem, 1.6838rem + 0.7843vw, 2.9375rem);
+    --t-h3: clamp(1.625rem, 1.4338rem + 0.7843vw, 2.6875rem);
+    --t-num-s: clamp(1.5rem, 1.3885rem + 0.4575vw, 2.125rem);
+    --t-h4: clamp(1.25rem, 1.1703rem + 0.3268vw, 1.6875rem);
+    --t-m: clamp(1rem, 0.9363rem + 0.2614vw, 1.375rem);
+    --t-s: clamp(0.875rem, 0.8431rem + 0.1307vw, 1.0625rem);
+    --t-cap: clamp(0.75rem, 0.7181rem + 0.1307vw, 0.9375rem);
+  }
+}
+
+.t-display { font-family: var(--font-display); font-weight: var(--w-title); font-size: var(--t-display); line-height: 1; letter-spacing: -0.04em; }
+.t-num-xl { font-family: var(--font-display); font-weight: 200; font-size: var(--t-num-xl); line-height: 1; letter-spacing: -0.02em; }
+.t-h2 { font-family: var(--font); font-weight: 300; font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.03em; }
+.t-num { font-family: var(--font-display); font-weight: 200; font-size: var(--t-num); line-height: 1.1; letter-spacing: 0; }
+.t-h3 { font-family: var(--font); font-weight: 300; font-size: var(--t-h3); line-height: 0.92; letter-spacing: -0.04em; }
+.t-num-s { font-family: var(--font-display); font-weight: 200; font-size: var(--t-num-s); line-height: 1; letter-spacing: -0.02em; }
+.t-h4 { font-family: var(--font); font-weight: 400; font-size: var(--t-h4); line-height: 1.2; letter-spacing: -0.01em; }
+.t-m { font-family: var(--font); font-weight: 300; font-size: var(--t-m); line-height: 1.17; letter-spacing: -0.01em; }
+.t-s { font-family: var(--font); font-weight: 300; font-size: var(--t-s); line-height: 1.2; letter-spacing: 0; }
+.t-cap { font-family: var(--font); font-weight: 300; font-size: var(--t-cap); line-height: 1.17; letter-spacing: 0; }

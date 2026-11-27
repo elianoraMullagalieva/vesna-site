@@ -1,0 +1,501 @@
+/* ==========================================================================
+   Блоки 3–6: появления, печать текста, счётчики, интерактивная карта
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  if (!reduce && 'IntersectionObserver' in window) root.classList.add('js-anim');
+
+  /* ---------- Печатная машинка: буквы уже на месте (прозрачные), проявляются по одной ---------- */
+  function prepareType(el) {
+    var out = document.createDocumentFragment();
+    [].slice.call(el.childNodes).forEach(function (node) {
+      if (node.nodeType === 3) {
+        node.textContent.split('').forEach(function (c) {
+          var s = document.createElement('span');
+          s.className = 'ch';
+          s.setAttribute('aria-hidden', 'true');
+          s.textContent = c;
+          out.appendChild(s);
+        });
+      } else {
+        out.appendChild(node.cloneNode(true));   // <br>
+      }
+    });
+    el.textContent = '';
+    el.appendChild(out);
+    var caret = document.createElement('span');
+    caret.className = 'caret';
+    caret.setAttribute('aria-hidden', 'true');
+    el.appendChild(caret);
+  }
+  function runType(el) {
+    var chars = el.querySelectorAll('.ch');
+    var caret = el.querySelector('.caret');
+    var i = 0;
+    (function step() {
+      if (i >= chars.length) { el.classList.add('is-done'); return; }
+      chars[i].classList.add('is-on');
+      chars[i].after(caret);
+      var c = chars[i].textContent;
+      i++;
+      setTimeout(step, c === ' ' ? 90 : 38 + Math.random() * 34);
+    })();
+  }
+
+  /* ---------- Счётчики от 0 до значения ---------- */
+  function runCount(el) {
+    var to = parseFloat(el.getAttribute('data-count'));
+    var dur = 1400 + Math.min(to, 150) * 4;
+    var t0 = null;
+    el.style.display = 'inline-block';
+    var fmt = function (v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+    el.style.minWidth = '';
+    el.textContent = fmt(to);
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';   // место под итоговое число занято сразу
+    el.textContent = '0';
+    requestAnimationFrame(function frame(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(frame);
+    });
+  }
+
+  /* ---------- Строки заголовков: каждая строка в своей маске ---------- */
+  function splitLines(el) {
+    if (!el.dataset.text) el.dataset.text = el.innerHTML;
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    el.innerHTML = el.dataset.text;
+    // слова в span, <br> — принудительный перенос
+    var tokens = [];
+    [].slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(function (w) { if (w) tokens.push(w); });
+      else if (n.nodeName === 'BR') { if (getComputedStyle(n).display !== 'none') tokens.push('\n'); }
+      else tokens.push(n.textContent);
+    });
+    el.textContent = '';
+    var spans = [];
+    tokens.forEach(function (t) {
+      if (t === '\n') { spans.push('\n'); return; }
+      var sp = document.createElement('span');
+      sp.textContent = t.replace(/ /g, ' ');
+      el.appendChild(sp); spans.push(sp);
+    });
+    // группируем по строкам
+    var lines = [], cur = [], top = null;
+    spans.forEach(function (sp) {
+      if (sp === '\n') { if (cur.length) lines.push(cur); cur = []; top = null; return; }
+      var t = sp.offsetTop;
+      if (top !== null && t > top + 2 && cur.length) { lines.push(cur); cur = []; }
+      top = t; cur.push(sp);
+    });
+    if (cur.length) lines.push(cur);
+    el.textContent = '';
+    lines.forEach(function (ws, k) {
+      var ln = document.createElement('span'); ln.className = 'ln'; ln.setAttribute('aria-hidden', 'true');
+      var inner = document.createElement('span'); inner.className = 'ln__i'; inner.style.setProperty('--li', k);
+      inner.textContent = ws.map(function (w) { return w.textContent; }).join('').trim();
+      ln.appendChild(inner); el.appendChild(ln);
+    });
+  }
+  var lineEls = [].slice.call(document.querySelectorAll('[data-lines]'));
+  function splitAll() { lineEls.forEach(splitLines); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(splitAll); else splitAll();
+  splitAll();
+  var rsT;
+  window.addEventListener('resize', function () { clearTimeout(rsT); rsT = setTimeout(splitAll, 200); });
+  if ('ResizeObserver' in window) {
+    var widths = new WeakMap();
+    var ro = new ResizeObserver(function (list) {
+      list.forEach(function (en) {
+        var w = Math.round(en.contentRect.width);
+        if (widths.get(en.target) !== w) { widths.set(en.target, w); splitLines(en.target); }
+      });
+    });
+    lineEls.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* ---------- Партитура: секция входит в кадр — всё внутри играет по своим вступлениям ---------- */
+  var typeEls = [].slice.call(document.querySelectorAll('[data-type]'));
+  var countEls = [].slice.call(document.querySelectorAll('[data-count]'));
+  var seqEls = [].slice.call(document.querySelectorAll('[data-seq]'));
+  var wordEls = [].slice.call(document.querySelectorAll('.bigword')).filter(function (w) { return !w.closest('[data-reel]'); });   // в закреплённой сцене словами управляет js/reel.js
+
+  if (root.classList.contains('js-anim')) {
+    typeEls.forEach(prepareType);
+    countEls.forEach(function (el) { el.textContent = '0'; });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        // высокий блок (на телефоне) может так и не показаться на 30% — тогда хватит трети экрана
+        if (en.intersectionRatio < 0.3 && en.intersectionRect.height < innerHeight * 0.15) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add('is-in');
+        if (el.hasAttribute('data-seq')) {
+          el.querySelectorAll('[data-type]').forEach(function (t) { setTimeout(function () { runType(t); }, 350); });
+          el.querySelectorAll('[data-count]').forEach(function (c) {
+            var inPool = el.classList.contains('pool') || el.classList.contains('frame');
+            setTimeout(function () { runCount(c); }, inPool ? 450 : 1650);
+          });
+          if (el.classList.contains('map')) setTimeout(function () { el.classList.add('is-pins'); }, 1000 + 8 * 90 + 700);
+          // планировки: число квартир досчитывается от нуля, после входа фильтры работают без задержек
+          if (el.id === 'flats') {
+            var num = el.querySelector('[data-count-flats]');
+            var to = num ? parseInt(num.textContent, 10) : 0;
+            if (num && to > 0) setTimeout(function () {
+              var t0 = null, from = 0, cur = parseInt(num.textContent, 10) || to;
+              (function step(t) {
+                if (t0 === null) t0 = t;
+                var p = Math.min((t - t0) / 1100, 1), e = 1 - Math.pow(1 - p, 4);
+                var live = parseInt(num.dataset.final || cur, 10);
+                num.textContent = Math.round(from + (live - from) * e);
+                if (p < 1) requestAnimationFrame(step);
+              })(performance.now());
+            }, 380);
+            setTimeout(function () { el.classList.add('is-settled'); }, 2600);
+          }
+        }
+      });
+    }, { threshold: [0, 0.03, 0.06, 0.1, 0.15, 0.2, 0.3], rootMargin: '0px' });
+
+    seqEls.concat(wordEls).forEach(function (el) { io.observe(el); });
+  } else {
+    seqEls.forEach(function (el) { el.classList.add('is-in', 'is-pins'); });
+  }
+
+  /* ==========================================================================
+     Кинопереходы: прогресс скролла → CSS-переменные
+     ========================================================================== */
+  var FX = ['color', 'window'];
+  var store = {
+    get: function () { try { return JSON.parse(localStorage.getItem('vesna-fx')); } catch (e) { return null; } },
+    set: function (v) { try { localStorage.setItem('vesna-fx', JSON.stringify(v)); } catch (e) {} }
+  };
+  var fxState = { color: true, window: true, words: true, shutter: true, grid: false };
+  // эффекты выбраны: тестовая панель убрана, всё нужное всегда включено (старые настройки из панели не читаем)
+  try { localStorage.removeItem('vesna-fx'); } catch (e) {}
+  if (reduce) FX.forEach(function (k) { fxState[k] = false; });
+  function applyFx() {
+    FX.forEach(function (k) { root.classList.toggle('fx-' + k, !!fxState[k]); });
+    root.classList.toggle('show-grid', !!fxState.grid);
+    measure(); tick();
+  }
+
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var hex = function (h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); };
+  var pageBg = document.querySelector('.page-bg');
+  var bgSecs = [].slice.call(document.querySelectorAll('[data-bg]')).map(function (el) { return { el: el, c: hex(el.dataset.bg) }; });
+  var secMap = document.querySelector('.map'), secPark = document.querySelector('.park'), secPool = document.querySelector('.pool');
+  var infraHero = document.querySelector('.infra__hero');
+  var mapView = document.querySelector('.map__viewport');
+  var vh = innerHeight;
+
+  // прилипающие блоки: прилипают, когда их низ доходит до низа экрана
+  function measure() {
+    vh = innerHeight;
+    [secMap, secPark].forEach(function (s) { if (s) s.style.setProperty('--stick', Math.min(0, vh - s.offsetHeight) + 'px'); });
+  }
+
+  function enterOf(el) {           // 0 — верх блока у низа экрана, 1 — верх блока у верха экрана
+    var r = el.getBoundingClientRect();
+    return clamp((vh - r.top) / vh);
+  }
+  function wordProgress(sec) {     // слово внизу блока выезжает, пока низ блока входит в кадр
+    var r = sec.getBoundingClientRect();     // готово, когда блок встал в кадр (затвор доводит его верх к верху экрана)
+    return clamp(Math.max((vh + vh * 0.25 - r.bottom) / (vh * 0.55), (vh * 0.7 - r.top) / (vh * 0.62)));
+  }
+
+  var heroSec = document.querySelector('.hero'), heroStage = document.querySelector('.hero__stage');
+  var ticking = false;
+  // сначала все замеры, потом все записи — иначе браузер пересчитывает раскладку несколько раз за кадр
+  var lastBg = '', lastW = '', lastGone = null;
+  function tick() {
+    ticking = false;
+    var heroBottom = heroSec ? heroSec.getBoundingClientRect().bottom : 1;
+    var tops = bgSecs.map(function (s) { return s.el.getBoundingClientRect().top; });
+    var mapEnter = secMap && mapView ? enterOf(secMap) : 0;
+
+    var gone = heroBottom < -40;
+    if (gone !== lastGone) { lastGone = gone; root.classList.toggle('hero-gone', gone); }
+    if (pageBg && bgSecs.length) {
+      var c = [57, 55, 47];
+      bgSecs.forEach(function (s, k) {
+        var t = clamp((vh * 0.8 - tops[k]) / (vh * 0.6));
+        if (t > 0) c = c.map(function (v, i) { return v + (s.c[i] - v) * ease(t); });
+      });
+      var bgv = 'rgb(' + c.map(Math.round).join(',') + ')';
+      if (bgv !== lastBg) { lastBg = bgv; pageBg.style.setProperty('--page-bg', bgv); }
+    }
+    if (secMap && mapView) {
+      var wv = (1 - ease(clamp(mapEnter / 0.9))).toFixed(3);
+      if (wv !== lastW) { lastW = wv; mapView.style.setProperty('--w', wv); }
+    }
+  }
+  var closeCard = null;
+  var shutterSecs = [].slice.call(document.querySelectorAll('[data-shutter]'));
+  var shutter = document.querySelector('.shutter');
+  var shutterBusy = false;
+  function fireShutter(sec) {
+    if (!shutter || shutterBusy || reduce) return;
+    shutterBusy = true;
+    shutter.classList.add('is-closed');
+    setTimeout(function () {
+      shutter.classList.remove('is-closed');
+      shutter.classList.remove('is-flash'); shutter.offsetWidth; shutter.classList.add('is-flash');
+      sec.classList.remove('is-exposed'); sec.offsetWidth; sec.classList.add('is-exposed');
+      setTimeout(function () { shutterBusy = false; }, 420);
+      setTimeout(function () { sec.classList.remove('is-exposed'); shutter.classList.remove('is-flash'); }, 1200);
+    }, 230);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); });
+
+  // панель переключения
+  var panel = document.querySelector('[data-fx-panel]');
+  if (panel) {
+    var tgl = panel.querySelector('[data-fx-toggle]'), body = panel.querySelector('.fx-panel__body');
+    tgl.addEventListener('click', function () {
+      var open = body.hidden; body.hidden = !open; tgl.setAttribute('aria-expanded', String(open));
+    });
+    panel.querySelectorAll('[data-fx]').forEach(function (cb) {
+      cb.checked = !!fxState[cb.dataset.fx];
+      cb.addEventListener('change', function () { fxState[cb.dataset.fx] = cb.checked; applyFx(); });
+    });
+    var gcb = panel.querySelector('[data-fx-grid]');
+    gcb.checked = !!fxState.grid;
+    gcb.addEventListener('change', function () { fxState.grid = gcb.checked; applyFx(); });
+    panel.querySelectorAll('[data-fx-all]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.dataset.fxAll === '1';
+        FX.forEach(function (k) { fxState[k] = on; });
+        panel.querySelectorAll('[data-fx]').forEach(function (cb) { cb.checked = on; });
+        applyFx();
+      });
+    });
+  }
+  applyFx();
+  window.addEventListener('load', function () { measure(); tick(); });
+
+  /* ==========================================================================
+     Интерактивная карта
+     ========================================================================== */
+  var map = document.querySelector('[data-map]');
+  if (!map) return;
+
+  var IMG = 'assets/img/blocks/';
+  // порядок = порядок точек и листания стрелками (по схеме квартала)
+  var PLACES = [
+    { title: 'Детский сад',      text: 'Садик на 120 мест прямо во дворе: от подъезда 1–3 минуты, без выхода за территорию.', img: 'kindergarten-1000.webp?v=1' },
+    { title: 'Детская площадка', text: 'Большой игровой городок в центре двора: горки, канатный комплекс, качели и карусели.', img: 'playground.webp' },
+    { title: 'Школа',            text: '5 минут пешком. Ребёнок доходит сам — без машины и без переходов через шоссе.', img: 'school-1000.webp?v=1' },
+    { title: 'Площадка для малышей', text: 'Отдельная площадка для самых маленьких: песочница, качели и домики — подальше от активных игр.', img: 'playground-small.webp?v=1' },
+    { title: 'Поликлиника',      text: 'Детское отделение в 6 минутах пешком. Взрослая поликлиника — в соседнем квартале.', img: 'clinic-1000.webp?v=1' },
+    { title: 'Корпус 1',         text: 'Корпус у леса: окна на сосны и тихий двор, на крышах — озеленённые террасы.', img: 'korpus-1.webp?v=2' },
+    { title: 'Корпус 2',         text: 'Центральный и самый высокий корпус: лобби с ресепшеном, бассейн на 30 этаже.', img: 'korpus-2.webp?v=2' },
+    { title: 'Корпус 3',         text: 'Рядом со школой и спортплощадкой, выход прямо к детской площадке.', img: 'korpus-3.webp?v=2' }
+  ];
+
+  var viewport = map.querySelector('[data-map-viewport]');
+  var pins = [].slice.call(map.querySelectorAll('.map__pin'));
+  var card = map.querySelector('[data-map-card]');
+  var cImg = card.querySelector('[data-mc-img]');
+  var cTitle = card.querySelector('[data-mc-title]');
+  var cText = card.querySelector('[data-mc-text]');
+  var cCount = card.querySelector('[data-mc-count]');
+  var current = -1;
+  var lastPin = null;
+  var desktop = window.matchMedia('(min-width: 1024px)');
+
+  pins.forEach(function (p, i) { p.style.setProperty('--n', i); p.setAttribute('aria-expanded', 'false'); });
+
+  function fill(i) {
+    var d = PLACES[i];
+    cImg.src = IMG + d.img;
+    cImg.alt = d.title;
+    cTitle.textContent = d.title;
+    cText.textContent = d.text;
+    cCount.textContent = (i + 1) + '/' + PLACES.length;
+  }
+
+  // карточка рядом с точкой: справа, если влезает, иначе слева; по вертикали — по центру точки
+  function place(i) {
+    if (!desktop.matches) { card.style.left = card.style.top = ''; return; }
+    var m = map.getBoundingClientRect();
+    var p = pins[i].getBoundingClientRect();
+    var w = card.offsetWidth, h = card.offsetHeight;
+    var gap = 20, pad = 16;
+    var px = p.left + p.width / 2 - m.left, py = p.top + p.height / 2 - m.top;
+    var left = px + p.width / 2 + gap;
+    var side = 'right';
+    if (left + w > m.width - pad) { left = px - p.width / 2 - gap - w; side = 'left'; }
+    left = Math.max(pad, Math.min(left, m.width - w - pad));
+    var head = map.querySelector('.map__head').getBoundingClientRect();
+    var minTop = head.bottom - m.top + pad;          // не залезать на заголовок
+    var top = Math.max(minTop, Math.min(py - h / 2, m.height - h - pad));
+    card.style.left = Math.round(left) + 'px';
+    card.style.top = Math.round(top) + 'px';
+    card.style.setProperty('--ox', side === 'right' ? '0%' : '100%');
+    card.style.setProperty('--oy', Math.round(py - top) + 'px');
+  }
+
+  // на телефоне карта прокручивается вбок — подвести точку к центру
+  function bringIntoView(i) {
+    if (desktop.matches) return;
+    var p = pins[i];
+    var x = p.offsetLeft - viewport.clientWidth / 2;
+    viewport.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' });
+    // карточка лежит внизу экрана — карта приподнимается, чтобы выбранная точка была над ней
+    requestAnimationFrame(function () {
+      var cardTop = card.hidden ? innerHeight * 0.55 : card.getBoundingClientRect().top;
+      var shift = parseFloat(viewport.dataset.lift || 0);
+      var pinY = p.getBoundingClientRect().top + p.offsetHeight / 2 + shift;
+      var lift = Math.max(0, Math.round(pinY - (cardTop - 48)));
+      viewport.dataset.lift = lift;
+      viewport.style.transform = lift ? 'translateY(' + -lift + 'px)' : '';
+    });
+  }
+  function dropMap() { viewport.dataset.lift = 0; viewport.style.transform = ''; }
+
+  function setActive(i) {
+    pins.forEach(function (p, k) {
+      p.classList.toggle('is-active', k === i);
+      p.setAttribute('aria-expanded', k === i ? 'true' : 'false');
+    });
+  }
+
+  function open(i, fromPin) {
+    i = (i + PLACES.length) % PLACES.length;
+    if (fromPin) lastPin = fromPin;
+    var wasOpen = current !== -1;
+    current = i;
+    setActive(i);
+    map.classList.add('has-open');
+    bringIntoView(i);
+
+    if (!wasOpen) {
+      fill(i);
+      card.hidden = false;
+      card.style.transition = 'none';         // первая позиция — без «пролёта»
+      place(i);
+      card.offsetWidth;
+      card.style.transition = '';
+      requestAnimationFrame(function () { card.classList.add('is-open'); });
+      return;
+    }
+    // переключение: текст гаснет, карточка переезжает к новой точке, текст проявляется
+    card.classList.add('is-switching');
+    setTimeout(function () {
+      fill(i);
+      place(i);
+      var done = function () { card.classList.remove('is-switching'); };
+      if (cImg.complete) setTimeout(done, 60); else { cImg.onload = done; setTimeout(done, 400); }
+    }, 180);
+  }
+
+  closeCard = close;
+  function close() {
+    if (current === -1) return;
+    current = -1;
+    setActive(-1);
+    map.classList.remove('has-open');
+    card.classList.remove('is-open');
+    setTimeout(function () { if (current === -1) card.hidden = true; }, 450);
+    dropMap();
+    if (lastPin && card.contains(document.activeElement)) lastPin.focus({ preventScroll: true });
+  }
+
+  pins.forEach(function (p, i) {
+    p.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (current === i) close(); else open(i, p);
+    });
+  });
+  card.querySelector('[data-mc-close]').addEventListener('click', close);
+  card.querySelector('[data-mc-prev]').addEventListener('click', function () { open(current - 1); });
+  card.querySelector('[data-mc-next]').addEventListener('click', function () { open(current + 1); });
+  card.addEventListener('click', function (e) { e.stopPropagation(); });
+
+  // клик мимо карточки и Esc — закрыть; стрелки — листать
+  document.addEventListener('click', function (e) {
+    if (current !== -1 && !card.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (current === -1) return;
+    if (e.key === 'Escape') close();
+    else if (map.contains(document.activeElement)) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); open(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); open(current - 1); }
+    }
+  });
+
+  // свайп по карточке на телефоне: влево/вправо — листать, вниз — закрыть
+  var sx = 0, sy = 0;
+  card.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  card.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) open(current + (dx < 0 ? 1 : -1));
+    else if (dy > 60) close();
+  }, { passive: true });
+
+  window.addEventListener('resize', function () { if (current !== -1) place(current); });
+
+  // телефон: карта стартует с центра квартала
+  function centerViewport() {
+    if (desktop.matches) return;
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) * 0.45;
+  }
+  var mapImg = map.querySelector('.map__img');
+  if (mapImg.complete) centerViewport(); else mapImg.addEventListener('load', centerViewport);
+  centerViewport();
+  desktop.addEventListener && desktop.addEventListener('change', function () { centerViewport(); if (current !== -1) place(current); });
+})();
+
+/* ==========================================================================
+   Инфраструктура: фото в галерее мягко плывут внутри рамок при прокрутке
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var photos = [].slice.call(document.querySelectorAll('.ivb-photo'));
+  if (!photos.length) return;
+  // фото галереи грузим заранее, сразу после первого экрана — к приходу на блок они уже готовы
+  var preload = function () {
+    var mi = document.querySelector('.map__img');            // и фото карты — следующий блок
+    if (mi) { mi.loading = 'eager'; if (mi.decode) mi.decode().catch(function () {}); }
+    photos.forEach(function (ph) {
+      var im = ph.querySelector('img');
+      im.loading = 'eager';
+      if (im.decode) im.decode().catch(function () {});
+    });
+  };
+  if (document.readyState === 'complete') setTimeout(preload, 300);
+  else window.addEventListener('load', function () { setTimeout(preload, 300); });
+  setTimeout(preload, 2500);   // страховка: событие load может ждать кадры ролика
+  var imgs = photos.map(function (ph) { return ph.querySelector('img'); });
+  var ticking = false;
+  function tick() {
+    ticking = false;
+    var vh = innerHeight;
+    var rects = photos.map(function (ph) { return ph.getBoundingClientRect(); });
+    photos.forEach(function (ph, i) {
+      var r = rects[i];
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      // -1 … 1: кадр внизу экрана → вверху; соседние кадры плывут с разной скоростью
+      var p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+      var amp = i % 2 ? 4.2 : 3;
+      var v = (Math.max(-1, Math.min(1, p)) * amp).toFixed(1);
+      if (ph._py !== v) { ph._py = v; imgs[i].style.setProperty('--py', v); }
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  tick();
+})();

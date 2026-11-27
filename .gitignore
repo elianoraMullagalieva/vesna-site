@@ -1,0 +1,17 @@
+# В репозиторий идёт только то, что нужно сайту. Исходники (видео, 4К-картинки, шрифты, бэкапы Figma) остаются локально.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/css/
+!/js/
+!/planirovki/
+/planirovki/index.html
+!/assets/
+/assets/*
+!/assets/img/
+!/assets/frames/
+/assets/frames/*
+!/assets/frames/upscale/
+.DS_Store

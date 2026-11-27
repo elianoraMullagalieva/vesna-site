@@ -866,7 +866,7 @@
   .card:hover { transform: none; box-shadow: none; }
   .plan-ph { margin: 5px 5px 0; }
   .plan-ph--drawn { padding: 26px 2px 2px; border-radius: 10px; }
-  .plan-ph--drawn svg text { display: none; }          /* подписи комнат в миниатюре нечитаемы — чертёж чище без них */
+  .cards .plan-ph--drawn svg text { display: none; }          /* подписи комнат в миниатюре нечитаемы — чертёж чище без них */
   .card__head { top: 10px; left: 10px; right: 10px; justify-content: flex-end; }
   .card__head .tag:not(.tag--warm) { display: none; }  /* одна плашка: сколько квартир */
   .tag { padding: 0.3em 0.65em; font-size: 11px; }

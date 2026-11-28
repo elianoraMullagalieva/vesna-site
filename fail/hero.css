@@ -1,0 +1,821 @@
+/* ==========================================================================
+   Весна — первый экран
+   Опорные макеты: ПК 1920×1141, мобилка 390×940 (Figma).
+   --d  — 1 px ПК-макета по ширине окна (позиции, привязанные к картинке)
+   --ds — 1 px ПК-макета для размеров (шрифты, плашки): часть в rem, часть в vw
+   --m / --ms — то же самое для мобильного макета
+   ========================================================================== */
+
+:root {
+  --white: #fff;
+  --bg: #39372f;
+  --sky: #a4a09a;
+  --sky-zenith: #878695; /* верх дорисованного неба */
+  --arrow: #d2bdaa;
+  --glass-tint: rgba(107, 91, 81, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.3);
+
+  /* Шрифты: Geologica — «Весна» и логотип, Onest — всё остальное.
+     Толщина подобрана под «краску» Helvetica Neue из макета (fonts.html) */
+  --font: 'Onest', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Geologica', 'Helvetica Neue', Arial, sans-serif;
+  --font-fvs: normal;
+  --w-title: 150;     /* Geologica, «Весна» */
+  --w-display: 280;   /* Geologica, логотип */
+  --w-light: 250;     /* Onest Light */
+  --w-regular: 410;   /* Onest Regular */
+  --w-light-sm: 250;
+  --w-regular-sm: 410;
+
+  --p: 0; /* прогресс скролла первого экрана 0…1, ставит hero.js */
+
+  /* 1920 → 1, 1024 → 0.66; rem-часть даёт реакцию на масштаб страницы */
+  --d: calc(100vw / 1920);
+  --ds: calc(0.01696rem + 0.03795vw);
+  /* 390 → 1, 820 → 1.35 */
+  --m: calc(100vw / 390);
+  --ms: calc(0.04266rem + 0.0814vw);
+
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  /* --- Сетка ПК (в px макета 1920) --- */
+  /* Все размеры округляются до целых пикселей: round(nearest, значение, 1px) */
+  --gutter: round(nearest, calc(70 * var(--d)), 1px);     /* поле = направляющие макета X:70 / X:1850 */
+  /* Сетка макета: 5 колонок по 340, промежуток 20, поля 70 (в px 1920) */
+  --col: calc(340 * var(--d));
+  --gap: calc(20 * var(--d));
+  --header-y: round(nearest, calc(78 * var(--d)), 1px);   /* центр строки шапки (было 87 — подняли на 10%) */
+  --col-w: round(nearest, calc(232 * var(--ds)), 1px);    /* правая колонка: «Заказать звонок» и «Три дома…» */
+
+  /* --- Система размеров текста ПК: значение в px макета 1920 → clamp(минимум, рост, максимум), округление до 1px --- */
+  --fs-l:  round(nearest, clamp(0.875rem,  calc(24 * var(--ds)), 2rem), 1px);       /* 24: логотип, телефон, «Выбрать квартиру» */
+  --fs-m:  round(nearest, clamp(0.8125rem, calc(20 * var(--ds)), 1.6875rem), 1px);  /* 20: локация, звонок, «Три дома…», цены */
+  --fs-s:  round(nearest, clamp(0.75rem,   calc(18 * var(--ds)), 1.5rem), 1px);     /* 18: «Цена котлована · Ключи» */
+  --fs-xs: round(nearest, clamp(0.6875rem, calc(16 * var(--ds)), 1.3125rem), 1px);  /* 16: часы работы */
+}
+
+/* Браузеры без round() (до 2024): те же значения без округления */
+@supports not (width: round(nearest, 1px, 1px)) {
+  :root {
+    --gutter: calc(70 * var(--d));
+    --header-y: calc(78 * var(--d));
+    --col-w: calc(232 * var(--ds));
+    --fs-l:  clamp(0.875rem,  calc(24 * var(--ds)), 2rem);
+    --fs-m:  clamp(0.8125rem, calc(20 * var(--ds)), 1.6875rem);
+    --fs-s:  clamp(0.75rem,   calc(18 * var(--ds)), 1.5rem);
+    --fs-xs: clamp(0.6875rem, calc(16 * var(--ds)), 1.3125rem);
+  }
+  .hero__heading { --title-fs: min(calc(310 * var(--d)), 40rem); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  font-variation-settings: var(--font-fvs);
+  font-weight: var(--w-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+p, h1 { margin: 0; font-weight: inherit; }
+svg { display: block; }
+
+a:focus-visible, button:focus-visible {
+  outline: 1px solid var(--white);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.only-m { display: none; }
+
+/* ---------- Стекло (плашки) ---------- */
+.glass {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 4.95px));
+  backdrop-filter: blur(var(--glass-blur, 4.95px));
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.glass--tint { background-color: var(--glass-tint); }
+a.glass:hover { background-color: rgba(107, 91, 81, 0.34); border-color: rgba(255, 255, 255, 0.5); }
+
+/* ==========================================================================
+   ШАПКА (ПК)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  height: calc(156 * var(--d));
+  pointer-events: none;
+}
+.site-header > * {
+  position: absolute;
+  top: var(--header-y);
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.menu-btn {
+  left: var(--gutter);
+  width: calc(52 * var(--ds));
+  height: calc(34 * var(--ds));
+}
+.menu-btn__icon { width: 100%; height: 100%; overflow: visible; }
+.menu-btn__icon--m { display: none; }
+
+.logo {
+  left: calc(209 * var(--d));
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--ds));
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: var(--w-display);
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.logo__mark { width: calc(32 * var(--ds)); height: calc(32 * var(--ds)); flex: none; }
+
+.contacts {
+  left: calc(1286 * var(--d));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(5 * var(--ds));
+  line-height: 1.21;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.contacts__phone { font-size: var(--fs-l); }
+.contacts__hours { font-size: var(--fs-xs); font-weight: var(--w-light); }
+
+.callback {
+  right: var(--gutter);
+  /* ширина = ширине колонки «Три дома…» — левые и правые края на одной линии */
+  width: var(--col-w);
+  justify-content: center;
+  gap: 0.42em;
+  padding: 0.625em 0.75em;
+  font-size: var(--fs-m);
+  font-weight: var(--w-light);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.callback__icon {
+  display: grid;
+  place-items: center;
+  width: 1.156em;
+  height: 1.156em;
+}
+.callback__icon svg {
+  width: 1em;
+  height: 1em;
+  transform: rotate(9.84deg);
+}
+
+/* Шапка над светлым блоком — тёмная */
+.site-header { transition: color .35s ease, height .35s ease, padding .35s ease; }
+.site-header > * { transition: top .35s ease; }
+/* над светлыми блоками шапка компактная: 72 px вместо ~117 на ПК */
+.header-on-light .site-header { color: #111; height: 72px; --header-y: 36px; }
+/* над светлым блоком под шапкой — светлая подложка с размытием, чтобы она не ложилась на текст */
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;            /* под логотипом и меню (на мобилке они в обычном потоке) */
+  inset: 0;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.header-on-light .site-header::before { opacity: 1; }
+.header-on-light .callback { border-color: rgba(17, 17, 17, 0.26); background-color: transparent; }
+
+/* ==========================================================================
+   ПЕРВЫЙ ЭКРАН (ПК)
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: calc(var(--hero-scroll, 100) * 1svh);
+}
+
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+/* Фон тянется на lvh, чтобы под панелью Safari не было щели */
+.hero__bg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Кадр: картинка сейчас, видео потом. Положение подогнано по макету */
+.hero__media {
+  --media-x: calc(-58 * var(--d));
+  --media-y: calc(-96 * var(--d));
+  --media-w: calc(2328.2 * var(--d));
+  position: absolute;
+  left: var(--media-x);
+  top: var(--media-y);
+  width: var(--media-w);
+  aspect-ratio: 6016 / 7600;
+}
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* на широких экранах приходит только верх кадра — прижимаем к верху без искажений */
+  object-fit: contain;
+  object-position: 50% 0;
+}
+
+/* Ролик (canvas с кадрами) поверх картинки: положение, размер и проявление ставит hero.js.
+   На старте виден чёткий кадр-картинка, ролик проявляется с первым движением скролла */
+.hero__video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__media { transform-origin: 0 0; will-change: transform; }
+
+.hero__sky, .hero__shade { display: none; }
+.hero__veil { display: none; }
+
+.hero__content {
+  position: absolute;
+  z-index: 1;            /* над затемнением под шапкой */
+  inset: 0;
+}
+
+/* Всё, что исчезает при скролле (остаётся только логотип в шапке).
+   Гаснет за первые ~6% прокрутки (≈25% высоты экрана).
+   Прозрачность на каждом элементе отдельно: opacity на родителе ломает backdrop-filter у стекла */
+.hero__fade {
+  /* гаснет за первые 1,2% прокрутки (~50 px) — до того, как ролик начнёт двигаться */
+  opacity: clamp(0, calc(1 - var(--p) * 84), 1);
+  translate: 0 calc(clamp(0, var(--p) * 84, 1) * -14px);
+  will-change: opacity, translate;
+}
+/* «Весна» не сдвигается: срез «а» должен стоять ровно на крыше, пока буква гаснет */
+.hero__heading.hero__fade { translate: none; }
+.is-faded .hero__fade { pointer-events: none; visibility: hidden; }
+/* ПК: плашка ВДНХ — часть шапки, остаётся на весь скролл */
+.d-keep.hero__fade { opacity: 1; translate: none; }
+.is-faded .d-keep { visibility: visible; pointer-events: auto; }
+
+/* Под шапкой с началом скролла — мягкое затемнение, чтобы белый текст читался на светлых кадрах */
+.hero__stage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(260 * var(--d));
+  background: linear-gradient(to bottom, rgba(20, 14, 10, 0.55) 0%, rgba(20, 14, 10, 0.3) 45%, rgba(20, 14, 10, 0));
+  opacity: clamp(0, calc(var(--p) * 60), 1);
+  pointer-events: none;
+}
+
+/* --- Плашка «15 минут до ВДНХ» — визуально в строке шапки --- */
+.location {
+  position: absolute;
+  left: calc(543 * var(--d));
+  top: calc(var(--header-y) - 5 * var(--d));
+  transform: translateY(-50%);
+  gap: 0.42em;
+  padding: 0.42em 1.25em 0.42em 0.625em;
+  font-size: var(--fs-m);
+  font-weight: var(--w-light);
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.location__icon {
+  width: 1.083em;
+  height: 1.083em;
+  flex: none;
+}
+
+/* --- «Весна» --- */
+.hero__heading {
+  /* top — это верх заглавных букв (как в макете), а не верх строки.
+     Кегль строго пропорционален ширине (310 из 1920): «Весна» привязана к дому на кадре,
+     иначе на узких экранах буква уходит за дом глубже, чем в макете */
+  --title-fs: round(nearest, min(calc(310 * var(--d)), 40rem), 1px);
+  --title-pad: 0.12em;
+  position: absolute;
+  left: calc(56 * var(--d));
+  top: calc(308 * var(--d));
+  font-size: var(--title-fs);
+}
+
+.hero__title {
+  --cut-feather: 0.7; /* сглаживание края среза, px — срез идёт ровно по контуру дома */
+  display: block;
+  width: max-content;
+  padding: var(--title-pad);
+  margin: calc(-1 * (var(--title-pad) + var(--cap-offset, 0.15em))) 0 0 calc(-1 * var(--title-pad));
+  font-family: var(--font-display);
+  font-size: 1em;
+  font-weight: var(--w-title);
+  line-height: 1;
+  letter-spacing: calc(-0.04em + var(--title-track-fix, 0em));
+  white-space: nowrap;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.hero__terms {
+  position: absolute;
+  left: calc(var(--title-fs) * 1.01);
+  top: calc(var(--title-fs) * 0.048 + 2 * var(--ds));
+  display: flex;
+  align-items: center;
+  gap: calc(26 * var(--ds));
+  font-size: var(--fs-s);
+  /* line-height: 1 — положение строки почти не зависит от метрик шрифта */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__dot {
+  width: calc(5 * var(--ds));
+  height: calc(5 * var(--ds));
+  min-width: 3px;
+  min-height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* --- «Выбрать квартиру» --- */
+.hero__bottom { display: contents; }
+
+.hero__cta {
+  position: absolute;
+  left: calc(369 * var(--d));
+  top: calc(595 * var(--d));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(11 * var(--ds));
+  padding-bottom: calc(7 * var(--ds));
+  border-bottom: 1px solid var(--white);
+  font-size: var(--fs-l);
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__cta-icon {
+  display: grid;
+  place-items: center;
+  width: calc(25 * var(--ds));
+  height: calc(25 * var(--ds));
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--arrow);
+  flex: none;
+  transition: transform .3s ease;
+}
+.hero__cta-icon svg {
+  width: 70.6%;
+  height: 70.6%;
+  transform: scaleX(-1);
+}
+.hero__cta:hover .hero__cta-icon { transform: translateX(4px); }
+
+/* --- Цены --- */
+.hero__prices {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(45 * var(--d) + var(--safe-b));
+  display: flex;
+  gap: calc(24 * var(--ds));
+}
+.price {
+  --glass-blur: calc(4.95 * var(--ds));
+  justify-content: center;
+  gap: 0.25em;
+  padding: 0.42em 1.25em;
+  font-size: var(--fs-m);
+  font-weight: var(--w-light);
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* --- «Три дома девелопера…» ---
+   Держим позицию из макета, а на низких окнах прижимаем к низу, чтобы не наехать на цены */
+.hero__note {
+  position: absolute;
+  right: var(--gutter);
+  bottom: max(calc(257 * var(--d)), calc(100svh - 884 * var(--d)));
+  display: flex;
+  flex-direction: column;
+  gap: calc(26 * var(--ds));
+  width: var(--col-w);
+}
+.hero__note-mark {
+  width: calc(32 * var(--ds));
+  height: calc(32 * var(--ds));
+}
+.hero__note p {
+  font-size: var(--fs-m);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* --- Заглушка следующего блока --- */
+.next-stub {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #ece6dd;
+  color: var(--bg);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   МОБИЛКА и ПЛАНШЕТ В ВЕРТИКАЛИ
+   ========================================================================== */
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .only-d { display: none; }
+  .only-m { display: inline; }
+
+  /* --- Шапка --- */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(20 * var(--m) + 48 * var(--ms));
+    padding: calc(20 * var(--m)) calc(24 * var(--m)) 0;
+  }
+  .header-on-light .site-header { height: 56px; padding-top: 0; }
+  .site-header > * {
+    position: static;
+    transform: none;
+  }
+  .contacts, .callback { display: none; }
+
+  .menu-btn {
+    order: 2;
+    width: calc(44 * var(--ms));
+    height: calc(44 * var(--ms));
+    margin-right: -1px;
+  }
+  .menu-btn__icon--d { display: none; }
+  .menu-btn__icon--m { display: block; }
+
+  .logo {
+    gap: calc(7 * var(--ms));
+    font-size: round(nearest, clamp(0.875rem, calc(15 * var(--ms)), 1.375rem), 1px);
+    line-height: 1.21;
+    letter-spacing: -0.02em;
+  }
+  .logo__mark { width: calc(25 * var(--ms)); height: calc(25 * var(--ms)); }
+
+  /* --- Фон: дорисованное небо над кадром, тень сверху --- */
+  .hero__bg { background: var(--sky-zenith); }
+  .hero__media {
+    --media-x: calc(-100 * var(--m));
+    --media-y: calc(179 * var(--m));
+    --media-w: calc(616.6 * var(--m));
+  }
+  /* Небо — продолжение верха фотографии (assets/img/hero-sky.webp, сгенерировано из «Итог дом 4к»).
+     Нижние 5% картинки — это кромка самого фото: плавно уходят в прозрачность, шва нет */
+  .hero__sky {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    bottom: calc(100% - 100% * 100 / 7600);
+    aspect-ratio: 6016 / 2000;
+    background: url("../assets/img/hero-sky.webp") center / 100% 100% no-repeat;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 5%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 5%);
+  }
+  .hero__shade {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(390 * var(--m));
+    /* в макете серая rgba(56,58,60,.31) — здесь тёплая и легче, чтобы небо не серело */
+    background: linear-gradient(to bottom, rgba(84, 60, 60, 0.2), rgba(84, 60, 60, 0));
+  }
+
+  /* Мягкое затемнение снизу + прогрессивный блюр: у верхней границы блюра нет,
+     к низу он плавно нарастает. Пять слоёв: затемнение и четыре ступени блюра */
+  .hero__veil {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: min(calc(324 * var(--ms)), 50svh);
+    pointer-events: none;
+  }
+  .hero__veil > i {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
+    mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+  }
+  .hero__veil > i:nth-child(1) {
+    --from: 0%; --to: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.13) 35%, rgba(0, 0, 0, 0.33) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .hero__veil > i:nth-child(2) { --blur: 0.6px; --from: 10%; --to: 40%; }
+  .hero__veil > i:nth-child(3) { --blur: 1.2px; --from: 30%; --to: 62%; }
+  .hero__veil > i:nth-child(4) { --blur: 2.2px; --from: 50%; --to: 82%; }
+  .hero__veil > i:nth-child(5) { --blur: 3.4px; --from: 70%; --to: 100%; }
+
+  /* --- Плашка локации под логотипом --- */
+  .location {
+    --glass-blur: 5px;
+    left: calc(24 * var(--m));
+    top: calc(20 * var(--m) + 48 * var(--ms));
+    transform: none;
+    gap: calc(7 * var(--ms));
+    padding: calc(7 * var(--ms)) calc(15 * var(--ms));
+    background-color: rgba(255, 255, 255, 0.03);
+    font-size: round(nearest, clamp(0.8125rem, calc(14 * var(--ms)), 1.25rem), 1px);
+    line-height: 1.21;
+    letter-spacing: -0.03em;
+  }
+  .location__icon { width: calc(18 * var(--ms)); height: calc(18 * var(--ms)); }
+
+  /* --- «Весна» --- */
+  .hero__heading {
+    --title-fs: round(nearest, min(calc(127 * var(--m)), 22rem), 1px);
+    left: calc(24 * var(--m));
+    right: calc(24 * var(--m));
+    top: calc(190 * var(--m));
+  }
+  /* Мелкий текст на мобилке: макет набран светлее, свои веса */
+  .site-header, .hero__content {
+    --w-light: var(--w-light-sm);
+    --w-regular: var(--w-regular-sm);
+    font-weight: var(--w-regular);
+  }
+  .hero__title {
+    letter-spacing: calc(-0.02em + var(--title-track-fix, 0em));
+  }
+  .hero__terms {
+    left: auto;
+    right: calc(6 * var(--m));
+    top: calc(var(--title-fs) * -0.1); /* в макете 0.236 — по просьбе ближе к «Весна» */
+    transform: translateY(-100%);
+    gap: calc(6 * var(--ms));
+    font-size: round(nearest, clamp(0.625rem, calc(11 * var(--ms)), 1rem), 1px);
+    letter-spacing: 0;
+  }
+  .hero__dot {
+    width: calc(3 * var(--ms));
+    height: calc(3 * var(--ms));
+  }
+
+  /* --- Нижний блок: прибит к низу (Safari) --- */
+  .hero__bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 calc(24 * var(--m)) calc(21 * var(--m) + var(--safe-b));
+  }
+  .hero__bottom > * { position: static; }
+
+  .hero__cta {
+    display: flex;
+    justify-content: space-between;
+    height: calc(72 * var(--ms));
+    padding: calc(14 * var(--ms)) 0 0;
+    font-size: round(nearest, clamp(1rem, calc(18 * var(--ms)), 1.625rem), 1px);
+    line-height: 1.21;
+  }
+  .hero__cta-icon {
+    width: calc(38 * var(--ms));
+    height: calc(38 * var(--ms));
+  }
+  .hero__cta-icon svg { width: 52.6%; height: 52.6%; }
+
+  .hero__prices {
+    margin-top: calc(41 * var(--ms));
+    gap: calc(8 * var(--ms));
+  }
+  .price {
+    --glass-blur: 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: calc(3 * var(--ms));
+    height: calc(60 * var(--ms));
+    padding: 0;
+    line-height: 1.21;
+  }
+  .price__type {
+    font-size: round(nearest, clamp(0.6875rem, calc(12 * var(--ms)), 1.0625rem), 1px);
+    font-weight: var(--w-light);
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .price__value {
+    font-size: round(nearest, clamp(0.875rem, calc(15 * var(--ms)), 1.375rem), 1px);
+    font-weight: var(--w-regular);
+    letter-spacing: -0.03em;
+  }
+
+  .hero__note {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(16 * var(--ms));
+    right: auto;
+    width: auto;
+    margin-top: calc(37 * var(--ms));
+    padding-left: calc(6 * var(--m));
+  }
+  .hero__note-mark {
+    flex: none;
+    width: calc(28 * var(--ms));
+    height: calc(28 * var(--ms));
+  }
+  .hero__note p {
+    font-size: round(nearest, clamp(0.6875rem, calc(12 * var(--ms)), 1.0625rem), 1px);
+    font-weight: var(--w-light);
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Низкие телефоны: поджимаем вертикальные отступы нижнего блока */
+@media (max-width: 767.98px) and (max-height: 700px) {
+  .hero__prices { margin-top: calc(28 * var(--ms)); }
+  .hero__note { margin-top: calc(24 * var(--ms)); }
+}
+
+/* ==========================================================================
+   МОБИЛЬНАЯ СЦЕНА (телефон и планшет в вертикали): квадратное окно-«история»
+   ========================================================================== */
+.story { display: none; }
+
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  /* Тексты не исчезают — перестраиваются вокруг окна (их двигает hero.js) */
+  .m-keep.hero__fade { opacity: 1; translate: none; }
+  .is-faded .m-keep { visibility: visible; pointer-events: auto; }
+  .hero__heading, .hero__title, .hero__cta, .hero__prices { will-change: transform; }
+
+  /* Под окном и текстами — чистый чёрный фон */
+  .hero__stage::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100lvh;          /* на lvh — чтобы под панелью Safari не было полосы */
+    z-index: 0;
+    background: #000;
+  }
+  .hero__bg { z-index: 0; }
+
+  /* Инфоблок под окном. Положение и ширину ставит hero.js */
+  .story {
+    --e: 0;
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 0;
+    pointer-events: none;
+    opacity: clamp(0, calc((var(--e) - 0.8) * 5), 1);
+  }
+  .story__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  /* Подпись: сменяется с лёгким въездом и расфокусом, место — под две строки */
+  .story__caps {
+    position: relative;
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    height: 2.5em;
+    font-size: round(nearest, clamp(1rem, calc(18 * var(--ms)), 1.5rem), 1px);
+  }
+  .story__caps li { position: absolute; left: 0; right: 0; top: 0; }
+  .story__text {
+    display: block;
+    font-weight: var(--w-light);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+    transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), filter .45s ease;
+  }
+  .story__caps li.is-active .story__text { opacity: 1; transform: none; filter: none; }
+
+  /* Счётчик и линия «загрузки» — сколько пройдено */
+  .story__count {
+    flex: none;
+    min-width: 3ch;
+    text-align: right;
+    font-size: round(nearest, clamp(0.75rem, calc(13 * var(--ms)), 1rem), 1px);
+    font-weight: var(--w-light);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .story__line {
+    height: 1px;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .story__line b {
+    display: block;
+    height: 100%;
+    background: var(--white);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--fill, 0));
+  }
+  .story__place {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    font-size: round(nearest, clamp(0.75rem, calc(13 * var(--ms)), 1rem), 1px);
+    font-weight: var(--w-light);
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .story__pin { width: 1.25em; height: 1.25em; flex: none; }
+
+  /* Плашка ВДНХ наверху гаснет вместе с подписью «Три дома…» и переезжает в инфоблок под окном */
+  .d-keep.hero__fade { opacity: clamp(0, calc(1 - var(--p) * 84), 1); }
+  .is-faded .d-keep { visibility: hidden; pointer-events: none; }
+  .hero__stage::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__fade { translate: none; }
+  .hero__cta-icon, .glass { transition: none; }
+}
+
+/* слово «Весна» обёрнуто, чтобы вход (js/loader.js) двигал текст, не трогая сам заголовок с маской среза */
+.hero__title-i { display: inline-block; }

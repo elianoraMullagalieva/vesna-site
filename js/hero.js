@@ -454,20 +454,26 @@
     // сверху: шапка → подзаголовок → видимая часть «Весна»; дальше буквы заходят на окно
     var topMin = menu.getBoundingClientRect().bottom - st.top + 16 + termsH + 0.1 * fs + capH * (1 - TITLE_OVERLAP);
     var shift = note.offsetHeight + parseFloat(getComputedStyle(note).marginTop);
-    var ctaTop = cta.getBoundingClientRect().top - st.top + parseFloat(getComputedStyle(cta).paddingTop) + shift;
+    // цены гаснут — кнопка опускается и на их место: внизу без пустоты, окну больше места
+    var prices = hero.querySelector('.hero__prices');
+    var ctaShift = shift + (prices ? prices.offsetHeight + parseFloat(getComputedStyle(prices).marginTop) : 0);
+    var ctaTop = cta.getBoundingClientRect().top - st.top + parseFloat(getComputedStyle(cta).paddingTop) + ctaShift;
     var info = story ? STORY_GAP + story.offsetHeight : 0;       // инфоблок под окном
     var avail = ctaTop - 14 - topMin - info;
-    // Окно как можно больше: во всю ширину экрана; если не хватает чуть-чуть — всё равно во всю ширину
-    var S = Math.max(140, Math.min(W, avail));
-    if (S >= W - 16) S = W;
-    var top = topMin + Math.max(0, (avail - S) / 2);
+    // Окно — карточка с полями по краям экрана и скруглением: вокруг остаётся небо, а не чёрная пустота
+    // пропорции окна = пропорции вырезанного куска кадра (data-frame-portrait), сейчас вертикальные 4:5
+    var ar = videoFrame[3] / videoFrame[2];
+    var S = Math.max(140, Math.min(W - gutPx() * 2, avail / ar));
+    var Hh = S * ar;
+    var top = topMin + Math.max(0, (avail - Hh) / 2);
 
     return {
-      sq: { x: (W - S) / 2, y: top, w: S, h: S },
+      sq: { x: (W - S) / 2, y: top, w: S, h: Hh },
       full: S >= W - 1,
       titleDy: top - capH * (1 - TITLE_OVERLAP) - capTop,
       titleOrigin: (0.12 * fs).toFixed(1) + 'px ' + ((0.12 + capOffsetEm) * fs).toFixed(1) + 'px',
-      shift: shift
+      shift: shift,
+      ctaShift: ctaShift
     };
   }
 
@@ -479,8 +485,9 @@
     title.style.transformOrigin = on ? scene.titleOrigin : '';
     title.style.transform = on && e > 0 ? 'scale(' + (1 - (1 - TITLE_SCALE) * e).toFixed(4) + ')' : '';
     var dy = on && e > 0 ? 'translateY(' + (scene.shift * e).toFixed(2) + 'px)' : '';
-    cta.style.transform = dy;
+    cta.style.transform = on && e > 0 ? 'translateY(' + (scene.ctaShift * e).toFixed(2) + 'px)' : '';
     prices.style.transform = dy;
+    prices.style.pointerEvents = on && e > 0.3 ? 'none' : '';
 
     if (!story || reset) return;
     if (!on) { story.style.cssText = ''; stage.style.removeProperty('--e'); return; }

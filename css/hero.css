@@ -717,7 +717,7 @@ a.glass:hover { background-color: rgba(107, 91, 81, 0.34); border-color: rgba(25
   .is-faded .m-keep { visibility: visible; pointer-events: auto; }
   .hero__heading, .hero__title, .hero__cta, .hero__prices { will-change: transform; }
 
-  /* Под окном и текстами — чистый чёрный фон */
+  /* Под окном и текстами — вечернее небо той же фотографии (сверху лавандовое, книзу тёплое и темнее — под белый текст) */
   .hero__stage::before {
     content: "";
     position: absolute;
@@ -726,8 +726,13 @@ a.glass:hover { background-color: rgba(107, 91, 81, 0.34); border-color: rgba(25
     top: 0;
     height: 100lvh;          /* на lvh — чтобы под панелью Safari не было полосы */
     z-index: 0;
-    background: #000;
+    background:
+      radial-gradient(ellipse 80% 40% at 82% 18%, rgba(214, 170, 140, .32), transparent 70%),
+      linear-gradient(180deg, #7f7e8c 0%, #8f8a94 30%, #9a8d8c 52%, #7c6556 76%, #4b3a31 100%);
   }
+  /* Разгружаем сцену: цены уходят вместе со стартовым экраном, остаются заголовок, окно, подпись и кнопка */
+  .hero__prices { opacity: clamp(0, calc(1 - var(--e, 0) * 3), 1); }
+  .story .story__count, .story .story__place { display: none; }
   .hero__bg { z-index: 0; }
 
   /* Инфоблок под окном. Положение и ширину ставит hero.js */

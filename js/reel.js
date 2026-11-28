@@ -124,9 +124,15 @@
   }
   function kick() {
     readScroll();
+    if (Math.abs(target - cur) > 1.2) cur = target;   // прыжок из меню: сразу в нужный кадр, без перемотки через все сцены
     if (document.hidden) { cur = target; render(cur); return; }   // фоновая вкладка: без сглаживания, сразу в точку
     if (!raf) raf = requestAnimationFrame(frame);
   }
+
+  // для меню: где по скроллу полностью открыт кадр k
+  window.VesnaReel = {
+    y: function (k) { return reel.getBoundingClientRect().top + window.pageYOffset + clamp(k, 0, N - 1) * segPx; }
+  };
 
   layout();
   readScroll();

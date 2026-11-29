@@ -16,10 +16,10 @@
     { t: 'Квартиры',          go: '#flats',  img: 'hero-1280.webp',             cap: 'Каталог · 12 планировок' },
     { t: 'Инфраструктура',    go: '#infra',  img: 'blocks/kindergarten-1000.webp', cap: 'Сад, школа, поликлиника — пешком' },
     { t: 'Карта квартала',    go: 'reel:0',  img: 'blocks/map-aerial.webp',     cap: 'Что внутри квартала' },
-    { t: 'Парк',              go: 'reel:1',  img: 'blocks/park.webp',           cap: 'Лосиный остров рядом' },
-    { t: 'Бассейн',           go: 'reel:2',  img: 'blocks/pool.webp',           cap: '25 метров на 30 этаже' },
-    { t: 'Спортзал',          go: 'reel:3',  img: 'blocks/gym.webp',            cap: '230 метров · 3 зоны' },
-    { t: 'Коворкинг',         go: 'reel:4',  img: 'blocks/cowork.webp',         cap: '120 метров · 30 рабочих мест' }
+    { t: 'Парк',              go: 'reel:1',  img: 'blocks/park.webp?v=4',           cap: 'Лосиный остров рядом' },
+    { t: 'Бассейн',           go: 'reel:2',  img: 'blocks/pool.webp?v=4',           cap: '25 метров на 30 этаже' },
+    { t: 'Спортзал',          go: 'reel:3',  img: 'blocks/gym.webp?v=4',            cap: '230 метров · 3 зоны' },
+    { t: 'Коворкинг',         go: 'reel:4',  img: 'blocks/cowork.webp?v=4',         cap: '120 метров · 30 рабочих мест' }
   ];
   var PHONE_ICON = '<svg aria-hidden="true"><use href="#i-phone"/></svg>';
 

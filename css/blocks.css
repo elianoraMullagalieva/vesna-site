@@ -791,9 +791,9 @@ html.hero-gone .hero__stage, html.hero-gone .hero__stage * { visibility: hidden 
   will-change: transform;
   transform: translate3d(0, calc((1 - var(--km)) * 6% - var(--ko) * 6%), 0) scale(calc(1.1 - var(--km) * 0.1));
 }
-.reel .park__media img  { object-position: 42% 100%; }
-.reel .pool__media img  { object-position: 62% 50%; }
-.reel .gym .frame__media img    { object-position: 50% 80%; }
+.reel .park__media img  { object-position: 46% 62%; }   /* озеро в тумане по центру */
+.reel .pool__media img  { object-position: 50% 50%; }   /* водопад и человек в воде — по центру */
+.reel .gym .frame__media img    { object-position: 14% 60%; }   /* на телефоне в кадре бегунья у окна */
 .reel .cowork .frame__media img { object-position: 50% 50%; }
 
 /* большое слово: выезжает снизу; когда сцена уходит — опускается обратно */

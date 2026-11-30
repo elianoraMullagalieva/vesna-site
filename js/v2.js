@@ -182,7 +182,7 @@
     function make(m) {
       var el = document.createElement('div');
       el.className = 'ios-note';
-      el.innerHTML = '<div class="ios-note__ava"><img class="ios-note__mono" src="assets/img/v2/ava/' + m[2] + '.webp" alt="" width="64" height="64" decoding="async"><i class="ios-note__app"></i></div>' +
+      el.innerHTML = '<div class="ios-note__ava"><img class="ios-note__mono" src="assets/img/v2/ava/' + m[2] + '.webp?v=2" alt="" width="64" height="64" decoding="async"><i class="ios-note__app"></i></div>' +
         '<div class="ios-note__main"><div class="ios-note__head"><p class="ios-note__name"></p><span class="ios-note__time">сейчас</span></div><p class="ios-note__text"></p></div>';
       el.querySelector('.ios-note__name').textContent = m[0];
       el.querySelector('.ios-note__text').textContent = m[1];

@@ -662,6 +662,19 @@
 }
 
 /* ==========================================================================
+   Единый ритм блоков и правки на маленьких ноутбуках (по критике)
+   ========================================================================== */
+/* низ каждого блока — 120, верх до первого заголовка — 140 (линия-разделитель сверху у светлых блоков подряд) */
+.lf, .mg, .bt, .cs, .bs { padding-bottom: calc(120 * var(--u)); }
+.mg .v2-headrow--h2 { padding-top: calc(140 * var(--u)); }
+/* «Прямой эфир» и подпись камеры — в одну строку с зазором, на любом экране не наезжают */
+.cs-top { position: absolute; z-index: 1; left: calc(56 * var(--u)); top: calc(50 * var(--u)); right: calc(260 * var(--u)); display: flex; align-items: center; gap: calc(22 * var(--u)); min-width: 0; }
+.cs-top .cs-live, .cs-top .cs-label { position: static; }
+.cs-top .cs-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* цифры «Сданных домов» не вылезают за сетку на 1280 */
+.bt-stats { width: auto; gap: calc(80 * var(--u)); }
+
+/* ==========================================================================
    Оркестр: дополнения к общей партитуре (css/blocks.css)
    ========================================================================== */
 .js-anim .bs .bs-w > span { transform: translateY(105%); transition: transform 1.25s cubic-bezier(.16, 1, .3, 1); }

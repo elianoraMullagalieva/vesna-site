@@ -38,7 +38,7 @@
   font-weight: var(--w-light);
 }
 @media (min-width: 1024px) {
-  .plans { --pl-gut: var(--gutter); }
+  .plans { --pl-gut: calc(160 * var(--d)); }   /* единая сетка сайта: поле 160 на 1920, как у всех блоков */
 }
 
 .visually-hidden {

@@ -12,14 +12,20 @@
 
   var html = document.documentElement;
   var IMG = 'assets/img/';
+  // основные разделы — крупно, с фото при наведении; сцены квартала — второй строкой, мелко
   var ITEMS = [
-    { t: 'Квартиры',          go: '#flats',  img: 'hero-1280.webp',             cap: 'Каталог · 12 планировок' },
-    { t: 'Инфраструктура',    go: '#infra',  img: 'blocks/kindergarten-1000.webp', cap: 'Сад, школа, поликлиника — пешком' },
-    { t: 'Карта квартала',    go: 'reel:0',  img: 'blocks/map-aerial.webp',     cap: 'Что внутри квартала' },
-    { t: 'Парк',              go: 'reel:1',  img: 'blocks/park.webp?v=4',           cap: 'Лосиный остров рядом' },
-    { t: 'Бассейн',           go: 'reel:2',  img: 'blocks/pool.webp?v=5',           cap: '25 метров на 30 этаже' },
-    { t: 'Спортзал',          go: 'reel:3',  img: 'blocks/gym.webp?v=4',            cap: '230 метров · 3 зоны' },
-    { t: 'Коворкинг',         go: 'reel:4',  img: 'blocks/cowork.webp?v=4',         cap: '120 метров · 30 рабочих мест' }
+    { t: 'Квартиры',            go: '#flats',        img: 'hero-1280.webp',                 cap: 'Каталог · 12 планировок' },
+    { t: 'Инфраструктура',      go: '#infra',        img: 'blocks/kindergarten-1000.webp',  cap: 'Сад, школа, поликлиника — пешком' },
+    { t: 'Квартал',             go: 'reel:0',        img: 'blocks/map-aerial.webp',         cap: 'Парк, бассейн, спортзал, коворкинг' },
+    { t: 'Жизнь в квартале',    go: '#life',         img: 'v2/terrace-open.webp',           cap: 'Пробежки, мафия, ужины на террасе' },
+    { t: 'Чат соседей',         go: '#neighbors',    img: 'v2/chat.webp',                   cap: 'Знакомьтесь до новоселья' },
+    { t: 'Ипотека',             go: '#mortgage',     img: 'v2/best-lobby.webp',             cap: 'Платёж в трёх банках за минуту' },
+    { t: 'Лучшее в стоимости',  go: '#best',         img: 'v2/best.webp',                   cap: 'Потолки 3,1 м, окна в пол, отделка' },
+    { t: 'Сданные дома',        go: '#built',        img: 'v2/house-tihiy.webp',            cap: '4 дома, последний — раньше срока' },
+    { t: 'Ход стройки',         go: '#construction', img: 'v2/construction.webp',           cap: 'Камера на площадке 24/7' }
+  ];
+  var SCENES = [
+    { t: 'Парк', go: 'reel:1' }, { t: 'Бассейн', go: 'reel:2' }, { t: 'Спортзал', go: 'reel:3' }, { t: 'Коворкинг', go: 'reel:4' }
   ];
   var PHONE_ICON = '<svg aria-hidden="true"><use href="#i-phone"/></svg>';
 
@@ -65,6 +71,7 @@
         return '<li class="nav__item"><a class="nav__link" href="' + (it.go.charAt(0) === '#' ? it.go : '#map') + '" data-go="' + it.go + '" data-i="' + i + '" style="--i:' + i + '">' +
           '<span class="nav__num">0' + (i + 1) + '</span><span>' + it.t + '</span></a></li>';
       }).join('') + '</ul>' +
+      '<p class="nav__scenes"><span>Внутри квартала</span>' + SCENES.map(function (sc) { return '<a href="#map" class="nav__scene" data-go="' + sc.go + '">' + sc.t + '</a>'; }).join('') + '</p>' +
       '<div class="nav__media" aria-hidden="true"><span class="nav__cap"></span></div>' +
       '<div class="nav__foot">' +
         '<div><a class="nav__phone" href="tel:+74951250810">+7 (495) 125-08-10</a><p class="nav__hours">Ежедневно с 9:00 до 21:00</p></div>' +
@@ -131,7 +138,7 @@
   });
   nav.addEventListener('click', function (e) {
     if (e.target.closest('[data-nav-close]')) { closeNav(); return; }
-    var a = e.target.closest('.nav__link');
+    var a = e.target.closest('.nav__link, .nav__scene');
     if (a) {
       e.preventDefault();
       // прыжок под закрытым занавесом, потом занавес уезжает вверх

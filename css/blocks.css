@@ -108,7 +108,7 @@
 .chip-glass.chip-line { background: rgba(255, 255, 255, .06); border: 1px solid #000; color: #000; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
 @media (min-width: 1024px) {
-  .infra { --air: max(140px, calc(200 * var(--d))); padding: var(--air) var(--gutter) calc(160 * var(--d)); }
+  .infra { --air: max(140px, calc(200 * var(--d))); padding: var(--air) calc(160 * var(--d)) calc(160 * var(--d)); }   /* поле 160 — единая сетка */
 
   /* v2: заголовок слева, описание справа (макет 04: X 70 / X 1160, верх 198 / 212) */
   .iv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(40 * var(--d)); margin-bottom: calc(46 * var(--d)); }

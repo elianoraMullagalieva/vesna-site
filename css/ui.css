@@ -387,3 +387,15 @@
 .cb__tick { width: 48px; height: 48px; border-radius: 2px; margin: 0 0 24px; }
 .cb__done { text-align: left; padding: 8px 0 0; }
 .cb__done .cb__sub { margin: 0 0 26px; max-width: none; }
+
+/* ---------- меню: 9 разделов + сцены квартала второй строкой ---------- */
+.nav__in { grid-template-rows: auto 1fr auto auto; }
+.nav__list { margin: clamp(20px, 3vh, 44px) 0 0; }
+.nav__link { font-size: clamp(30px, min(3.4vw, 5.8vh), 64px); line-height: 1.1; }
+.nav__media { grid-row: 2 / 4; }
+.nav__scenes { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; margin: clamp(16px, 2.4vh, 32px) 0 clamp(20px, 3vh, 40px); font-size: 17px; opacity: 0; transition: opacity .5s ease; }
+.nav.is-open .nav__scenes { opacity: 1; transition-delay: .7s; }
+.nav__scenes span { font-size: 14px; color: rgba(255, 255, 255, .45); text-transform: uppercase; letter-spacing: .04em; }
+.nav__scene { color: #fff; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s cubic-bezier(.65, 0, .35, 1); }
+.nav__scene:hover { background-size: 100% 1px; }
+@media (max-width: 1023.98px) { .nav__link { font-size: clamp(26px, 7.4vw, 38px); } .nav__scenes { margin-top: 18px; } }

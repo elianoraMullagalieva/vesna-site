@@ -226,6 +226,8 @@
 .nb-faces { display: flex; }
 .nb-faces i { display: grid; place-items: center; width: calc(26 * var(--u)); height: calc(26 * var(--u)); min-width: 22px; min-height: 22px; margin-left: -6px; border: 2px solid #fff; border-radius: 50%; background: var(--c); color: #fff; font-style: normal; font-size: var(--fs-chip); font-weight: 500; }
 .nb-faces i:first-child { margin-left: 0; }
+.nb-faces i img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.nb-faces i:has(img) { background: #ddd; overflow: hidden; }
 .nb-pop__go { display: inline-flex; align-items: center; gap: 8px; margin-top: calc(14 * var(--u)); height: calc(38 * var(--u)); min-height: 32px; padding: 0 calc(16 * var(--u)); border-radius: 999px; background: #111 !important; color: #fff !important; font-size: var(--fs-cap) !important; transition: background-color .2s ease; }
 .nb-pop__go:hover { background: #333 !important; }
 
@@ -252,7 +254,7 @@
 }
 .ios-note.is-in { opacity: var(--o, 1); }
 .ios-note__ava { position: relative; width: calc(38 * var(--u)); height: calc(38 * var(--u)); min-width: 32px; min-height: 32px; }
-.ios-note__mono { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(180deg, var(--a1, #a5abb8), var(--a2, #848993)); color: #fff; font-size: var(--fs-s); font-weight: 500; letter-spacing: .02em; }
+.ios-note__mono { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: linear-gradient(180deg, var(--a1, #a5abb8), var(--a2, #848993)); color: #fff; font-size: var(--fs-s); font-weight: 500; letter-spacing: .02em; }
 .ios-note__app { position: absolute; right: -3px; bottom: -3px; width: 44%; height: 44%; min-width: 14px; min-height: 14px; border-radius: 30%; border: 1.5px solid rgba(246, 246, 246, .95); background: linear-gradient(180deg, #67e46f, #2fc14a); }
 .ios-note__app::after { content: ""; position: absolute; inset: 22% 18% 26%; border-radius: 50%; background: #fff; }
 .ios-note__main { min-width: 0; padding-top: 1px; }

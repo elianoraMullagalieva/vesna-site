@@ -169,12 +169,12 @@
   var stack = $('[data-ios]');
   if (stack) {
     var MSGS = [
-      ['Аня, корпус 2', 'Кто завтра на пробежку в 7:30? Стартуем от лобби', 'АК', '#c3b2a3', '#9f8a79'],
-      ['Илья', 'Я в деле. Возьму с собой Марата', 'И', '#a9b4c2', '#7f8b9b'],
-      ['Ольга, корпус 1', 'В субботу собираем детей на керамику — пишите, кто с нами 🙌', 'ОК', '#b9c2ab', '#8e9a7e'],
-      ['Денис', 'Мафия во вторник в лаунже. Нужно ещё трое игроков', 'Д', '#c0aebd', '#957f93'],
-      ['Марина, корпус 3', 'Нашли хорошего мастера по шторам, делюсь контактом', 'МК', '#c9b9a0', '#a08e72'],
-      ['Совет дома', 'Ужин на террасе 30 этажа — в пятницу в 19:00', 'СД', '#a3b7b3', '#788f8a']
+      ['Аня, корпус 2', 'Кто завтра на пробежку в 7:30? Стартуем от лобби', 'a1'],
+      ['Илья', 'Я в деле. Возьму с собой Марата', 'a7'],
+      ['Ольга, корпус 1', 'В субботу собираем детей на керамику\u00a0— пишите, кто с нами 🙌', 'a6'],
+      ['Денис', 'Мафия во вторник в лаунже. Нужно ещё трое игроков', 'a10'],
+      ['Марина, корпус 3', 'Нашли хорошего мастера по шторам, делюсь контактом', 'a9'],
+      ['Сергей', 'В пятницу кино на крытой террасе\u00a0— несите пледы', 'a2']
     ];
     var TIMES = ['сейчас', '1 мин назад', '2 мин назад', '4 мин назад'];
     var MAX = 3, GAP = 10, idx = 0, live = [], timer = 0, running = false, started = false;
@@ -182,7 +182,7 @@
     function make(m) {
       var el = document.createElement('div');
       el.className = 'ios-note';
-      el.innerHTML = '<div class="ios-note__ava"><span class="ios-note__mono" style="--a1:' + m[3] + ';--a2:' + m[4] + '">' + m[2] + '</span><i class="ios-note__app"></i></div>' +
+      el.innerHTML = '<div class="ios-note__ava"><img class="ios-note__mono" src="assets/img/v2/ava/' + m[2] + '.webp" alt="" width="64" height="64" decoding="async"><i class="ios-note__app"></i></div>' +
         '<div class="ios-note__main"><div class="ios-note__head"><p class="ios-note__name"></p><span class="ios-note__time">сейчас</span></div><p class="ios-note__text"></p></div>';
       el.querySelector('.ios-note__name').textContent = m[0];
       el.querySelector('.ios-note__text').textContent = m[1];
@@ -422,7 +422,9 @@
     el.style.minWidth = el.offsetWidth ? el.offsetWidth + 'px' : '';
     if (reduce) return;
     el.textContent = '0';
-    watch(el, function (v) {
+    // в ленте событий карточки уезжают вбок за экран — запускаем по появлению всего блока, а не каждой карточки
+    var trigger = el.closest('.lf-track') ? el.closest('section') : el;
+    watch(trigger, function (v) {
       if (!v || done) return; done = true;
       var t0 = performance.now() + 450;
       (function step(t) {

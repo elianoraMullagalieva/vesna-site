@@ -156,20 +156,21 @@
     '<div class="cb__panel" role="dialog" aria-modal="true" aria-labelledby="cb-title" tabindex="-1">' +
       '<button type="button" class="cb__x" aria-label="Закрыть" data-cb-close></button>' +
       '<form class="cb__form" novalidate>' +
+        '<p class="cb__kicker">Обратный звонок</p>' +
         '<h2 class="cb__title" id="cb-title"></h2>' +
         '<p class="cb__sub"></p>' +
         '<p class="cb__flat" hidden><span></span><b></b></p>' +
-        '<label class="cb__field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться"></label>' +
-        '<label class="cb__field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>' +
-        '<label class="cb__agree"><input name="agree" type="checkbox"><span>Соглашаюсь на обработку персональных данных для обратной связи</span></label>' +
-        '<button type="submit" class="cb__send">Жду звонка</button>' +
+        '<label class="cb__field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" maxlength="60"></label>' +
+        '<label class="cb__field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>' +
+        '<label class="cb__agree"><input name="agree" type="checkbox"><span class="cb__box" aria-hidden="true"></span><span>Я даю <a href="#" onclick="return false">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="#" onclick="return false">Политикой обработки персональных данных</a></span></label>' +
+        '<button type="submit" class="cb__send"><span>Жду звонка</span><span aria-hidden="true">↗</span></button>' +
         '<p class="cb__demo">Демо-версия сайта: заявка никуда не отправляется</p>' +
       '</form>' +
       '<div class="cb__done" hidden>' +
         '<div class="cb__tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
         '<h2 class="cb__title">Спасибо!</h2>' +
         '<p class="cb__sub"></p>' +
-        '<button type="button" class="cb__send" data-cb-close>Хорошо</button>' +
+        '<button type="button" class="cb__send" data-cb-close><span>Хорошо</span><span aria-hidden="true">↗</span></button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(cb);
@@ -244,7 +245,7 @@
     send();
     var name = form.elements.name.value.trim();
     done.querySelector('.cb__title').textContent = name ? 'Спасибо, ' + name + '!' : 'Спасибо!';
-    done.querySelector('.cb__sub').textContent = 'Перезвоним на ' + phone.value + ' в течение 15 минут в рабочее время.';
+    done.querySelector('.cb__sub').textContent = 'Перезвоним на ' + phone.value.replace(/ /g, '\u00a0') + ' в течение 15 минут в рабочее время.';
     form.hidden = true;
     done.hidden = false;
     cb.classList.add('is-done');

@@ -78,7 +78,7 @@
         (miss[0] === 'имя' ? name : miss[0] === 'телефон' ? phone : agree).focus();
         return;
       }
-      var n = name.value.trim(), ph = phone.value;
+      var n = name.value.trim(), ph = phone.value.replace(/ /g, '\u00a0');   // номер не разрывается на две строки
       var picked = $$('.v2-pill[aria-pressed="true"]', form).map(function (p) { return p.textContent.trim().toLowerCase(); });
       var text = form.getAttribute('data-form') === 'chat'
         ? n + ', ссылка на чат придёт в SMS на ' + ph + '.' + (picked.length ? ' Отметили интересы: ' + picked.join(', ') + ' — позовём в нужные группы.' : '')
@@ -107,6 +107,10 @@
       bar.style.setProperty('--x', (k * w * (1 - vis)).toFixed(1) + 'px');
       arrows[0].disabled = life.scrollLeft < 4;
       arrows[1].disabled = life.scrollLeft > max - 4;
+      var cards = $$('.lf-card', life), cur = Math.min(cards.length, Math.round(life.scrollLeft / step()) + 1);
+      var cEl = $('[data-lf-cur]', lsec), tEl = $('[data-lf-total]', lsec);
+      if (cEl) cEl.textContent = (cur < 10 ? '0' : '') + cur;
+      if (tEl) tEl.textContent = (cards.length < 10 ? '0' : '') + cards.length;
     }
     life.addEventListener('scroll', function () { if (!lraf) lraf = requestAnimationFrame(upd); }, { passive: true });
     window.addEventListener('resize', upd);
@@ -434,6 +438,32 @@
       })(performance.now());
     }, '-15% 0px');
   });
+
+  /* ---------- даты стройки — от сегодняшнего дня, чтобы ничего не спорило ---------- */
+  (function () {
+    var M = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    var d = new Date(), y = new Date(d.getTime() - 864e5);
+    $$('[data-today]').forEach(function (el) { el.textContent = 'на ' + d.getDate() + ' ' + M[d.getMonth()]; });
+    $$('[data-fresh]').forEach(function (el) { el.textContent = 'обновлено ' + y.getDate() + ' ' + M[y.getMonth()]; });
+  })();
+
+  /* ---------- «Лучшее»: без мыши (телефон, планшет) фото у пункта листаются при прокрутке ---------- */
+  var bestT = $('[data-best]');
+  if (bestT && !fineHover && 'IntersectionObserver' in window) {
+    var fl = $('.bs-float', bestT), fimgs = $$('img', fl), frows = $$('.bs-row', bestT);
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var row = e.target, k = row.getAttribute('data-i');
+        bestT.classList.add('is-hover');
+        frows.forEach(function (r) { r.classList.toggle('is-on', r === row); });
+        fimgs.forEach(function (im) { im.classList.toggle('is-on', im.getAttribute('data-i') === k); });
+        fl.style.setProperty('--fy', (row.offsetTop + row.offsetHeight / 2 - fl.offsetHeight / 2) + 'px');
+        fl.style.setProperty('--fr', (frows.indexOf(row) % 2 ? -6 : 8) + 'deg');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    frows.forEach(function (r) { io2.observe(r); });
+  }
 
   /* ======================================================================
      11 · Камера: часы идут, камеры переключаются

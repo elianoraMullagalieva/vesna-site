@@ -521,8 +521,6 @@
 .cs-steps li span { margin-top: calc(6 * var(--u)); font-size: var(--fs-cap); color: rgba(17, 17, 17, .45); }
 .cs-steps li.done b, .cs-steps li.now b { color: #111; }
 .cs-steps li.now span { color: rgba(17, 17, 17, .8); }
-.cs-steps li:first-child b, .cs-steps li:first-child span { transform: translateX(-6px); }
-.cs-steps li:last-child b, .cs-steps li:last-child span { transform: translateX(6px); }
 
 /* ==========================================================================
    12 · Финал
@@ -549,6 +547,119 @@
 .ft-photo { position: absolute; z-index: 2; left: 50%; top: calc(454 * var(--u)); width: calc(308 * var(--u)); height: calc(401.79 * var(--u)); margin-left: calc(-154 * var(--u)); overflow: hidden; }
 .ft-photo img { width: 100%; height: 100%; object-fit: cover; }
 .ft .v2-in { z-index: 3; }
+
+/* ==========================================================================
+   Сообщение от жителя — сквозной мотив сайта (стиль уведомления iPhone).
+   Работает в любом блоке: на первом экране, в сценах, в досуге.
+   ========================================================================== */
+.msg {
+  --mu: calc(100vw / 1920);
+  position: relative; display: grid; grid-template-columns: auto 1fr; align-items: start; column-gap: calc(10 * var(--mu));
+  width: calc(372 * var(--mu)); min-width: 290px; max-width: 100%;
+  padding: calc(11 * var(--mu)) calc(14 * var(--mu)) calc(12 * var(--mu)) calc(11 * var(--mu));
+  border-radius: calc(22 * var(--mu)); border-radius: max(16px, calc(22 * var(--mu)));
+  background: rgba(246, 246, 246, .74);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .25), 0 0 0 .5px rgba(255, 255, 255, .45) inset;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", var(--font), sans-serif;
+  color: #000; text-align: left; text-transform: none; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased;
+}
+@supports (width: min(1px, 2px)) { .msg { --mu: min(calc(100vw / 1920), calc(100vh / 960)); } }
+.msg__ava { position: relative; width: calc(38 * var(--mu)); height: calc(38 * var(--mu)); min-width: 32px; min-height: 32px; }
+.msg__ava img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.msg__app { position: absolute; right: -3px; bottom: -3px; width: 44%; height: 44%; min-width: 14px; min-height: 14px; border-radius: 30%; border: 1.5px solid rgba(246, 246, 246, .95); background: linear-gradient(180deg, #67e46f, #2fc14a); }
+.msg__app::after { content: ""; position: absolute; inset: 22% 18% 26%; border-radius: 50%; background: #fff; }
+.msg__main { display: block; min-width: 0; padding-top: 1px; }
+.msg__head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(10 * var(--mu)); }
+.msg__name { font-size: max(13px, calc(16 * var(--mu))); font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg__time { flex: none; font-size: max(11px, calc(14 * var(--mu))); line-height: 1.25; color: rgba(60, 60, 67, .6); }
+.msg__text { display: block; margin-top: 1px; font-size: max(13px, calc(16 * var(--mu))); font-weight: 400; line-height: 1.3; }
+.msgs { display: flex; flex-direction: column; gap: calc(8 * var(--mu, 1px)); }
+@keyframes msg-in { from { opacity: 0; transform: translate3d(0, -14px, 0) scale(.96); } }
+
+/* первый экран: переписка на месте подписи (появляется после входа экрана) */
+.hero__note.msgs { gap: 8px; width: auto; }
+.hero__note .msg { animation: msg-in .8s cubic-bezier(.22, 1.2, .36, 1) both; }
+.hero__note .msg--h1 { animation-delay: 1.9s; }
+.hero__note .msg--h2 { animation-delay: 2.7s; margin-left: calc(-18 * var(--mu)); }
+/* стоп-кадр в квартире: сообщение семьи и ответ соседки */
+.hero__manifest.msgs { gap: 8px; width: auto; }
+.hero__manifest .msg { opacity: 0; transform: translate3d(0, -14px, 0) scale(.96); filter: none; translate: none; transition: opacity .5s ease, transform .8s cubic-bezier(.22, 1.2, .36, 1); }
+.hero__manifest .msg--e2 { transition-delay: .9s; margin-left: calc(-18 * var(--mu)); }
+.hero-end .hero__manifest .msg { opacity: 1; transform: none; }
+.hero__manifest > * { filter: none; }
+
+/* сцены: сообщение проявляется вместе с плашками сцены (scroll-партитура, js/reel.js) */
+.reel .scene-msg[data-ph] {
+  position: absolute; z-index: 2;
+  opacity: calc(var(--pp, 1) * (1 - var(--ko, 0)));
+  transform: translate3d(0, calc((1 - var(--pp, 1)) * -16px - var(--ko, 0) * 24px), 0) scale(calc(0.95 + var(--pp, 1) * 0.05));
+}
+.scene-msg { position: absolute; z-index: 2; }
+@media (min-width: 1024px) {
+  .park__msg--summer { left: calc(699 * var(--d)); top: calc(400 * var(--d)); }
+  .park__msg--winter { right: calc(85 * var(--d)); top: calc(700 * var(--d)); }
+  .pool__msg { right: calc(160 * var(--d)); top: calc(300 * var(--d)); }
+  .gym__msg { left: calc(160 * var(--d)); top: calc(250 * var(--d)); }
+  .cowork__msg { left: calc(540 * var(--d)); top: calc(380 * var(--d)); }   /* рядом с картиной в лаунже */
+}
+@media (max-width: 1023.98px) {
+  .scene-msg { left: var(--g, 16px); right: var(--g, 16px); top: 104px; width: auto; }
+  .park__msg--winter { display: none; }
+}
+
+/* ---------- «Вся неделя»: переписка справа, лента по сетке, квадратные стрелки ---------- */
+.lf .lf-head { align-items: flex-end; }
+.lf-side.msgs { width: auto; gap: 8px; margin-bottom: calc(4 * var(--u)); align-items: flex-end; }
+.lf-side .msg:nth-child(2) { margin-right: calc(28 * var(--u)); }
+.lf-track { --pad: 0px; margin-top: calc(56 * var(--u)); scroll-padding-left: 0; }
+.lf-list { padding: 0; gap: calc(24 * var(--u)); }
+.lf-card { width: calc((1600 * var(--u) - 48 * var(--u)) / 3); }
+.lf-photo { height: calc(440 * var(--u)); }
+.lf-foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(40 * var(--u)); margin-top: calc(40 * var(--u)); }
+.lf-progress { width: auto; }
+.lf-nav { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.lf-count { margin-right: calc(16 * var(--u)); color: rgba(17, 17, 17, .45); font-variant-numeric: tabular-nums; }
+.lf-count b { font-weight: 400; color: #111; }
+.lf-arrow { width: calc(56 * var(--u)); height: calc(48 * var(--u)); min-width: 44px; min-height: 40px; border-radius: 2px; border: 1px solid rgba(17, 17, 17, .14) !important; background: #fff; font-size: var(--fs-m); line-height: 1; }
+.lf-arrow--next { background: #111; border-color: #111 !important; color: #fff; }
+.lf-arrow:hover { background: #2a2a2a; border-color: #2a2a2a !important; color: #fff; }
+.lf-arrow:disabled { opacity: .28; }
+.lf-track { cursor: grab; }
+
+/* ---------- форма чата: подсказка про звонок и состояние «готово» без пустоты ---------- */
+.v2-form__note { margin-top: calc(12 * var(--u)); font-size: var(--fs-cap); line-height: 1.3; color: rgba(17, 17, 17, .55); }
+.v2-form__done { justify-content: center; }
+.v2-steps { display: grid; gap: calc(14 * var(--u)); margin-top: calc(28 * var(--u)); width: 100%; padding-top: calc(24 * var(--u)); border-top: 1px solid rgba(17, 17, 17, .1); }
+.v2-steps li { display: grid; grid-template-columns: calc(32 * var(--u)) 1fr; align-items: baseline; gap: calc(10 * var(--u)); font-size: var(--fs-s); line-height: 1.3; color: rgba(17, 17, 17, .75); }
+.v2-steps li span { font-size: var(--fs-cap); color: rgba(17, 17, 17, .4); font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   Доводка деталей (обратная связь): кнопки, «готово», эскроу, цифры
+   ========================================================================== */
+/* кнопка формы всегда чёрная: без галочки не пропустит, но и не выглядит выключенной */
+.v2-form__send[aria-disabled="true"] { opacity: 1; cursor: pointer; }
+.v2-form__send[aria-disabled="true"]:hover { background: #2a2a2a; }
+/* «готово»: та же сетка, что у формы — сверху вниз, без пустоты, галочка квадратная (кругов в проекте мало) */
+.v2-form__done { justify-content: flex-start; padding-top: calc(4 * var(--u)); }
+.v2-form__done .v2-tick { width: calc(48 * var(--u)); height: calc(48 * var(--u)); min-width: 40px; min-height: 40px; border-radius: 2px; }
+.v2-form__done .v2-form__title { margin-top: calc(28 * var(--u)); }
+.v2-form__done .v2-steps { margin-top: calc(32 * var(--u)); }
+.v2-steps li { padding: calc(14 * var(--u)) 0; border-bottom: 1px solid rgba(17, 17, 17, .1); }
+.v2-steps { gap: 0; padding-top: 0; border-top: 1px solid rgba(17, 17, 17, .1); }
+/* эскроу: ровная плашка — текст слева, квадратная стрелка справа, всё по центру по высоте */
+.cs-escrow { display: flex; align-items: center; justify-content: space-between; gap: calc(16 * var(--u)); height: auto; min-height: 0; padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u)); border-radius: 2px; }
+.cs-escrow__t { display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+.cs-escrow b { margin: 0; font-size: var(--fs-s); line-height: 1.25; }
+.cs-escrow__go { position: static; transform: none; flex: none; display: grid; place-items: center; width: calc(48 * var(--u)); height: calc(48 * var(--u)); min-width: 38px; min-height: 38px; border-radius: 2px; background: #fff; color: #111; font-size: var(--fs-s); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.cs-escrow:hover .cs-escrow__go { transform: translate(2px, -2px); }
+/* крупные цифры — пропорциональные: «1 80 500» больше не разъезжается */
+.mg-val, .mg-pay, .mg-bank__pay b, .bt-stats b, .bt-year, .mg-dl dd { font-variant-numeric: proportional-nums; }
+/* лучшее: на телефоне фото у пункта показывается при прокрутке (слайд-шоу) */
+@media (max-width: 1023.98px) {
+  .bs-float { display: block; left: auto; right: 0; width: 110px; height: 146px; }
+  .bs-table { padding-right: 0; }
+}
 
 /* ==========================================================================
    Оркестр: дополнения к общей партитуре (css/blocks.css)

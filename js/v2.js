@@ -92,18 +92,63 @@
   });
 
   /* ======================================================================
+     05e · Лента событий: стрелки, перетаскивание мышью, полоса прогресса
+     ====================================================================== */
+  var life = $('[data-life]');
+  if (life) {
+    var lsec = life.closest('section'), bar = $('.lf-progress i', lsec), arrows = $$('[data-lf]', lsec), lraf = 0;
+    function step() { var c = $('.lf-card', life); return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle($('.lf-list', life)).columnGap) || 24) : 400; }
+    function upd() {
+      lraf = 0;
+      var max = life.scrollWidth - life.clientWidth, k = max > 0 ? life.scrollLeft / max : 0;
+      var vis = Math.min(1, life.clientWidth / life.scrollWidth);
+      var w = bar.parentNode.clientWidth;
+      bar.style.setProperty('--w', (vis * 100).toFixed(2) + '%');
+      bar.style.setProperty('--x', (k * w * (1 - vis)).toFixed(1) + 'px');
+      arrows[0].disabled = life.scrollLeft < 4;
+      arrows[1].disabled = life.scrollLeft > max - 4;
+    }
+    life.addEventListener('scroll', function () { if (!lraf) lraf = requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener('resize', upd);
+    arrows.forEach(function (b) { b.addEventListener('click', function () { life.scrollBy({ left: +b.getAttribute('data-lf') * step(), behavior: reduce ? 'auto' : 'smooth' }); }); });
+    life.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); life.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * step(), behavior: 'smooth' }); } });
+    // перетаскивание мышью (на тачпаде и телефоне лента и так листается)
+    if (fineHover) {
+      var dx = 0, sl = 0, down = false, moved = false;
+      life.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; dx = e.clientX; sl = life.scrollLeft; });
+      window.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var d = e.clientX - dx;
+        if (!moved && Math.abs(d) > 5) { moved = true; life.classList.add('is-drag'); }
+        if (moved) life.scrollLeft = sl - d;
+      });
+      window.addEventListener('pointerup', function () {
+        if (!down) return; down = false;
+        if (moved) {
+          life.classList.remove('is-drag');
+          var s = step(), to = Math.round(life.scrollLeft / s) * s;   // докатываем до ближайшей карточки
+          life.scrollTo({ left: to, behavior: 'smooth' });
+        }
+      });
+    }
+    upd();
+  }
+
+  /* ======================================================================
      06 · Мини-карточки активностей
      ====================================================================== */
   var acts = $$('.nb-act');
-  function closeActs(except) { acts.forEach(function (a) { if (a !== except) { a.classList.remove('is-open'); $('.nb-act__btn', a).setAttribute('aria-expanded', 'false'); } }); }
+  var nbSec = $('#neighbors');
+  function syncPop() { if (nbSec) nbSec.classList.toggle('has-pop', acts.some(function (a) { return a.classList.contains('is-open'); })); }
+  function closeActs(except) { acts.forEach(function (a) { if (a !== except) { a.classList.remove('is-open'); $('.nb-act__btn', a).setAttribute('aria-expanded', 'false'); } }); syncPop(); }
   acts.forEach(function (a) {
     var btn = $('.nb-act__btn', a), t = 0;
-    function open() { clearTimeout(t); closeActs(a); a.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
-    function close() { a.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+    function open() { clearTimeout(t); closeActs(a); a.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); syncPop(); }
+    function close() { a.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); syncPop(); }
     btn.addEventListener('click', function () { a.classList.contains('is-open') ? close() : open(); });
     if (fineHover) {
       a.addEventListener('mouseenter', function () { clearTimeout(t); t = setTimeout(open, 90); });
-      a.addEventListener('mouseleave', function () { clearTimeout(t); t = setTimeout(close, 220); });
+      a.addEventListener('mouseleave', function () { clearTimeout(t); t = setTimeout(close, 380); });
     }
     // «Хочу с ними»: отмечаем интерес в форме и подводим к ней
     $('.nb-pop__go', a).addEventListener('click', function () {
@@ -138,7 +183,7 @@
       var el = document.createElement('div');
       el.className = 'ios-note';
       el.innerHTML = '<div class="ios-note__ava"><span class="ios-note__mono" style="--a1:' + m[3] + ';--a2:' + m[4] + '">' + m[2] + '</span><i class="ios-note__app"></i></div>' +
-        '<div class="ios-note__main"><p class="ios-note__name"></p><p class="ios-note__text"></p></div><span class="ios-note__time">сейчас</span>';
+        '<div class="ios-note__main"><div class="ios-note__head"><p class="ios-note__name"></p><span class="ios-note__time">сейчас</span></div><p class="ios-note__text"></p></div>';
       el.querySelector('.ios-note__name').textContent = m[0];
       el.querySelector('.ios-note__text').textContent = m[1];
       return el;

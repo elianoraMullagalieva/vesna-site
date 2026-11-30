@@ -65,7 +65,7 @@
   <link rel="stylesheet" href="css/plans.css?v=28">
   <link rel="stylesheet" href="css/blocks.css?v=47">
   <link rel="stylesheet" href="css/ui.css?v=2">
-  <link rel="stylesheet" href="css/v2.css?v=9">
+  <link rel="stylesheet" href="css/v2.css?v=12">
   <!-- старый Safari: без clamp()/svh — стили переписываются на понятные ему (современным браузерам скрипт не нужен, выходит сразу) -->
   <script src="js/legacy.js?v=1"></script>
 </head>
@@ -516,6 +516,66 @@
          на 1920×1080 это 1 px макета, на низком ноутбуке блок сжимается и влезает по высоте.
          ====================================================================== -->
 
+    <!-- 05e · Жизнь в квартале: досуг соседей. Одна цель — захотеть в эту компанию (форма — в следующем блоке) -->
+    <section class="v2 lf" id="life" data-seq data-light data-bg="#ffffff" aria-labelledby="lf-title">
+      <div class="v2-in">
+        <div class="v2-headrow v2-headrow--h2 lf-head">
+          <h2 class="v2-h2" id="lf-title" data-lines style="--dl:0ms">Субботы здесь<br>уже расписаны</h2>
+          <div class="lf-side">
+            <p class="v2-m v2-mute lf-lede" data-a="fade" style="--dl:160ms">Пробежки, игры, ужины и&nbsp;кружки для&nbsp;детей&nbsp;— расписание соберут сами соседи. Начинается всё с&nbsp;чата ещё до&nbsp;ключей.</p>
+            <div class="lf-arrows" data-a="fade" style="--dl:260ms">
+              <button type="button" class="lf-arrow" data-lf="-1" aria-label="Назад"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+              <button type="button" class="lf-arrow" data-lf="1" aria-label="Вперёд"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lf-track" data-life tabindex="0" aria-label="События соседей, листаются вбок">
+        <ul class="lf-list">
+            <li class="lf-card" style="--dl:220ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:220ms"><img src="assets/img/blocks/park.webp?v=4" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"><span class="lf-when" data-a="pop" style="--dl:420ms">Сб&nbsp;·&nbsp;7:30</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:300ms">Пробежки вокруг озера</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:360ms">старт от&nbsp;лобби · 5&nbsp;км по&nbsp;Лосиному острову</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:420ms"><span class="nb-faces" aria-hidden="true"><i style="--c:#C7B8A6">А</i><i style="--c:#9FB0A2">И</i><i style="--c:#B5A5C0">М</i></span><span><b data-countup="14">14</b> соседей бегают</span></p>
+            </li>
+            <li class="lf-card" style="--dl:300ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:300ms"><img src="assets/img/blocks/cowork.webp?v=4" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="lf-when" data-a="pop" style="--dl:500ms">Вт&nbsp;·&nbsp;20:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:380ms">Мафия и&nbsp;настолки</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:440ms">лаунж на&nbsp;первом этаже</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:500ms"><span class="nb-faces" aria-hidden="true"><i style="--c:#A9B6C4">О</i><i style="--c:#C4AFA3">Д</i><i style="--c:#A7B9A6">С</i></span><span><b data-countup="22">22</b> соседа играют</span></p>
+            </li>
+            <li class="lf-card" style="--dl:380ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:380ms"><img src="assets/img/hero-1280.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 25%"><span class="lf-when" data-a="pop" style="--dl:580ms">Раз в&nbsp;месяц&nbsp;·&nbsp;19:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:460ms">Ужины на&nbsp;террасе</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:520ms">общий стол на&nbsp;30&nbsp;этаже</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:580ms"><span class="nb-faces" aria-hidden="true"><i style="--c:#C9B39B">Е</i><i style="--c:#A3AFC2">П</i><i style="--c:#B9A9B2">Л</i></span><span><b data-countup="38">38</b> соседей за&nbsp;столом</span></p>
+            </li>
+            <li class="lf-card" style="--dl:460ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:460ms"><img src="assets/img/blocks/kids-center.webp?v=3" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="lf-when" data-a="pop" style="--dl:660ms">Сб&nbsp;·&nbsp;11:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:540ms">Керамика для&nbsp;детей</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:600ms">детский центр во&nbsp;дворе</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:660ms"><span class="nb-faces" aria-hidden="true"><i style="--c:#B9C2AB">В</i><i style="--c:#C3B2A3">Т</i><i style="--c:#A3B7B3">Н</i></span><span><b data-countup="9">9</b> детей в&nbsp;группе</span></p>
+            </li>
+            <li class="lf-card" style="--dl:540ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:540ms"><img src="assets/img/blocks/gym.webp?v=4" alt="" loading="lazy" decoding="async" style="object-position:30% 55%"><span class="lf-when" data-a="pop" style="--dl:740ms">Пн, Ср, Пт&nbsp;·&nbsp;7:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:620ms">Утренняя функционалка</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:680ms">спортзал 230&nbsp;м²</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:740ms"><span class="nb-faces" aria-hidden="true"><i style="--c:#B4ABC2">К</i><i style="--c:#A9B6C4">Р</i><i style="--c:#C9B9A0">Ю</i></span><span><b data-countup="17">17</b> соседей тренируются</span></p>
+            </li>
+            <li class="lf-card" style="--dl:620ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:620ms"><img src="assets/img/blocks/pool.webp?v=5" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="lf-when" data-a="pop" style="--dl:820ms">Чт&nbsp;·&nbsp;21:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:700ms">Вечер у&nbsp;бассейна</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:760ms">бассейн на&nbsp;30&nbsp;этаже</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:820ms"><span class="nb-faces" aria-hidden="true"><i style="--c:#A3B7B3">Г</i><i style="--c:#C4AFA3">Ш</i><i style="--c:#B5A5C0">З</i></span><span><b data-countup="12">12</b> соседей плавают</span></p>
+            </li>
+        </ul>
+      </div>
+      <div class="v2-in lf-foot">
+        <a class="lf-go v2-s" href="#neighbors" data-a="fade" style="--dl:700ms">Хочу в&nbsp;эту компанию <span aria-hidden="true">↓</span></a>
+        <div class="lf-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
     <!-- 06 · Соседи появятся раньше ключей -->
     <section class="v2 v2--gray nb" id="neighbors" data-seq data-light data-bg="#f5f5f5" aria-labelledby="nb-title">
       <div class="v2-in">
@@ -535,46 +595,7 @@
           </div>
         </div>
 
-        <!-- Активности: превью-ссылки, по наведению/клику — мини-карточка события.
-             «Хочу с ними» отмечает интерес в форме и ведёт к ней — без отдельного переключателя -->
-        <ul class="nb-acts" data-acts>
-          <li class="nb-act" data-a="fade" style="--dl:360ms">
-            <button type="button" class="nb-act__btn v2-m" aria-expanded="false" aria-controls="act-run">Пробежки по&nbsp;субботам<span class="nb-act__plus" aria-hidden="true"></span></button>
-            <div class="nb-pop" id="act-run" role="dialog" aria-label="Пробежки по субботам">
-              <div class="nb-pop__img"><img src="assets/img/blocks/park.webp?v=4" alt="" loading="lazy" decoding="async"></div>
-              <div class="nb-pop__body">
-                <p class="nb-pop__when">Сб · 7:30 · старт от&nbsp;лобби</p>
-                <p class="nb-pop__title">5 км вокруг озера в&nbsp;Лосином острове</p>
-                <div class="nb-pop__who"><span class="nb-faces" aria-hidden="true"><i style="--c:#C7B8A6">А</i><i style="--c:#9FB0A2">И</i><i style="--c:#B5A5C0">М</i></span><span>14&nbsp;соседей бегают</span></div>
-                <button type="button" class="nb-pop__go" data-interest="Спорт">Хочу с&nbsp;ними <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </li>
-          <li class="nb-act" data-a="fade" style="--dl:430ms">
-            <button type="button" class="nb-act__btn v2-m" aria-expanded="false" aria-controls="act-mafia">Мафия по&nbsp;вторникам<span class="nb-act__plus" aria-hidden="true"></span></button>
-            <div class="nb-pop" id="act-mafia" role="dialog" aria-label="Мафия по вторникам">
-              <div class="nb-pop__img"><img src="assets/img/blocks/cowork.webp?v=4" alt="" loading="lazy" decoding="async"></div>
-              <div class="nb-pop__body">
-                <p class="nb-pop__when">Вт · 20:00 · лаунж на&nbsp;1&nbsp;этаже</p>
-                <p class="nb-pop__title">Игровой вечер: мафия, настолки и&nbsp;чай</p>
-                <div class="nb-pop__who"><span class="nb-faces" aria-hidden="true"><i style="--c:#A9B6C4">О</i><i style="--c:#C4AFA3">Д</i><i style="--c:#A7B9A6">С</i></span><span>22&nbsp;соседа играют</span></div>
-                <button type="button" class="nb-pop__go" data-interest="Клубы">Хочу с&nbsp;ними <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </li>
-          <li class="nb-act" data-a="fade" style="--dl:500ms">
-            <button type="button" class="nb-act__btn v2-m" aria-expanded="false" aria-controls="act-dinner">Ужины на&nbsp;террасе раз в&nbsp;месяц<span class="nb-act__plus" aria-hidden="true"></span></button>
-            <div class="nb-pop" id="act-dinner" role="dialog" aria-label="Ужины на террасе">
-              <div class="nb-pop__img"><img src="assets/img/hero-1280.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-              <div class="nb-pop__body">
-                <p class="nb-pop__when">Последняя пятница месяца · 19:00</p>
-                <p class="nb-pop__title">Общий стол на&nbsp;террасе 30&nbsp;этажа</p>
-                <div class="nb-pop__who"><span class="nb-faces" aria-hidden="true"><i style="--c:#C9B39B">Е</i><i style="--c:#A3AFC2">П</i><i style="--c:#B9A9B2">Л</i></span><span>38&nbsp;соседей за&nbsp;столом</span></div>
-                <button type="button" class="nb-pop__go" data-interest="Ужины">Хочу с&nbsp;ними <span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </li>
-        </ul>
+
 
         <div class="v2-stage nb-stage" data-a="curtain" style="--dl:300ms">
           <img class="v2-stage__img" src="assets/img/v2/chat.webp" width="2400" height="1355" alt="Гостиная с диваном и камином в тёплом вечернем свете" loading="lazy" decoding="async">
@@ -915,6 +936,6 @@
   <script src="js/blocks.js?v=23" defer></script>
   <script src="js/reel.js?v=5" defer></script>
   <script src="js/ui.js?v=4" defer></script>
-  <script src="js/v2.js?v=2" defer></script>
+  <script src="js/v2.js?v=6" defer></script>
 </body>
 </html>

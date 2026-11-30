@@ -541,7 +541,7 @@
     return clamp01(p);
   }
 
-  var lastPv = '', lastFaded = null;
+  var lastPv = '', lastFaded = null, lastEnded = null;
   function frame() {
     ticking = false;
     progress = readProgress();
@@ -552,6 +552,8 @@
     if (pv !== lastPv) { lastPv = pv; root.style.setProperty('--p', pv); }
     var faded = progress >= TEXT_OUT;
     if (faded !== lastFaded) { lastFaded = faded; root.classList.toggle('is-faded', faded); }
+    var ended = progress >= 0.94;   // последний кадр — проявляется манифест «Квартира — это стены…»
+    if (ended !== lastEnded) { lastEnded = ended; root.classList.toggle('hero-end', ended); }
 
     if (!video) return;
     var span = zoom ? ZOOM_SPAN : 0;

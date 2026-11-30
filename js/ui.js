@@ -17,7 +17,7 @@
     { t: 'Инфраструктура',    go: '#infra',  img: 'blocks/kindergarten-1000.webp', cap: 'Сад, школа, поликлиника — пешком' },
     { t: 'Карта квартала',    go: 'reel:0',  img: 'blocks/map-aerial.webp',     cap: 'Что внутри квартала' },
     { t: 'Парк',              go: 'reel:1',  img: 'blocks/park.webp?v=4',           cap: 'Лосиный остров рядом' },
-    { t: 'Бассейн',           go: 'reel:2',  img: 'blocks/pool.webp?v=4',           cap: '25 метров на 30 этаже' },
+    { t: 'Бассейн',           go: 'reel:2',  img: 'blocks/pool.webp?v=5',           cap: '25 метров на 30 этаже' },
     { t: 'Спортзал',          go: 'reel:3',  img: 'blocks/gym.webp?v=4',            cap: '230 метров · 3 зоны' },
     { t: 'Коворкинг',         go: 'reel:4',  img: 'blocks/cowork.webp?v=4',         cap: '120 метров · 30 рабочих мест' }
   ];

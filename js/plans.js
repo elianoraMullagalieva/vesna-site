@@ -695,9 +695,10 @@
   var on = false, raf = 0;
   function check() {
     raf = 0;
+    if (!mq.matches) { if (on) { on = false; mini.classList.remove('is-on'); } return; }   // ПК: мини-шапки нет — ничего не замеряем
     var top = header ? header.getBoundingClientRect().bottom : 0;
     var want = false;
-    if (mq.matches && !document.documentElement.classList.contains('is-locked')) {
+    if (!document.documentElement.classList.contains('is-locked')) {
       var b = bar.getBoundingClientRect(), c = cards.getBoundingClientRect();
       want = b.bottom < top && c.bottom > top + 160;      // панель ушла вверх, а карточки ещё на экране
     }

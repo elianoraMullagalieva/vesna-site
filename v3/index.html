@@ -204,7 +204,7 @@
         <figure class="mf__photo"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="100vw" alt="Мама кружит дочку в гостиной, папа режет апельсины на кухне" loading="lazy" decoding="async"></figure>
         <div class="mf__body">
           <svg class="mf__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-          <h2 class="mf__title" id="mf-title"><span class="mf__ln">Квартира&nbsp;— это стены.</span> <span class="mf__ln">Жизнь&nbsp;— это люди вокруг.</span></h2>
+          <h2 class="mf__title t-h2" id="mf-title"><span class="mf__ln">Квартира&nbsp;— это стены.</span> <span class="mf__ln">Жизнь&nbsp;— это люди вокруг.</span></h2>
           <ul class="mf__facts">
             <li>Цена котлована</li>
             <li>Ключи&nbsp;— III&nbsp;квартал 2028</li>
@@ -429,64 +429,53 @@
       <div class="hs__pin">
         <p class="hs__count" aria-live="polite"><b data-hs-cur>01</b> / 04 · <span data-hs-name>Парк</span></p>
         <div class="hs__track">
-        <article class="hs__slide" id="park" data-slide="Парк" data-i="0">
+        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="park" data-slide="Парк" data-i="0">
           <figure class="hs__media"><img src="assets/img/v3/park.webp" srcset="assets/img/v3/park-1280.webp 1280w, assets/img/v3/park.webp 2048w" sizes="100vw" alt="Вечерний Лосиный остров: дорожка вдоль реки, девушка читает на траве" decoding="async"></figure>
           <div class="hs__text">
-            <h2 class="hs__title" id="park-title"><span class="hs__ln">Лосиный остров</span><span class="hs__ln">начинается за&nbsp;двором</span></h2>
+            <h2 class="hs__title t-h2" id="park-title"><span class="hs__ln">Лосиный остров</span><span class="hs__ln">начинается за&nbsp;двором</span></h2>
             <ul class="hs__stats">
-              <li><b><span data-n="6">6</span> мин</b><span>до парка</span></li>
-              <li><b><span data-n="15">15</span> мин</b><span>до метро ВДНХ</span></li>
-              <li><b><span data-n="3000">3&nbsp;000</span> га</b><span>леса в&nbsp;черте Москвы</span></li>
+              <li><b class="t-h3"><span data-n="6">6</span> мин</b><span class="t-cap">до парка</span></li>
+              <li><b class="t-h3"><span data-n="3000">3&nbsp;000</span> га</b><span class="t-cap">леса в&nbsp;черте Москвы</span></li>
             </ul>
-            <div class="hs__chips"><span class="glass hs__chip">Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip">Зимой лыжи и&nbsp;каток</span></div>
-          </div>
-          <div class="msg hs__msg hs__msg--park"><span class="msg__ava"><img src="assets/img/v2/ava/a6.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Ольга, корпус 1</b><span class="msg__time">сейчас</span></span><span class="msg__text">Прошлись после экскурсии до&nbsp;Лосиного&nbsp;— правда минут пять, не&nbsp;обманули</span></span></div>
+            </div>
+          <div class="hs__chips"><span class="glass hs__chip hs__chip--a">Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip hs__chip--b">Зимой лыжи и&nbsp;каток</span></div>
           <p class="hs__word" aria-hidden="true">Парк</p>
-          <button class="hs__open glass" type="button" data-hs-open aria-label="Парк: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
         </article>
-        <article class="hs__slide" id="pool" data-slide="Бассейн" data-i="1">
+        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-i="1">
           <figure class="hs__media"><img src="assets/img/v3/pool.webp" srcset="assets/img/v3/pool-1280.webp 1280w, assets/img/v3/pool.webp 2048w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" decoding="async"></figure>
           <div class="hs__text">
-            <h2 class="hs__title"><span class="hs__ln">Бассейн 25&nbsp;метров</span><span class="hs__ln">на&nbsp;30&nbsp;этаже</span></h2>
+            <h2 class="hs__title t-h2"><span class="hs__ln">Бассейн 25&nbsp;метров</span><span class="hs__ln">на&nbsp;30&nbsp;этаже</span></h2>
             <ul class="hs__stats">
-              <li><b><span data-n="25">25</span> м</b><span>дорожка</span></li>
-              <li><b><span data-n="30">30</span> этаж</b><span>вид на&nbsp;лес</span></li>
-              <li><b><span data-n="2">2</span> чаши</b><span>взрослая и&nbsp;детская</span></li>
+              <li><b class="t-h3"><span data-n="25">25</span> м</b><span class="t-cap">дорожка</span></li>
+              <li><b class="t-h3"><span data-n="30">30</span> этаж</b><span class="t-cap">вид на&nbsp;лес</span></li>
             </ul>
-            <p class="hs__note">Взрослый бассейн 1,3–1,7&nbsp;м глубины и&nbsp;детский 1&nbsp;м</p>
           </div>
           <div class="msg hs__msg hs__msg--pool"><span class="msg__ava"><img src="assets/img/v2/ava/a9.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Марина, корпус 3</b><span class="msg__time">сейчас</span></span><span class="msg__text">А&nbsp;детская чаша точно отдельная? Мне это важнее вида 😅</span></span></div>
           <p class="hs__word" aria-hidden="true">Бассейн</p>
-          <button class="hs__open glass" type="button" data-hs-open aria-label="Бассейн: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
         </article>
-        <article class="hs__slide" id="gym" data-slide="Спортзал" data-i="2">
+        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
           <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" decoding="async"></figure>
           <div class="hs__text">
-            <h2 class="hs__title"><span class="hs__ln">Спортзал</span><span class="hs__ln">с&nbsp;видом на&nbsp;квартал</span></h2>
+            <h2 class="hs__title t-h2"><span class="hs__ln">Спортзал</span><span class="hs__ln">с&nbsp;видом на&nbsp;квартал</span></h2>
             <ul class="hs__stats">
-              <li><b><span data-n="230">230</span> м²</b><span>площадь</span></li>
-              <li><b><span data-n="3">3</span> зоны</b><span>кардио, веса, функционал</span></li>
-              <li><b>6:00–23:00</b><span>каждый день</span></li>
+              <li><b class="t-h3"><span data-n="230">230</span> м²</b><span class="t-cap">площадь</span></li>
+              <li><b class="t-h3"><span data-n="3">3</span> зоны</b><span class="t-cap">кардио, веса, функционал</span></li>
             </ul>
           </div>
           <p class="hs__word" aria-hidden="true">Спортзал</p>
-          <button class="hs__open glass" type="button" data-hs-open aria-label="Спортзал: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
         </article>
-        <article class="hs__slide" id="cowork" data-slide="Коворкинг" data-i="3">
+        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="cowork" data-slide="Коворкинг" data-i="3">
           <figure class="hs__media"><img src="assets/img/v3/cowork.webp" srcset="assets/img/v3/cowork-1280.webp 1280w, assets/img/v3/cowork.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" decoding="async"></figure>
           <div class="hs__text">
-            <h2 class="hs__title"><span class="hs__ln">Коворкинг</span><span class="hs__ln">в&nbsp;своём доме</span></h2>
+            <h2 class="hs__title t-h2"><span class="hs__ln">Коворкинг</span><span class="hs__ln">в&nbsp;своём доме</span></h2>
             <ul class="hs__stats">
-              <li><b><span data-n="120">120</span> м²</b><span>площадь</span></li>
-              <li><b><span data-n="30">30</span> мест</b><span>и&nbsp;переговорная</span></li>
-              <li><b>24/7</b><span>по&nbsp;ключу жителя</span></li>
+              <li><b class="t-h3"><span data-n="120">120</span> м²</b><span class="t-cap">площадь</span></li>
+              <li><b class="t-h3"><span data-n="30">30</span> мест</b><span class="t-cap">и&nbsp;переговорная</span></li>
             </ul>
           </div>
           <p class="hs__word" aria-hidden="true">Коворкинг</p>
-          <button class="hs__open glass" type="button" data-hs-open aria-label="Коворкинг: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
         </article>
         </div>
-        <div class="hs__bar" aria-hidden="true"><i></i></div>
         <div class="hs__panel" data-hs-panel role="dialog" aria-modal="false" aria-label="Подробнее" hidden>
           <div class="hs__panel-in">
             <div class="hs__tabs" role="tablist">

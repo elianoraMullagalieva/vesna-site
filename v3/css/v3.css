@@ -81,8 +81,6 @@ html.gs-pre .site-header > * { visibility: hidden; }
 .mf__mark { width: calc(32 * var(--ds)); height: calc(32 * var(--ds)); min-width: 22px; min-height: 22px; display: block; margin-bottom: calc(40 * var(--d)); }
 .mf__title {
   margin: 0;
-  font-family: var(--font-display); font-weight: 200;
-  font-size: max(32px, calc(64 * var(--d))); line-height: 1.02; letter-spacing: -0.045em;
 }
 .mf__ln { display: block; white-space: nowrap; }
 .mf__facts {
@@ -232,14 +230,17 @@ html.gs-pre .site-header > * { visibility: hidden; }
 .hs__media img { position: absolute; top: 0; left: -7%; width: 114%; height: 100%; object-fit: cover; display: block; will-change: transform; }
 
 .hs__text { position: absolute; left: var(--gutter); bottom: calc(150 * var(--d) + 40px); width: max-content; max-width: 46vw; }
-.hs__title { margin: 0; font-family: var(--font-display); font-weight: 200; font-size: max(36px, calc(72 * var(--d))); line-height: 1; letter-spacing: -0.045em; }
+.hs__title { margin: 0; }
 .hs__ln { display: block; white-space: nowrap; }
 .hs__stats { display: flex; gap: calc(48 * var(--d)); margin: calc(36 * var(--d)) 0 0; padding: 0; list-style: none; }
 .hs__stats li { display: flex; flex-direction: column; gap: 4px; }
-.hs__stats b { font-family: var(--font-display); font-weight: 200; font-size: max(24px, calc(38 * var(--d))); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hs__stats span:not([data-n]) { font-size: max(11px, calc(14 * var(--d))); opacity: .85; }
+.hs__stats b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hs__stats .t-cap { opacity: .85; }
 .hs__note { margin: calc(24 * var(--d)) 0 0; font-size: var(--fs-s); text-transform: uppercase; letter-spacing: -0.01em; max-width: 30em; }
-.hs__chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: calc(28 * var(--d)); }
+.hs__chips { position: absolute; inset: 0; pointer-events: none; }
+.hs__chip--a { position: absolute; left: 12%; top: 44%; }
+.hs__chip--b { position: absolute; right: 7%; top: 72%; }
+.hs__slide { cursor: pointer; }
 .hs__chip { padding: .5em 1.1em; font-size: var(--fs-s); color: #fff; }
 
 .hs__word {

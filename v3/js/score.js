@@ -295,7 +295,7 @@
         if (Math.abs(off) < 0.35 && lives[i] && !lives[i].played) { lives[i].played = true; lives[i].play(); }
       });
       var cur0 = Math.round(p);
-      gsap.set(bar, { scaleX: (p + 1) / n });
+      if (bar) gsap.set(bar, { scaleX: (p + 1) / n });
       if (cur0 !== last) { last = cur0; cur.textContent = '0' + (cur0 + 1); name.textContent = slides[cur0].dataset.slide; }
     }
     hsApi = { st: master.scrollTrigger, n: n, tl: master };
@@ -342,17 +342,18 @@
       showTab('about');
       panel.hidden = false;
       // фото «раскрывается»: текст и большое слово уходят, снизу выезжает панель (700 мс, expo.inOut)
-      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__open', sl), own].filter(Boolean), { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.in' });
+      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__chips', sl), own].filter(Boolean), { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.in' });
       gsap.fromTo(panel, { yPercent: 120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.inOut' });
     }
     function close() {
       if (!openSlide) return;
       var sl = openSlide; openSlide = null;
       gsap.to(panel, { yPercent: 120, autoAlpha: 0, duration: 0.5, ease: 'expo.inOut', onComplete: function () { panel.hidden = true; } });
-      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__open', sl), $('.hs__msg', sl)].filter(Boolean), { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE.text, delay: 0.2 });
+      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__chips', sl), $('.hs__msg', sl)].filter(Boolean), { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE.text, delay: 0.2 });
     }
     sec.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-hs-open]'); if (b) { open(b.closest('.hs__slide')); return; }
+      if (e.target.closest('[data-hs-panel]')) { if (e.target.closest('[data-hs-close]')) close(); else { var t0 = e.target.closest('.hs__tabs [data-tab]'); if (t0) showTab(t0.dataset.tab); } return; }
+      var b = e.target.closest('[data-hs-open]'); if (b) { if (openSlide === b) close(); else open(b); return; }
       if (e.target.closest('[data-hs-close]')) { close(); return; }
       var t = e.target.closest('.hs__tabs [data-tab]'); if (t) showTab(t.dataset.tab);
     });

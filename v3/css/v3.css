@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Весна · версия 3 — поверх стилей v2.
+   Источник: Figma «4 · На верстку — экраны, анимация, видео, 3D».
+   Вся анимация — GSAP (js/score.js). Здесь — только раскладка и состояния.
+   Правило ТЗ: на фото никаких затемняющих наложений.
+   ========================================================================== */
+
+/* ---------- до старта партитуры: первый экран пустой (ТЗ, кадр 01 «0 мс — пусто») ---------- */
+html.gs-pre .hero__photo,
+html.gs-pre .hero__content > *,
+html.gs-pre .site-header > * { visibility: hidden; }
+
+/* старая CSS-оркестровка v2 отключена — всем управляет GSAP */
+.v3 .ln { overflow: visible; }            /* «из тумана»: размытие не режется маской строки */
+
+/* ==========================================================================
+   Сообщения жителей — как уведомление iPhone на «жидком стекле»
+   Не больше 1–2 на экран, и не в каждом блоке
+   ========================================================================== */
+.v3 .msg {
+  width: calc(360 * var(--mu)); min-width: 288px;
+  padding: calc(12 * var(--mu)) calc(16 * var(--mu)) calc(13 * var(--mu)) calc(12 * var(--mu));
+  column-gap: calc(11 * var(--mu));
+  border-radius: max(18px, calc(24 * var(--mu)));
+  /* стекло: почти прозрачная подложка, сильное размытие и насыщенность, светлая кромка */
+  background: linear-gradient(180deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .44) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(1.9) brightness(1.08);
+  backdrop-filter: blur(24px) saturate(1.9) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .75),          /* блик по верхней кромке */
+    inset 0 -1px 0 rgba(255, 255, 255, .18),
+    inset 0 0 0 .5px rgba(255, 255, 255, .45),
+    0 12px 32px -14px rgba(0, 0, 0, .35);
+  isolation: isolate;
+}
+/* кромка «жидкого стекла»: светлый край слева сверху и справа снизу, как преломление */
+.v3 .msg::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .08) 38%, rgba(255, 255, 255, .05) 62%, rgba(255, 255, 255, .55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.v3 .msg__ava { width: calc(40 * var(--mu)); height: calc(40 * var(--mu)); min-width: 34px; min-height: 34px; }
+.v3 .msg__name { font-weight: 600; color: rgba(0, 0, 0, .92); }
+.v3 .msg__time { color: rgba(0, 0, 0, .48); }
+.v3 .msg__text { color: rgba(0, 0, 0, .86); }
+.v3 .msg__app { display: none; }
+/* анимация появления — в партитуре GSAP, CSS-анимации v2 выключены */
+.v3 .hero__note .msg { animation: none; }
+
+/* ==========================================================================
+   Этап 01 · Первый экран
+   ========================================================================== */
+.v3 .hero__bg { background: #f4f0ea; }                 /* тёплый белый, пока фото не проявилось */
+.v3 .hero__media {
+  left: 0; top: 0; width: 100%; height: 100lvh; aspect-ratio: auto;
+  transform-origin: 63% 50%;                            /* наезд камеры — к стеклу бассейна */
+}
+.v3 .hero__photo, .v3 .hero__film {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 46%;
+}
+.v3 .hero__film { opacity: 0; }
+.v3 .hero__stage::after { display: none; }              /* без затемнения под шапкой */
+.v3 .hero__fade { opacity: 1; translate: none; }        /* прозрачность ведёт GSAP */
+.v3 .is-faded .hero__fade { visibility: visible; }
+.v3 .hero__note .msg--h2 { margin-left: calc(-18 * var(--mu)); }
+
+/* ==========================================================================
+   Этап 02 · Квартира · манифест
+   ========================================================================== */
+.mf { position: relative; z-index: 2; height: 260svh; background: #efe9e1; color: #15120f; }
+.mf__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+/* фото: сначала на весь экран, на скролле уезжает в окно справа (clip-path ведёт GSAP) */
+.mf__photo { position: absolute; inset: 0; margin: 0; overflow: hidden; }
+.mf__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.mf__body {
+  position: absolute; left: var(--gutter); top: 50%; transform: translateY(-38%);
+  width: max-content; max-width: calc(50vw - 2 * var(--gutter));
+}
+.mf__mark { width: calc(32 * var(--ds)); height: calc(32 * var(--ds)); min-width: 22px; min-height: 22px; display: block; margin-bottom: calc(40 * var(--d)); }
+.mf__title {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 200;
+  font-size: max(32px, calc(64 * var(--d))); line-height: 1.02; letter-spacing: -0.045em;
+}
+.mf__ln { display: block; white-space: nowrap; }
+.mf__facts {
+  display: flex; flex-wrap: wrap; align-items: center; gap: calc(12 * var(--d)) calc(28 * var(--d));
+  margin: calc(48 * var(--d)) 0 0; padding: 0; list-style: none;
+  font-size: var(--fs-s); letter-spacing: -0.01em; text-transform: uppercase;
+}
+.mf__facts li + li::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-right: calc(28 * var(--d)); border-radius: 50%; background: currentColor; vertical-align: middle; transform: translateY(-1px); }
+.mf__facts li:last-child { flex-basis: 100%; margin-top: calc(28 * var(--d)); }
+.mf__facts li:last-child::before { display: none; }
+.mf__cta { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+.mf__cta span { display: inline-block; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.mf__cta:hover span { transform: translate(3px, -3px); }
+
+@media (max-width: 767.98px) {
+  .mf { height: auto; }
+  .mf__stage { position: relative; height: 100svh; }
+  .mf__body { left: 20px; right: 20px; width: auto; max-width: none; top: auto; bottom: 32px; transform: none; }
+  .mf__ln { white-space: normal; }
+}

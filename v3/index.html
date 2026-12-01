@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="ru" class="v3">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Весна — Мелон Строй</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="ЖК бизнес-класса «Весна» от Мелон Строй: свои люди и соседи, которые знакомятся ещё до ключей. 15 минут пешком до ВДНХ, цена котлована, ключи в III квартале 2028.">
+  <!-- превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Мелон Строй">
+  <meta property="og:title" content="Весна — свои люди. ЖК бизнес-класса у ВДНХ">
+  <meta property="og:description" content="Соседи знакомятся ещё до ключей. Парк, два бассейна, спортзал и коворкинг в квартале, цена котлована.">
+  <meta property="og:url" content="https://elianoramullagalieva.github.io/vesna-site/">
+  <meta property="og:image" content="https://elianoramullagalieva.github.io/vesna-site/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#4F4C51">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Шрифты: Geologica — «Весна» и логотип, Onest — остальное. Не блокируют показ (правило 09) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..400&family=Onest:wght@200..500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..400&family=Onest:wght@200..500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..400&family=Onest:wght@200..500&display=swap"></noscript>
+  <!-- Широкие экраны: стартовый кадр — постер из видео. Остальные: картинка с дорисованным небом -->
+  <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 16/10)"
+        imagesrcset="assets/img/hero-top-2560.avif 2560w, assets/img/hero-top-3840.avif 3840w, assets/img/hero-top-6016.avif 6016w"
+        imagesizes="122vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(max-aspect-ratio: 1599/1000)"
+        imagesrcset="assets/img/hero-1280.webp 1280w, assets/img/hero-2200.webp 2200w, assets/img/hero-3200.webp 3200w, assets/img/hero-4400.webp 4400w"
+        imagesizes="(max-width: 767.98px) 159vw, (max-width: 1199.98px) and (orientation: portrait) 159vw, 122vw"
+        fetchpriority="high">
+
+  <!-- Прелоадер: критичные стили прямо здесь, чтобы он показался раньше всего остального -->
+  <style>
+    .loader{display:none}
+    html.is-loading{overflow:hidden}
+    html.is-loading .loader{display:block}
+    .loader{position:fixed;inset:0;z-index:1000;color:#fff;background:radial-gradient(ellipse 55% 35% at 16% 22%,rgba(196,160,138,.22),rgba(196,160,138,0) 70%),radial-gradient(ellipse 70% 32% at 50% 102%,rgba(206,176,146,.38),rgba(206,176,146,0) 72%),linear-gradient(180deg,#4F4C51 0%,#5D585B 28%,#6F6764 52%,#887B72 76%,#A08E80 100%);font-family:Onest,"Helvetica Neue",Arial,sans-serif;font-weight:300;
+      --g:max(16px,calc(70*100vw/1920));overflow:hidden;
+      clip-path:inset(0 0 0 0);transition:clip-path .95s cubic-bezier(.77,0,.18,1)}
+    .loader.is-leaving{clip-path:inset(0 0 100% 0)}
+    .loader__in{position:absolute;inset:0;transition:transform .95s cubic-bezier(.77,0,.18,1),opacity .6s ease}
+    .loader.is-leaving .loader__in{transform:translateY(-6vh);opacity:.2}
+    .loader__glow{position:absolute;left:50%;top:46%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);border-radius:50%;
+      background:radial-gradient(circle,rgba(255,253,250,.16),rgba(255,253,250,.05) 40%,rgba(255,253,250,0) 66%);pointer-events:none}
+    .loader__cube{position:absolute;left:50%;top:46%;width:min(46vmin,420px);height:min(46vmin,420px);transform:translate(-50%,-50%);display:block}
+    .loader__brand{position:absolute;left:var(--g);top:max(30px,calc(62*100vw/1920));display:flex;align-items:center;gap:10px;
+      font-size:max(15px,calc(24*100vw/1920));letter-spacing:.02em;text-transform:uppercase;font-weight:400}
+    .loader__brand svg{width:1.3em;height:1.3em;fill:currentColor}
+    .loader__num{position:absolute;left:var(--g);bottom:calc(var(--g) + 30px);margin:0;font-family:Geologica,Onest,sans-serif;font-weight:200;
+      font-size:clamp(72px,10vw,176px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .loader__num small{font-size:.22em;letter-spacing:0;margin-left:.3em;color:rgba(255,255,255,.7);vertical-align:top}
+    .loader__bar{position:absolute;left:var(--g);right:var(--g);bottom:var(--g);height:1px;background:rgba(255,255,255,.3)}
+    .loader__bar i{position:absolute;inset:0;background:#fff;transform-origin:left center;transform:scaleX(var(--lp,0))}
+    .loader.is-done .loader__num{animation:loader-done .5s ease}
+    @keyframes loader-done{50%{opacity:.55}}
+    .loader__in>*{animation:loader-in .7s cubic-bezier(.19,1,.22,1) backwards}
+    @keyframes loader-in{from{opacity:0;transform:translateY(10px)}}
+    .loader__cube{animation:loader-cube 1s cubic-bezier(.19,1,.22,1) backwards}
+    @keyframes loader-cube{from{opacity:0;transform:translate(-50%,-46%) scale(.92)}}
+    @media (max-width:767.98px){
+      .loader__cube{top:42%;width:72vw;height:72vw}
+      .loader__glow{top:42%}
+      .loader__num{bottom:calc(var(--g) + 26px)}
+    }
+    @media (prefers-reduced-motion:reduce){.loader,.loader__in{transition-duration:.3s}}
+  </style>
+
+  <link rel="stylesheet" href="v3/css/hero.css?v=44">
+  <link rel="stylesheet" href="v3/css/type.css?v=3">
+  <link rel="stylesheet" href="v3/css/plans.css?v=29">
+  <link rel="stylesheet" href="v3/css/blocks.css?v=48">
+  <link rel="stylesheet" href="v3/css/ui.css?v=4">
+  <link rel="stylesheet" href="v3/css/v2.css?v=17">
+  <link rel="stylesheet" href="v3/css/v3.css?v=1">
+  <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
+  <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
+  <!-- старый Safari: без clamp()/svh — стили переписываются на понятные ему (современным браузерам скрипт не нужен, выходит сразу) -->
+  <script src="v3/js/legacy.js?v=1"></script>
+</head>
+<body>
+  <!-- Иконки из макета (Figma) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 32.0389 32.0389">
+      <path fill="currentColor" d="M14.4175 12.3883H17.6214V0H14.4175V12.3883ZM14.4175 19.6505H17.6214V32.0388H14.4175V19.6505ZM12.3883 14.4175V17.6214H0V14.4175H12.3883ZM19.6505 14.4175V17.6214H32.0388V14.4175H19.6505Z"/>
+      <path fill="currentColor" d="M2.30505 0.0388349L10.6351 8.36893L8.36893 10.6351L0.0388349 2.30505L2.30505 0.0388349Z"/>
+      <path fill="currentColor" d="M21.5202 20.5308L25.3977 22.086L24.5463 26.8948L20.6687 25.3396L21.5202 20.5308Z"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 26 26">
+      <g fill="none" stroke="currentColor" vector-effect="non-scaling-stroke">
+        <path vector-effect="non-scaling-stroke" d="M21.125 13C21.125 18.4744 15.0955 22.1544 13.4247 23.069C13.1563 23.2159 12.8437 23.2159 12.5753 23.069C10.9045 22.1544 4.875 18.4744 4.875 13C4.875 8.125 8.81184 4.875 13 4.875C17.3333 4.875 21.125 8.125 21.125 13Z"/>
+        <path vector-effect="non-scaling-stroke" d="M16.8333 13C16.8333 15.1171 15.1171 16.8333 13 16.8333C10.8829 16.8333 9.16667 15.1171 9.16667 13C9.16667 10.8829 10.8829 9.16667 13 9.16667C15.1171 9.16667 16.8333 10.8829 16.8333 13Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" d="M20.3552 16.3552L17.7071 13.7071C17.3166 13.3166 16.6834 13.3166 16.2929 13.7071L15.2717 14.7283C15.1095 14.8905 14.8615 14.9308 14.6563 14.8281C12.2829 13.6415 10.3585 11.7171 9.17187 9.34373C9.06923 9.13846 9.10946 8.89054 9.27175 8.72825L10.2929 7.70711C10.6834 7.31658 10.6834 6.68342 10.2929 6.29289L7.64477 3.64477C7.28867 3.28867 6.71133 3.28867 6.35523 3.64477C4.43001 5.56999 4.21341 8.61788 5.84701 10.796L7.02857 12.3714C8.33622 14.115 9.88504 15.6638 11.6286 16.9714L13.204 18.153C15.3821 19.7866 18.43 19.57 20.3552 17.6448C20.7113 17.2887 20.7113 16.7113 20.3552 16.3552Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M4.16667 10L3.81311 9.64645L3.45956 10L3.81311 10.3536L4.16667 10ZM14.1667 10.5C14.4428 10.5 14.6667 10.2761 14.6667 10C14.6667 9.72386 14.4428 9.5 14.1667 9.5V10V10.5ZM7.5 6.66667L7.14645 6.31311L3.81311 9.64645L4.16667 10L4.52022 10.3536L7.85355 7.02022L7.5 6.66667ZM4.16667 10L3.81311 10.3536L7.14645 13.6869L7.5 13.3333L7.85355 12.9798L4.52022 9.64645L4.16667 10ZM4.16667 10V10.5H14.1667V10V9.5H4.16667V10Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Шапка остаётся на весь скролл: меню, логотип, телефон и «Заказать звонок» всегда под рукой -->
+  <div class="page-bg" aria-hidden="true"></div>
+  <header class="site-header">
+    <button class="menu-btn" type="button" aria-label="Открыть меню">
+      <svg class="menu-btn__icon menu-btn__icon--d" viewBox="0 0 52 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 1H52M0 17H43M0 33H52"/></svg>
+      <svg class="menu-btn__icon menu-btn__icon--m" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M16 15.35H44M24 21.35H44M16 27.35H44"/></svg>
+    </button>
+
+    <a class="logo" href="./" aria-label="Мелон Строй — на главную">
+      <svg class="logo__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="logo__text">Мелон Строй</span>
+    </a>
+
+    <div class="contacts">
+      <a class="contacts__phone" href="tel:+74951250810">+7 (495) 125-08-10</a>
+      <span class="contacts__hours">Ежедневно с&nbsp;9:00 до&nbsp;21:00</span>
+    </div>
+
+    <a class="glass glass--tint callback" href="#callback">
+      <span class="callback__icon" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+      <span>Заказать звонок</span>
+    </a>
+  </header>
+
+  <main>
+    <!--
+      Первый экран.
+      --hero-scroll — длина прокрутки секции в svh: экран «прилипает», видео (13 с) проигрывается скроллом.
+    -->
+    <section class="hero" data-hero style="--hero-scroll: 190">
+      <div class="hero__stage">
+        <div class="hero__bg">
+          <div class="hero__media" data-hero-media>
+            <!-- Этап 01: башня с бассейном на крыше. Фото — стоп-кадр будущего видео-залёта (Ряд Б, Blender v10) -->
+            <img class="hero__photo" src="assets/img/v3/hero.webp" srcset="assets/img/v3/hero-1280.webp 1280w, assets/img/v3/hero.webp 2048w" sizes="100vw"
+                 alt="Башня «Весны» с бассейном на крыше над лесом и рекой" fetchpriority="high" decoding="async">
+            <!-- Видео-залёт: положить файл в assets/video/hero-zalet.mp4 и раскомментировать — проигрывается скроллом (scrub) -->
+            <!-- <video class="hero__film" muted playsinline preload="auto" data-scrub src="assets/video/hero-zalet.mp4"></video> -->
+          </div>
+        </div>
+
+        <!--
+          Мобильная сцена: под окном с роликом — подпись того, что в кадре, счётчик и линия «загрузки».
+          Главы переключаются по доле ролика (data-at). Проверьте формулировки — они описывают кадры.
+        -->
+        <div class="story" aria-hidden="true">
+          <div class="story__row">
+            <ol class="story__caps">
+              <li data-at="0"><span class="story__text">Панорамное остекление и&nbsp;тёплый камень фасада</span></li>
+              <li data-at="0.25"><span class="story__text">Входная группа с&nbsp;лобби и&nbsp;ресепшн</span></li>
+              <li data-at="0.66"><span class="story__text">Озеленённые террасы на&nbsp;верхних этажах</span></li>
+              <li data-at="0.87"><span class="story__text">Гостиные с&nbsp;видом на&nbsp;закат</span></li>
+            </ol>
+            <span class="story__count">0%</span>
+          </div>
+          <div class="story__line"><b></b></div>
+          <p class="story__place">
+            <svg class="story__pin" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>15&nbsp;минут пешком до&nbsp;ВДНХ</span>
+          </p>
+        </div>
+
+        <div class="hero__content">
+          <a class="glass location hero__fade d-keep" href="#location">
+            <svg class="location__icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>15&nbsp;минут пешком до&nbsp;ВДНХ</span>
+          </a>
+
+          <div class="hero__heading hero__fade m-keep">
+            <h1 class="hero__title" data-hero-title><span class="hero__title-i">Весна</span></h1>
+            <p class="hero__terms">
+              <span>Цена котлована</span>
+              <i class="hero__dot" aria-hidden="true"></i>
+              <span>Ключи —&nbsp;III <span class="only-d">квартал</span><span class="only-m">кв</span>&nbsp;2028</span>
+            </p>
+          </div>
+
+          <div class="hero__bottom">
+            <a class="hero__cta hero__fade m-keep" href="#flats">
+              <span>Выбрать квартиру</span>
+              <span class="hero__cta-icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+            </a>
+
+            <ul class="hero__prices" aria-label="Цены на квартиры">
+              <li class="glass glass--tint price hero__fade m-keep"><span class="price__type">Студии</span> <span class="price__value">от&nbsp;40&nbsp;млн</span></li>
+              <li class="glass glass--tint price hero__fade m-keep"><span class="price__type">1-ком</span> <span class="price__value">от&nbsp;52&nbsp;млн</span></li>
+              <li class="glass glass--tint price hero__fade m-keep"><span class="price__type">3-ком</span> <span class="price__value">от&nbsp;70&nbsp;млн</span></li>
+            </ul>
+
+            <!-- Переписка соседей — сквозной мотив сайта: жители говорят сами -->
+            <div class="hero__note hero__fade msgs" aria-label="Сообщения жителей">
+              <div class="msg msg--h1"><span class="msg__ava"><img src="assets/img/v2/ava/a1.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Аня, корпус 2</b><span class="msg__time">сейчас</span></span><span class="msg__text">Кто на&nbsp;14-м в&nbsp;первом корпусе? Похоже, будем соседями 👋</span></span></div>
+              <div class="msg msg--h2"><span class="msg__ava"><img src="assets/img/v2/ava/a7.webp?v=4" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Илья</b><span class="msg__time">сейчас</span></span><span class="msg__text">Я на&nbsp;15-м 🙂 В&nbsp;субботу пойдём на&nbsp;экскурсию по&nbsp;стройке, увидимся?</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Этап 02 · Квартира · манифест: живая гостиная, манифест построчно из тумана. Сообщений здесь нет — говорит манифест -->
+    <section class="mf" id="manifest" data-bg="#efe9e1" data-light aria-labelledby="mf-title">
+      <div class="mf__stage">
+        <figure class="mf__photo"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="100vw" alt="Мама кружит дочку в гостиной, папа режет апельсины на кухне" loading="lazy" decoding="async"></figure>
+        <div class="mf__body">
+          <svg class="mf__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+          <h2 class="mf__title" id="mf-title"><span class="mf__ln">Квартира&nbsp;— это стены.</span> <span class="mf__ln">Жизнь&nbsp;— это люди вокруг.</span></h2>
+          <ul class="mf__facts">
+            <li>Цена котлована</li>
+            <li>Ключи&nbsp;— III&nbsp;квартал 2028</li>
+            <li><a class="mf__cta" href="#flats">Выбрать квартиру <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Заглушка следующего блока, чтобы было куда скроллить -->
+    <!--
+      Блок 2 — Планировки. Фильтры, двойные ползунки, карточки, карточка планировки с выбором квартиры.
+      Данные квартир сейчас демонстрационные (js/plans.js → LAYOUTS) — заменить на выгрузку от застройщика.
+    -->
+    <section class="plans" id="flats" data-bg="#ffffff" data-light data-seq aria-labelledby="plans-title">
+      <div class="plans__head">
+        <div class="plans__intro">
+          <h2 class="plans__title" id="plans-title" data-lines style="--dl:0ms">Выберите планировку</h2>
+          <p class="plans__lede" data-a="fade" style="--dl:220ms">Задайте бюджет, площадь и&nbsp;этаж&nbsp;— покажем подходящие планировки и&nbsp;свободные квартиры в&nbsp;них.</p>
+        </div>
+        <p class="plans__total" aria-live="polite">
+          <span class="plans__total-num" data-count-flats>0</span>
+          <span class="plans__total-txt" data-count-flats-txt>квартир под ваши условия</span>
+        </p>
+      </div>
+
+      <div class="plans__body">
+        <!-- Фильтры: на ПК — колонка слева, на телефоне — нижняя шторка -->
+        <aside class="filters" id="filters" aria-label="Фильтры" data-sheet>
+          <div class="filters__sheet-head">
+            <span class="filters__sheet-title">Фильтры</span>
+            <button class="icon-btn" type="button" data-close-filters aria-label="Закрыть фильтры">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+            </button>
+          </div>
+
+          <div class="filters__scroll">
+            <fieldset class="fgroup">
+              <legend class="fgroup__label">Комнатность</legend>
+              <div class="chips" data-filter="rooms">
+                <button type="button" class="chip" data-v="s" aria-pressed="false">Студия</button>
+                <button type="button" class="chip" data-v="1" aria-pressed="false">1</button>
+                <button type="button" class="chip" data-v="2" aria-pressed="false">2</button>
+                <button type="button" class="chip" data-v="3" aria-pressed="false">3</button>
+                <button type="button" class="chip" data-v="4" aria-pressed="false">4</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="fgroup">
+              <legend class="fgroup__label">Стоимость, млн&nbsp;₽</legend>
+              <div class="range" data-range="price" data-step="0.5" data-unit="млн ₽" data-dec="1"></div>
+            </fieldset>
+
+            <fieldset class="fgroup">
+              <legend class="fgroup__label">Площадь, м²</legend>
+              <div class="range" data-range="area" data-step="1" data-unit="м²" data-dec="0"></div>
+            </fieldset>
+
+            <fieldset class="fgroup">
+              <legend class="fgroup__label">Этаж</legend>
+              <div class="range" data-range="floor" data-step="1" data-unit="этаж" data-dec="0"></div>
+            </fieldset>
+
+            <fieldset class="fgroup">
+              <legend class="fgroup__label">Отделка</legend>
+              <div class="chips" data-filter="fin">
+                <button type="button" class="chip" data-v="pre" aria-pressed="false">Предчистовая</button>
+                <button type="button" class="chip" data-v="turn" aria-pressed="false">Под ключ</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="fgroup">
+              <legend class="fgroup__label">Особенности</legend>
+              <div class="chips" data-filter="feat">
+                <button type="button" class="chip" data-v="park" aria-pressed="false">Вид на&nbsp;парк</button>
+                <button type="button" class="chip" data-v="corner" aria-pressed="false">Угловая</button>
+                <button type="button" class="chip" data-v="terr" aria-pressed="false">С&nbsp;террасой</button>
+              </div>
+            </fieldset>
+
+            <button type="button" class="link-btn" data-reset>Сбросить фильтры</button>
+          </div>
+
+          <div class="filters__sheet-foot">
+            <button type="button" class="pill-btn pill-btn--dark" data-close-filters>
+              <span data-apply-label>Показать</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="results">
+          <div class="results__bar">
+            <!-- Телефон: быстрые кнопки комнатности + «Фильтры» -->
+            <div class="chips chips--quick" data-filter="rooms" aria-label="Комнатность">
+              <button type="button" class="chip" data-v="s" aria-pressed="false">Студия</button>
+              <button type="button" class="chip" data-v="1" aria-pressed="false">1</button>
+              <button type="button" class="chip" data-v="2" aria-pressed="false">2</button>
+              <button type="button" class="chip" data-v="3" aria-pressed="false">3</button>
+              <button type="button" class="chip" data-v="4" aria-pressed="false">4</button>
+            </div>
+            <p class="results__count" data-count-layouts>—</p>
+            <div class="results__tools">
+              <button type="button" class="pill-btn filters-open" data-open-filters aria-controls="filters" aria-expanded="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+                Фильтры<span class="badge" data-filters-badge hidden></span>
+              </button>
+              <div class="sort" data-sort>
+                <button type="button" class="sort__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Сортировка">
+                  <span data-sort-label>Сначала дешевле</span>
+                  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <ul class="sort__menu" role="listbox" tabindex="-1" aria-label="Сортировка" hidden>
+                  <li role="option" data-v="price-asc" aria-selected="true">Сначала дешевле</li>
+                  <li role="option" data-v="price-desc" aria-selected="false">Сначала дороже</li>
+                  <li role="option" data-v="area-asc" aria-selected="false">Площадь по возрастанию</li>
+                  <li role="option" data-v="area-desc" aria-selected="false">Площадь по убыванию</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <ul class="cards" data-cards></ul>
+
+          <div class="empty" data-empty hidden>
+            <p class="empty__title">Под эти условия квартир нет</p>
+            <p class="empty__text">Расширьте бюджет или площадь, либо снимите часть фильтров.</p>
+            <button type="button" class="pill-btn" data-reset>Сбросить фильтры</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточка планировки: справа на ПК, снизу на телефоне -->
+      <div class="drawer" data-drawer hidden>
+        <div class="drawer__overlay" data-close-drawer></div>
+        <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+          <div class="drawer__grip" aria-hidden="true"></div>
+          <button class="icon-btn drawer__close" type="button" data-close-drawer aria-label="Закрыть">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+          <div class="drawer__content" data-drawer-content></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Блок 3 — Инфраструктура: галерея из четырёх кадров ===================== -->
+    <section class="infra" id="infra" data-bg="#ffffff" data-light data-seq aria-labelledby="infra-title">
+      <div class="iv-head">
+        <h2 class="t-h2" id="infra-title" data-lines style="--dl:0ms">Детям есть чем заняться —<br class="d-br"> не&nbsp;выходя из&nbsp;квартала</h2>
+        <p class="iv-lede" data-a="fade" style="--dl:180ms">12+ кружков в&nbsp;самом квартале: робототехника, керамика, танцы, шахматы, английский, футбол и&nbsp;ещё шесть направлений. Ребёнок ходит сам, а&nbsp;вы знаете всех, с&nbsp;кем он&nbsp;дружит.</p>
+      </div>
+      <ul class="ivb-list">
+        <li class="ivb-item" style="--dl:60ms">
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/kindergarten.webp?v=3" srcset="assets/img/blocks/kindergarten-1000.webp?v=1 1000w, assets/img/blocks/kindergarten.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Детский сад во дворе: деревянный фасад, дети на беговеле и самокате" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="chip-glass chip-line t-cap" data-a="pop">во дворе</span></div>
+          <h3 class="t-h4" data-lines>Садик во дворе</h3>
+          <p class="t-s" data-a="fade">Встроенный садик на&nbsp;120 мест в&nbsp;первом корпусе. Не&nbsp;выходя за&nbsp;территорию.</p>
+        </li>
+        <li class="ivb-item" style="--dl:140ms">
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/school.webp?v=3" srcset="assets/img/blocks/school-1000.webp?v=1 1000w, assets/img/blocks/school.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Здание школы с деревянным фасадом" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="chip-glass chip-line t-cap" data-a="pop">5 минут пешком</span></div>
+          <h3 class="t-h4" data-lines>Школа</h3>
+          <p class="t-s" data-a="fade">Ребёнок доходит сам. Без&nbsp;машины, без&nbsp;переходов через&nbsp;шоссе.</p>
+        </li>
+        <li class="ivb-item" style="--dl:220ms">
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/clinic.webp?v=3" srcset="assets/img/blocks/clinic-1000.webp?v=1 1000w, assets/img/blocks/clinic.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Вход в поликлинику под деревянным козырьком" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="chip-glass chip-line t-cap" data-a="pop">6 минут пешком</span></div>
+          <h3 class="t-h4" data-lines>Поликлиника</h3>
+          <p class="t-s" data-a="fade">Детское отделение. Взрослая поликлиника — в&nbsp;соседнем квартале.</p>
+        </li>
+        <li class="ivb-item" style="--dl:300ms">
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/kids-center.webp?v=3" srcset="assets/img/blocks/kids-center-1000.webp?v=1 1000w, assets/img/blocks/kids-center.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Класс детского центра: стол для рисования и мольберты" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="chip-glass chip-line t-cap" data-a="pop">7 минут пешком</span></div>
+          <h3 class="t-h4" data-lines>Детский центр</h3>
+          <p class="t-s" data-a="fade">Кружки, рисование и&nbsp;подготовка к&nbsp;школе — рядом с&nbsp;домом.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== Блоки 4–8: закреплённая сцена =====================
+         Сцена прилипает к экрану, колесо не двигает страницу, а переключает кадры:
+         карта → парк → бассейн → спортзал → коворкинг. Логика — js/reel.js. -->
+    <div class="reel" data-reel>
+      <div class="reel__stage">
+      <!-- ===================== Блок 4 — Карта квартала ===================== -->
+      <section class="map scene" id="map" data-scene data-bg="#151514" aria-labelledby="map-title" data-map data-seq>
+        <div class="map__head">
+          <h2 class="t-h3" id="map-title" data-lines style="--dl:200ms">Посмотрите, что <br>внутри квартала</h2>
+        </div>
+
+        <div class="map__viewport" data-map-viewport>
+          <div class="map__canvas" data-map-canvas>
+            <img class="map__img" src="assets/img/blocks/map-aerial.webp?v=1" width="2048" height="1152" alt="Квартал с высоты: три корпуса среди леса, двор с детской площадкой, садик, школа и поликлиника" loading="lazy" decoding="async">
+            <!-- точки: координаты в % от картинки; порядок = порядок листания стрелками -->
+            <button class="map__pin" type="button" style="--x:44.7%;--y:78.5%" data-i="0" aria-label="Детский сад"></button>
+            <button class="map__pin" type="button" style="--x:55.3%;--y:67.5%" data-i="1" aria-label="Детская площадка"></button>
+            <button class="map__pin" type="button" style="--x:89.5%;--y:35.5%" data-i="2" aria-label="Школа"></button>
+            <button class="map__pin" type="button" style="--x:25.3%;--y:81%" data-i="3" aria-label="Площадка для малышей"></button>
+            <button class="map__pin" type="button" style="--x:76.5%;--y:82%" data-i="4" aria-label="Поликлиника"></button>
+            <button class="map__pin" type="button" style="--x:27%;--y:44%" data-i="5" aria-label="Корпус 1"></button>
+            <button class="map__pin" type="button" style="--x:46.7%;--y:33%" data-i="6" aria-label="Корпус 2"></button>
+            <button class="map__pin" type="button" style="--x:69.7%;--y:45%" data-i="7" aria-label="Корпус 3"></button>
+          </div>
+        </div>
+
+        <div class="map-card" data-map-card role="dialog" aria-labelledby="map-card-title" hidden>
+          <div class="map-card__photo">
+            <img data-mc-img src="" alt="" width="300" height="209">
+            <button class="map-card__close" type="button" data-mc-close aria-label="Закрыть карточку">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>
+            </button>
+          </div>
+          <div class="map-card__body" data-mc-body>
+            <h3 class="t-h4" id="map-card-title" data-mc-title></h3>
+            <p class="t-s" data-mc-text></p>
+          </div>
+          <div class="map-card__nav">
+            <button class="t-m" type="button" data-mc-prev aria-label="Предыдущий объект">←</button>
+            <span class="t-cap" data-mc-count aria-live="polite"></span>
+            <button class="t-m" type="button" data-mc-next aria-label="Следующий объект">→</button>
+          </div>
+        </div>
+
+        <p class="bigword map__word" aria-hidden="true"><span>Карта</span></p>
+      </section>
+
+        <!-- Парк -->
+        <section class="park scene" id="park" data-scene aria-labelledby="park-title">
+          <div class="scene__media park__media">
+            <!-- сюда встанет видео: <video autoplay muted loop playsinline poster="…"> -->
+            <img src="assets/img/blocks/park.webp?v=4" width="2048" height="1152" alt="" decoding="async">
+          </div>
+          <div class="msg scene-msg park__msg park__msg--summer" data-ph="p1"><span class="msg__ava"><img src="assets/img/v2/ava/a6.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Ольга, корпус 1</b><span class="msg__time">сейчас</span></span><span class="msg__text">Летом&nbsp;— велосипеды и&nbsp;прогулки до&nbsp;озера 🚲</span></span></div>
+          <div class="msg scene-msg park__msg park__msg--winter" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Денис</b><span class="msg__time">сейчас</span></span><span class="msg__text">А&nbsp;зимой лыжи и&nbsp;каток в&nbsp;15&nbsp;минутах от&nbsp;подъезда ⛸</span></span></div>
+          <div class="park__text">
+            <h2 class="t-h2" id="park-title" data-ph="h"><span class="ln"><span class="ln__i">Лосиный остров</span></span><span class="ln"><span class="ln__i" style="--li:1">начинается за&nbsp;двором</span></span></h2>
+            <ul class="stats" data-ph="s">
+              <li style="--i:0"><b class="t-h3"><span data-count="6">6</span> мин</b><span class="t-cap">до парка</span></li>
+              <li style="--i:1"><b class="t-h3"><span data-count="15">15</span> мин</b><span class="t-cap">до метро ВДНХ</span></li>
+              <li style="--i:2"><b class="t-h3"><span data-count="3000">3&nbsp;000</span> га</b><span class="t-cap">леса в&nbsp;черте Москвы</span></li>
+            </ul>
+          </div>
+          <svg class="park__mark" data-ph="p2" aria-hidden="true"><use href="#i-mark"/></svg>
+          <p class="bigword park__word is-in" data-ph="w" aria-hidden="true"><span>Парк</span></p>
+        </section>
+
+        <!-- Бассейн -->
+        <section class="pool scene" id="pool" data-scene aria-label="Бассейн 25 метров на 30 этаже">
+          <div class="scene__media pool__media">
+            <img src="assets/img/blocks/pool.webp?v=5" width="2048" height="1157" alt="Бассейн с панорамными окнами и водопадом" decoding="async">
+          </div>
+          <p class="frame-note frame-note--caps" data-ph="h">2 бассейна — взрослый 1,3–1,7&nbsp;м глубины и&nbsp;детский 1&nbsp;м глубины</p>
+        <p class="chip-dark frame-chip t-m" data-ph="p1">
+          <span><span data-count="25">25</span> метров</span>
+          <i aria-hidden="true"></i>
+          <span><span data-count="30">30</span> этаж</span>
+        </p>
+          <div class="msg scene-msg pool__msg" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a9.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Марина, корпус 3</b><span class="msg__time">сейчас</span></span><span class="msg__text">Два бассейна&nbsp;— взрослый и&nbsp;детский. Пока плаваю, за&nbsp;ребёнка спокойна 💛</span></span></div>
+          <p class="bigword pool__word is-in" data-ph="w" aria-hidden="true"><span>Бассейн</span></p>
+        </section>
+
+        <!-- Спорт зал -->
+        <section class="frame gym scene" id="gym" data-scene aria-label="Спортзал 230 метров, 3 зоны">
+          <div class="scene__media frame__media">
+            <!-- сюда встанет видео спортзала -->
+            <img src="assets/img/blocks/gym.webp?v=4" width="2048" height="1152" alt="Спортзал с панорамными окнами и зеркальной стеной" decoding="async">
+          </div>
+        <p class="chip-dark chip-dark--s frame-chip frame-chip--low t-m" data-ph="p1">
+          <span><span data-count="230">230</span> метров</span>
+          <i aria-hidden="true"></i>
+          <span><span data-count="3">3</span> зоны</span>
+        </p>
+          <div class="msg scene-msg gym__msg" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a14.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Сергей</b><span class="msg__time">сейчас</span></span><span class="msg__text">Теперь без&nbsp;отмазок: тренируемся с&nbsp;соседями в&nbsp;7:00&nbsp;— слиться сложнее 💪</span></span></div>
+          <p class="bigword frame__word is-in" data-ph="w" aria-hidden="true"><span>Спорт зал</span></p>
+        </section>
+
+        <!-- Коворкинг -->
+        <section class="frame cowork scene" id="cowork" data-scene aria-label="Коворкинг 120 метров, 30 рабочих мест">
+          <div class="scene__media frame__media">
+            <!-- сюда встанет видео коворкинга -->
+            <img src="assets/img/blocks/cowork.webp?v=4" width="2048" height="1152" alt="Коворкинг: диваны, книжные полки, рабочие места" decoding="async">
+          </div>
+        <p class="chip-dark chip-dark--s frame-chip frame-chip--low t-m" data-ph="p1">
+          <span><span data-count="120">120</span> метров</span>
+          <i aria-hidden="true"></i>
+          <span><span data-count="30">30</span> рабочих мест</span>
+        </p>
+          <div class="msg scene-msg cowork__msg" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Денис</b><span class="msg__time">сейчас</span></span><span class="msg__text">Ждём всех на&nbsp;мафию в&nbsp;19:00 🎭 Лаунж, у&nbsp;картины</span></span></div>
+          <p class="bigword frame__word is-in" data-ph="w" aria-hidden="true"><span>Коворкинг</span></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         ВЕРСИЯ 2 · блоки 06–13 (макет «4 версия — основной поток»).
+         Стили — css/v2.css, логика — js/v2.js. Единица --u = меньшее из ширины/1920 и высоты/960:
+         на 1920×1080 это 1 px макета, на низком ноутбуке блок сжимается и влезает по высоте.
+         ====================================================================== -->
+
+    <!-- 05e · Жизнь в квартале: досуг соседей. Одна цель — захотеть в эту компанию (форма — в следующем блоке) -->
+    <section class="v2 lf" id="life" data-seq data-light data-bg="#ffffff" aria-labelledby="lf-title">
+      <div class="v2-in">
+        <div class="v2-headrow v2-headrow--h2 lf-head">
+          <h2 class="v2-h2" id="lf-title" data-lines style="--dl:0ms">Вся неделя<br>уже расписана</h2>
+          <div class="lf-side msgs" aria-label="Переписка соседей">
+            <div class="msg" data-a="fade" style="--dl:200ms"><span class="msg__ava"><img src="assets/img/v2/ava/a1.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Аня, корпус 2</b><span class="msg__time">2 мин назад</span></span><span class="msg__text">Кто в&nbsp;субботу на&nbsp;пробежку, а&nbsp;потом завтракать в&nbsp;лобби? 🏃‍♀️</span></span></div>
+            <div class="msg" data-a="fade" style="--dl:520ms"><span class="msg__ava"><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Денис</b><span class="msg__time">сейчас</span></span><span class="msg__text">Я! А&nbsp;вечером мафия&nbsp;— уже собираю стол на&nbsp;восьмерых 🎲</span></span></div>
+          </div>
+        </div>
+        <div class="lf-track" data-life tabindex="0" aria-label="События соседей, листаются вбок">
+        <ul class="lf-list">
+            <li class="lf-card" style="--dl:220ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:220ms"><img src="assets/img/blocks/park.webp?v=4" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"><span class="lf-when" data-a="pop" style="--dl:420ms">Сб&nbsp;·&nbsp;7:30</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:300ms">Пробежки вокруг озера</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:360ms">старт от&nbsp;лобби · 5&nbsp;км по&nbsp;Лосиному острову</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:420ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a1.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a13.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="14">14</b> соседей бегают</span></p>
+            </li>
+            <li class="lf-card" style="--dl:300ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:300ms"><img src="assets/img/blocks/cowork.webp?v=4" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="lf-when" data-a="pop" style="--dl:500ms">Вт&nbsp;·&nbsp;20:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:380ms">Мафия и&nbsp;настолки</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:440ms">лаунж на&nbsp;первом этаже</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:500ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a7.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a3.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a14.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="22">22</b> соседа играют</span></p>
+            </li>
+            <li class="lf-card" style="--dl:380ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:380ms"><img src="assets/img/v2/terrace-open.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="lf-when" data-a="pop" style="--dl:580ms">Раз в&nbsp;месяц&nbsp;·&nbsp;19:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:460ms">Ужины на&nbsp;террасе</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:520ms">общий стол на&nbsp;30&nbsp;этаже</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:580ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a9.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a2.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a16.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="38">38</b> соседей за&nbsp;столом</span></p>
+            </li>
+            <li class="lf-card" style="--dl:460ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:460ms"><img src="assets/img/v2/ceramics.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="lf-when" data-a="pop" style="--dl:660ms">Сб&nbsp;·&nbsp;11:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:540ms">Керамика для&nbsp;детей</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:600ms">детский центр во&nbsp;дворе</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:660ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a6.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a5.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a12.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="9">9</b> детей в&nbsp;группе</span></p>
+            </li>
+            <li class="lf-card" style="--dl:540ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:540ms"><img src="assets/img/blocks/gym.webp?v=4" alt="" loading="lazy" decoding="async" style="object-position:30% 55%"><span class="lf-when" data-a="pop" style="--dl:740ms">Пн, Ср, Пт&nbsp;·&nbsp;7:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:620ms">Утренняя функционалка</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:680ms">спортзал 230&nbsp;м²</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:740ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a15.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a4.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a8.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="17">17</b> соседей тренируются</span></p>
+            </li>
+            <li class="lf-card" style="--dl:620ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:620ms"><img src="assets/img/blocks/pool.webp?v=5" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="lf-when" data-a="pop" style="--dl:820ms">Чт&nbsp;·&nbsp;21:00</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:700ms">Вечер у&nbsp;бассейна</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:760ms">бассейн на&nbsp;30&nbsp;этаже</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:820ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a11.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a13.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="12">12</b> соседей плавают</span></p>
+            </li>
+            <li class="lf-card" style="--dl:700ms">
+              <div class="lf-photo" data-a="curtain" style="--dl:700ms"><img src="assets/img/v2/terrace-covered.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="lf-when" data-a="pop" style="--dl:900ms">Пт&nbsp;·&nbsp;20:30</span></div>
+              <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:780ms">Кино на&nbsp;крытой террасе</h3>
+              <p class="v2-cap lf-meta" data-a="fade" style="--dl:840ms">зимний сад на&nbsp;30&nbsp;этаже · пледы и&nbsp;чай</p>
+              <p class="lf-who v2-cap" data-a="fade" style="--dl:900ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a12.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a14.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a1.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="26">26</b> соседей смотрят</span></p>
+            </li>
+        </ul>
+        </div>
+        <div class="lf-foot">
+          <a class="lf-go v2-s" href="#neighbors" data-a="fade" style="--dl:700ms">Хочу в&nbsp;эту компанию <span aria-hidden="true">↓</span></a>
+          <div class="lf-progress" aria-hidden="true"><i></i></div>
+          <div class="lf-nav" data-a="fade" style="--dl:760ms">
+            <span class="lf-count v2-cap" aria-live="polite"><b data-lf-cur>01</b> / <span data-lf-total>07</span></span>
+            <button type="button" class="lf-arrow" data-lf="-1" aria-label="Назад">←</button>
+            <button type="button" class="lf-arrow lf-arrow--next" data-lf="1" aria-label="Вперёд">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Соседи появятся раньше ключей -->
+    <section class="v2 v2--gray nb" id="neighbors" data-seq data-light data-bg="#f5f5f5" aria-labelledby="nb-title">
+      <div class="v2-in">
+        <div class="v2-topline">
+          <p class="v2-crumbs v2-s" data-a="fade" style="--dl:0ms"><span>Знакомства</span><i>/</i><span>Клубы</span><i>/</i><span>Ужины</span><i>/</i><span>Дети</span></p>
+          <svg class="v2-sign" data-a="pop" style="--dl:120ms" viewBox="0 0 59 59" aria-hidden="true"><path d="M1.77 57.25L57.77 1.25M57.77 43.25V1.25H15.77"/></svg>
+        </div>
+
+        <div class="v2-headrow">
+          <h2 class="v2-mega" id="nb-title" data-lines style="--dl:80ms">Познакомьтесь<br>с&nbsp;будущими соседями</h2>
+          <div class="v2-side">
+            <a class="v2-thumb" href="#nb-form" data-a="curtain" style="--dl:260ms" aria-label="Перейти к форме вступления в чат">
+              <img src="assets/img/v2/chat-thumb.webp" width="720" height="399" alt="" loading="lazy" decoding="async">
+              <span class="v2-thumb__btn" aria-hidden="true">↗</span>
+            </a>
+            <p class="v2-s v2-side__cap" data-a="fade" style="--dl:420ms">Вступайте в&nbsp;чат и&nbsp;заводите друзей ещё до&nbsp;новоселья.</p>
+          </div>
+        </div>
+
+
+
+        <div class="v2-stage nb-stage" data-a="curtain" style="--dl:300ms">
+          <img class="v2-stage__img" src="assets/img/v2/chat.webp" width="2400" height="1355" alt="Гостиная с диваном и камином в тёплом вечернем свете" loading="lazy" decoding="async">
+          <!-- уведомления в стиле iOS: появляются по одному, новое сверху -->
+          <div class="ios-stack" data-ios aria-live="polite" aria-label="Сообщения из чата соседей"></div>
+
+          <form class="v2-form" id="nb-form" data-form="chat" novalidate>
+            <div class="v2-form__body">
+              <p class="v2-form__kicker">Чат соседей</p>
+              <h3 class="v2-form__title">Вступите в&nbsp;чат будущих жителей</h3>
+              <label class="v2-field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" maxlength="60" required></label>
+              <label class="v2-field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+              <p class="v2-form__label">Что&nbsp;вам интересно <i>— по&nbsp;желанию</i></p>
+              <div class="v2-pills" data-multi>
+                <button type="button" class="v2-pill" aria-pressed="false">Спорт</button>
+                <button type="button" class="v2-pill" aria-pressed="false">Дети</button>
+                <button type="button" class="v2-pill" aria-pressed="false">Ужины</button>
+                <button type="button" class="v2-pill" aria-pressed="false">Клубы</button>
+              </div>
+              <button type="submit" class="v2-btn v2-form__send" aria-disabled="true"><span>Вступить в&nbsp;чат</span><span aria-hidden="true">↗</span></button>
+              <p class="v2-form__note">Добавим в&nbsp;чат после короткого звонка&nbsp;— так в&nbsp;нём только будущие жители</p>
+              <label class="v2-agree"><input type="checkbox" name="agree" required><span class="v2-agree__box" aria-hidden="true"></span><span>Я даю <a href="#" onclick="return false">согласие на&nbsp;обработку персональных данных</a> и&nbsp;подтверждаю, что&nbsp;ознакомлен(а) с <a href="#" onclick="return false">Политикой обработки персональных данных</a></span></label>
+              <p class="v2-form__hint" aria-live="polite"></p>
+            </div>
+            <div class="v2-form__done" hidden>
+              <span class="v2-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <h3 class="v2-form__title">Вы в списке!</h3>
+              <p class="v2-s" data-done-text></p>
+              <ol class="v2-steps">
+                <li><span>01</span>Позвоним в&nbsp;течение дня и&nbsp;познакомимся</li>
+                <li><span>02</span>Добавим в&nbsp;чат будущих жителей</li>
+                <li><span>03</span>Знакомьтесь, договаривайтесь о&nbsp;пробежках и&nbsp;ужинах</li>
+              </ol>
+              <p class="v2-form__demo">Демо-версия сайта: заявка никуда не&nbsp;отправляется</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Ипотека: вся сумма до разговора с менеджером -->
+    <section class="v2 mg" id="mortgage" data-seq data-light data-bg="#ffffff" aria-labelledby="mg-title">
+      <div class="v2-in">
+        <div class="v2-rule" aria-hidden="true"></div>
+        <div class="v2-headrow v2-headrow--h2">
+          <h2 class="v2-h2" id="mg-title" data-lines style="--dl:0ms">Вся сумма&nbsp;—<br>до&nbsp;разговора с&nbsp;менеджером</h2>
+          <p class="v2-s v2-mute mg-lede" data-a="fade" style="--dl:160ms">Двигайте ползунки&nbsp;— платёж и&nbsp;предложения банков пересчитаются сразу. Заявка уходит в&nbsp;банки в&nbsp;один клик.</p>
+        </div>
+
+        <div class="mg-grid" data-mortgage>
+          <div class="mg-card mg-params" data-a="fade" style="--dl:220ms">
+            <div class="mg-row">
+              <div class="mg-row__head">
+                <div><p class="v2-cap mg-lbl">Стоимость квартиры</p><p class="mg-val" data-out="price">42 400 000&nbsp;₽</p></div>
+                <span class="mg-chip" data-out="flat">2-комн. · 64&nbsp;м²</span>
+              </div>
+              <div class="mg-range"><input type="range" min="5000000" max="80000000" step="100000" value="42400000" data-in="price" aria-label="Стоимость квартиры"><i class="mg-range__fill"></i></div>
+              <div class="mg-scale v2-cap"><span>5&nbsp;млн</span><span>80&nbsp;млн</span></div>
+            </div>
+            <div class="mg-row">
+              <div class="mg-row__head">
+                <div><p class="v2-cap mg-lbl">Первоначальный взнос</p><p class="mg-val"><span data-out="down">12 720 000&nbsp;₽</span> <span class="mg-badge" data-out="pct">30%</span></p></div>
+                <button type="button" class="mg-chip mg-chip--btn" data-toggle="trade" aria-pressed="false"><i class="mg-dot"></i>Трейд-ин в&nbsp;зачёт</button>
+              </div>
+              <div class="mg-range"><input type="range" min="20" max="90" step="1" value="30" data-in="pct" aria-label="Первоначальный взнос, процент"><i class="mg-range__fill"></i></div>
+              <div class="mg-scale v2-cap"><span>20%</span><span data-out="note"></span><span>90%</span></div>
+            </div>
+            <div class="mg-row mg-row--term">
+              <div><p class="v2-cap mg-lbl">Срок кредита</p><p class="mg-val" data-out="term">25&nbsp;лет</p></div>
+              <div class="mg-terms" role="radiogroup" aria-label="Срок кредита">
+                <button type="button" role="radio" aria-checked="false" data-term="10">10</button>
+                <button type="button" role="radio" aria-checked="false" data-term="15">15</button>
+                <button type="button" role="radio" aria-checked="false" data-term="20">20</button>
+                <button type="button" role="radio" aria-checked="true" data-term="25">25</button>
+                <button type="button" role="radio" aria-checked="false" data-term="30">30&nbsp;лет</button>
+              </div>
+            </div>
+            <div class="mg-conds">
+              <p class="v2-cap mg-lbl">Ваши условия&nbsp;— подберём программу</p>
+              <div class="mg-pills">
+                <button type="button" class="mg-pill" data-cond="kids" aria-pressed="true"><svg viewBox="0 0 12 9" aria-hidden="true"><path d="M1 4.5l3.2 3.2L11 1"/></svg>Дети до&nbsp;7&nbsp;лет</button>
+                <button type="button" class="mg-pill" data-cond="it" aria-pressed="false"><svg viewBox="0 0 12 9" aria-hidden="true"><path d="M1 4.5l3.2 3.2L11 1"/></svg>IT-специалист</button>
+                <button type="button" class="mg-pill" data-cond="mil" aria-pressed="false"><svg viewBox="0 0 12 9" aria-hidden="true"><path d="M1 4.5l3.2 3.2L11 1"/></svg>Военный</button>
+                <button type="button" class="mg-pill" data-cond="mat" aria-pressed="false"><svg viewBox="0 0 12 9" aria-hidden="true"><path d="M1 4.5l3.2 3.2L11 1"/></svg>Материнский капитал</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mg-card mg-result" data-a="fade" style="--dl:340ms">
+            <i class="mg-glow" aria-hidden="true"></i>
+            <div class="mg-result__top">
+              <p class="v2-cap mg-kicker">Ваша программа</p>
+              <span class="mg-prog"><i></i><span data-out="prog">Семейная ипотека · 5,4%</span></span>
+            </div>
+            <p class="v2-s mg-soft">Платёж в&nbsp;месяц <span data-out="bank">· Сбербанк</span></p>
+            <p class="mg-pay" data-out="pay" aria-live="polite">181 400&nbsp;₽</p>
+            <p class="v2-cap mg-soft2">Структура покупки</p>
+            <div class="mg-bar"><i data-out="barDown"></i><i data-out="barLoan"></i></div>
+            <div class="mg-legend v2-cap"><span><i class="w"></i>Взнос <b data-out="downM">12,72&nbsp;млн</b></span><span><i></i>Кредит <b data-out="loanM">29,68&nbsp;млн</b></span></div>
+            <dl class="mg-dl">
+              <div><dt>Сумма кредита</dt><dd data-out="loan">29 680 000&nbsp;₽</dd></div>
+              <div><dt data-out="overLbl">Переплата за&nbsp;25&nbsp;лет</dt><dd data-out="over">24 740 000&nbsp;₽</dd></div>
+            </dl>
+            <a class="mg-cta" href="#callback"><span>Получить одобрение</span><span class="mg-cta__note">Ответ за&nbsp;1 день</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="mg-banks-head v2-cap"><span>Предложения банков-партнёров</span><span class="v2-mute2">Расчёт предварительный и&nbsp;не&nbsp;является публичной офертой</span></div>
+        <div class="mg-banks" data-banks>
+          <button type="button" class="mg-bank" data-bank="sber" data-a="fade" style="--dl:440ms"><img src="assets/img/v2/banks/sber.svg" alt="" width="44" height="44"><span class="mg-bank__name">Сбербанк</span><span class="mg-bank__rate">ставка 5,4%</span><span class="mg-bank__best">Выгоднее всего</span><span class="mg-bank__pay"><b>181 400&nbsp;₽</b> / мес</span><span class="mg-bank__go" aria-hidden="true">↗</span></button>
+          <button type="button" class="mg-bank" data-bank="alfa" data-a="fade" style="--dl:500ms"><img src="assets/img/v2/banks/alfa.svg" alt="" width="44" height="44"><span class="mg-bank__name">Альфа-Банк</span><span class="mg-bank__rate">ставка 5,9%</span><span class="mg-bank__best">Выгоднее всего</span><span class="mg-bank__pay"><b>188 200&nbsp;₽</b> / мес</span><span class="mg-bank__go" aria-hidden="true">↗</span></button>
+          <button type="button" class="mg-bank" data-bank="vtb" data-a="fade" style="--dl:560ms"><img src="assets/img/v2/banks/vtb.svg" alt="" width="44" height="44"><span class="mg-bank__name">ВТБ</span><span class="mg-bank__rate">ставка 6,2%</span><span class="mg-bank__best">Выгоднее всего</span><span class="mg-bank__pay"><b>193 500&nbsp;₽</b> / мес</span><span class="mg-bank__go" aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Лучшее входит в стоимость (тёмный) -->
+    <section class="v2 v2--dark bs" id="best" data-seq data-bg="#0d0d0c" aria-labelledby="bs-title">
+      <div class="v2-in">
+        <p class="bs-lead v2-m" data-a="fade" style="--dl:0ms">Не&nbsp;опции за&nbsp;доплату&nbsp;—<br>то, что&nbsp;получает каждый житель.</p>
+        <div class="bs-photo" data-a="curtain" style="--dl:120ms">
+          <img src="assets/img/v2/best.webp" width="2048" height="1152" alt="Бассейн для жителей с водопадом и панорамными окнами" loading="lazy" decoding="async">
+          <span class="bs-pill">Бассейн для&nbsp;жителей</span>
+        </div>
+        <h2 class="bs-title" id="bs-title" aria-label="Лучшее входит в стоимость">
+          <span class="bs-w bs-w1"><span>Лучшее</span></span>
+          <span class="bs-w bs-w2"><span>входит</span></span>
+          <span class="bs-w bs-w3"><span>в</span></span>
+          <span class="bs-w bs-w4"><span>стоимость</span></span>
+        </h2>
+        <div class="bs-under">
+          <p class="v2-m bs-text" data-a="fade" style="--dl:700ms">Мы не&nbsp;продаём «пакеты» и&nbsp;опции. Потолки, окна, отделка и&nbsp;лобби одинаково хороши в&nbsp;каждой квартире&nbsp;— от&nbsp;студии до&nbsp;четырёхкомнатной.</p>
+          <a class="bs-link v2-s" href="#callback" data-a="fade" style="--dl:820ms">Получить 3 варианта отделки для&nbsp;своей квартиры <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="bs-table" data-best>
+          <div class="bs-thead v2-cap" data-a="fade" style="--dl:200ms"><span></span><span>Что&nbsp;входит</span><span>Обычно в&nbsp;новостройках</span><span>У&nbsp;нас&nbsp;— в&nbsp;каждой квартире</span></div>
+          <div class="bs-float" aria-hidden="true">
+            <img src="assets/img/v2/best-ceil.webp" alt="" data-i="0" class="is-on" decoding="async" loading="lazy">
+            <img src="assets/img/v2/best-windows.webp" alt="" data-i="1" decoding="async" loading="lazy">
+            <img src="assets/img/v2/best-finish.webp" alt="" data-i="2" decoding="async" loading="lazy">
+            <img src="assets/img/v2/best-storage.webp" alt="" data-i="3" decoding="async" loading="lazy">
+            <img src="assets/img/v2/best-lobby.webp" alt="" data-i="4" decoding="async" loading="lazy">
+          </div>
+          <div class="bs-row" data-i="0" tabindex="0" data-a="fade" style="--dl:260ms"><span class="bs-n">01</span><span class="bs-what">Потолки<br>3,1&nbsp;метра</span><s class="bs-old">2,7&nbsp;м</s><span class="bs-new"><b>3,1&nbsp;м</b><small>больше воздуха и&nbsp;света</small></span></div>
+          <div class="bs-row" data-i="1" tabindex="0" data-a="fade" style="--dl:320ms"><span class="bs-n">02</span><span class="bs-what">Окна в&nbsp;пол</span><s class="bs-old">1,5&nbsp;м от&nbsp;пола</s><span class="bs-new"><b>в&nbsp;пол, 2,8&nbsp;м</b><small>алюминиевый профиль</small></span></div>
+          <div class="bs-row" data-i="2" tabindex="0" data-a="fade" style="--dl:380ms"><span class="bs-n">03</span><span class="bs-what">3 вида<br>отделки</span><s class="bs-old">бетон или&nbsp;white box</s><span class="bs-new"><b>чистовая</b><small>3 палитры от&nbsp;дизайнеров</small></span></div>
+          <div class="bs-row" data-i="3" tabindex="0" data-a="fade" style="--dl:440ms"><span class="bs-n">04</span><span class="bs-what">Кладовая<br>по&nbsp;спец. цене</span><s class="bs-old">за&nbsp;доплату</s><span class="bs-new"><b>в&nbsp;цене квартиры</b><small>на&nbsp;−1&nbsp;этаже, рядом с&nbsp;лифтом</small></span></div>
+          <div class="bs-row" data-i="4" tabindex="0" data-a="fade" style="--dl:500ms"><span class="bs-n">05</span><span class="bs-what">Лобби<br>с&nbsp;консьержкой</span><s class="bs-old">проходной холл</s><span class="bs-new"><b>лобби 6&nbsp;м высотой</b><small>консьерж 24/7, колясочная, мойка лап</small></span></div>
+          <div class="bs-row" data-i="2" tabindex="0" data-a="fade" style="--dl:560ms"><span class="bs-n">06</span><span class="bs-what">Тишина</span><s class="bs-old">по&nbsp;нормам</s><span class="bs-new"><b>52&nbsp;дБ</b><small>шумоизоляция между квартирами</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Мы построили 4 дома -->
+    <section class="v2 bt" id="built" data-seq data-light data-bg="#ffffff" aria-labelledby="bt-title">
+      <div class="v2-in">
+        <div class="v2-rule" aria-hidden="true"></div>
+        <div class="bt-head">
+          <div>
+            <h2 class="v2-h2" id="bt-title" data-lines style="--dl:0ms">Мы построили 4 дома</h2>
+            <p class="v2-m v2-mute bt-lede" data-a="fade" style="--dl:160ms">Все четыре дома сданы, последний&nbsp;— на&nbsp;два месяца раньше срока. Можно приехать и&nbsp;посмотреть.</p>
+          </div>
+          <div class="bt-stats">
+            <div data-a="fade" style="--dl:240ms"><b class="v2-h2" data-countup="788">788</b><span class="v2-s">квартир передано<br>жителям</span></div>
+            <div data-a="fade" style="--dl:320ms"><b class="v2-h2" data-countup="4">4</b><span class="v2-s">дома сданы<br>с&nbsp;2021 года</span></div>
+            <div data-a="fade" style="--dl:400ms"><b class="v2-h2" data-countup="2">2</b><span class="v2-s">месяца&nbsp;— сдали<br>раньше срока</span></div>
+          </div>
+        </div>
+        <div class="bt-line" aria-hidden="true"></div>
+
+        <div class="bt-body" data-built>
+          <div class="bt-left">
+          <div class="bt-main" data-a="curtain" style="--dl:220ms">
+            <img src="assets/img/v2/house-tihiy.webp" width="1536" height="1024" alt="Клубный дом Тихий" data-main loading="lazy" decoding="async">
+            <span class="bt-pill"><i></i><span data-m="badge">Последний сданный</span></span>
+            <span class="bt-count v2-cap" data-m="count">04 / 04</span>
+            <div class="bt-cap">
+              <p class="v2-h3" data-m="name">Клубный дом Тихий</p>
+              <p class="v2-s" data-m="meta">96&nbsp;квартир · сдан в&nbsp;2025 · на&nbsp;2&nbsp;месяца раньше срока</p>
+            </div>
+            <span class="bt-year" data-m="year">2025</span>
+          </div>
+          <div class="bt-foot" data-a="fade" style="--dl:600ms">
+          <p class="v2-h4 bt-foot__t">Можно приехать и&nbsp;посмотреть&nbsp;— проведём по&nbsp;дворам, подъездам и&nbsp;квартирам жителей.</p>
+          <a class="v2-btn bt-foot__btn" href="#callback"><span>Записаться на&nbsp;экскурсию</span><span aria-hidden="true">↗</span></a>
+        </div>
+          </div>
+          <ol class="bt-list">
+            <li><button type="button" class="bt-item" data-k="0" data-a="fade" style="--dl:300ms"><span class="bt-n">01</span><span class="bt-t"><b>Квартал Северный</b><small>218&nbsp;квартир · Мытищи</small><em>Сдан в&nbsp;2021</em></span><img src="assets/img/v2/house-severny.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="bt-item" data-k="1" data-a="fade" style="--dl:370ms"><span class="bt-n">02</span><span class="bt-t"><b>Дом на&nbsp;Ярославской</b><small>164&nbsp;квартиры · Москва</small><em>Сдан в&nbsp;2022</em></span><img src="assets/img/v2/house-yaroslavskaya.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="bt-item" data-k="2" data-a="fade" style="--dl:440ms"><span class="bt-n">03</span><span class="bt-t"><b>Парковый квартал</b><small>310&nbsp;квартир · Королёв</small><em>Сдан в&nbsp;2023</em></span><img src="assets/img/v2/house-parkovy.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="bt-item is-on" data-k="3" data-a="fade" style="--dl:510ms"><span class="bt-n">04</span><span class="bt-t"><b>Клубный дом Тихий</b><small>96&nbsp;квартир · раньше срока</small><em>Сдан в&nbsp;2025</em></span><img src="assets/img/v2/house-tihiy.webp" alt="" loading="lazy" decoding="async"></button></li>
+          </ol>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 11 · Ход строительства -->
+    <section class="v2 cs" id="construction" data-seq data-light data-bg="#ffffff" aria-labelledby="cs-title">
+      <div class="v2-in">
+        <div class="v2-rule" aria-hidden="true"></div>
+        <p class="v2-cap cs-kicker" data-a="fade" style="--dl:0ms">Ход строительства</p>
+        <div class="v2-headrow v2-headrow--h2">
+          <h2 class="v2-h2" id="cs-title" data-lines style="--dl:60ms">Рендеры&nbsp;— это&nbsp;замысел.<br>Вот площадка сейчас</h2>
+          <p class="v2-m cs-lede" data-a="fade" style="--dl:200ms">Камера работает круглосуточно. Деньги лежат на&nbsp;эскроу до&nbsp;передачи ключей.</p>
+        </div>
+        <div class="cs-grid">
+          <div class="cs-cam" data-cam data-a="curtain" style="--dl:200ms">
+            <img src="assets/img/v2/construction.webp" width="1536" height="864" alt="Стройплощадка: корпус 1 — 11 этажей каркаса, краны" loading="lazy" decoding="async" data-cam-img>
+            <i class="cs-corner tl"></i><i class="cs-corner tr"></i><i class="cs-corner bl"></i><i class="cs-corner br"></i><i class="cs-aim" aria-hidden="true"></i>
+            <div class="cs-top"><span class="cs-live"><i></i>Прямой эфир</span>
+            <span class="cs-label v2-cap" data-cam-label>Камера&nbsp;02 · Корпус&nbsp;1 · Вид с&nbsp;севера</span></div>
+            <span class="cs-clock v2-cap" data-clock>26.11.2026&nbsp;&nbsp;14:32:08</span>
+            <div class="cs-cap"><p class="v2-h3" data-cam-name>Корпус&nbsp;1</p><p class="v2-s" data-cam-meta>монолит · 11 из&nbsp;17&nbsp;этажей</p></div>
+            <div class="cs-cams">
+              <button type="button" data-view="archive">Архив записей</button>
+              <button type="button" data-view="1">Камера&nbsp;01</button>
+              <button type="button" data-view="2" class="is-on">Камера&nbsp;02</button>
+            </div>
+          </div>
+          <div class="cs-side">
+            <div class="cs-side__head v2-cap" data-a="fade" style="--dl:260ms"><span>Готовность корпусов</span><span class="v2-mute2" data-today>на сегодня</span></div>
+            <div class="cs-rings">
+              <div class="cs-ring" data-a="fade" style="--dl:320ms"><p class="v2-s">Корпус&nbsp;1</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="46"/><circle class="p" cx="52" cy="52" r="46" style="--p:.647"/></svg><b>11</b><small>из&nbsp;17&nbsp;эт.</small></div>
+              <div class="cs-ring" data-a="fade" style="--dl:380ms"><p class="v2-s">Корпус&nbsp;2</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="46"/><circle class="p" cx="52" cy="52" r="46" style="--p:.353"/></svg><b>6</b><small>из&nbsp;17&nbsp;эт.</small></div>
+              <div class="cs-ring is-zero" data-a="fade" style="--dl:440ms"><p class="v2-s">Корпус&nbsp;3</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="46"/></svg><b>0</b><small>котлован</small></div>
+            </div>
+            <ul class="cs-docs v2-s">
+              <li data-a="fade" style="--dl:460ms"><a href="#" onclick="return false"><span>Проектная декларация</span><span class="cs-doc__m">PDF · 2,4 МБ</span><span aria-hidden="true">↓</span></a></li>
+              <li data-a="fade" style="--dl:510ms"><a href="#" onclick="return false"><span>Разрешение на&nbsp;строительство</span><span class="cs-doc__m">PDF · 1,1 МБ</span><span aria-hidden="true">↓</span></a></li>
+              <li data-a="fade" style="--dl:560ms"><a href="#" onclick="return false"><span>Реквизиты эскроу-счетов</span><span class="cs-doc__m">PDF · 0,3 МБ</span><span aria-hidden="true">↓</span></a></li>
+              <li data-a="fade" style="--dl:610ms"><a href="#" onclick="return false"><span>Фотоотчёты с&nbsp;датами</span><span class="cs-doc__m cs-doc__m--fresh"><i></i><span data-fresh>обновлено вчера</span></span><span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <a class="cs-escrow" href="#callback" data-a="fade" style="--dl:680ms"><span class="cs-escrow__t"><span class="v2-cap">Эскроу-счета</span><b>Деньги в&nbsp;банке до&nbsp;передачи ключей</b></span><span class="cs-escrow__go" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="cs-steps" data-a="fade" style="--dl:500ms">
+          <div class="cs-track"><i></i></div>
+          <ol>
+            <li class="done"><b>Котлован</b><span>I кв.&nbsp;2025</span></li>
+            <li class="now"><b>Каркас</b><span>сейчас</span></li>
+            <li><b>Фасады</b><span>II кв.&nbsp;2027</span></li>
+            <li><b>Отделка</b><span>IV кв.&nbsp;2027</span></li>
+            <li><b>Ключи</b><span>III кв.&nbsp;2028</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · Финал: займите место среди своих -->
+    <section class="v2 v2--gray fn" id="final" data-seq data-light data-bg="#f5f5f5" aria-labelledby="fn-title">
+      <div class="v2-in">
+        <div class="v2-topline">
+          <p class="v2-crumbs v2-s" data-a="fade" style="--dl:0ms"><span>Цена котлована</span><i>/</i><span>Бронь на&nbsp;14 дней</span><i>/</i><span>Бесплатно</span><i>/</i><span>Без&nbsp;обязательств</span></p>
+          <svg class="v2-sign" data-a="pop" style="--dl:120ms" viewBox="0 0 59 59" aria-hidden="true"><path d="M1.77 57.25L57.77 1.25M57.77 43.25V1.25H15.77"/></svg>
+        </div>
+        <div class="v2-headrow">
+          <h2 class="v2-mega" id="fn-title" data-lines style="--dl:80ms">Займите место<br>среди своих</h2>
+          <div class="v2-side">
+            <a class="v2-thumb" href="#construction" data-a="curtain" style="--dl:260ms" aria-label="Смотреть ход строительства">
+              <img src="assets/img/v2/construction.webp" width="1536" height="864" alt="" loading="lazy" decoding="async">
+              <span class="v2-thumb__btn" aria-hidden="true">↗</span>
+            </a>
+            <p class="v2-s v2-side__cap" data-a="fade" style="--dl:420ms">Цена котлована действует, пока идёт стройка, и&nbsp;растёт с&nbsp;каждым этапом.</p>
+          </div>
+        </div>
+        <ul class="fn-info v2-m">
+          <li data-a="fade" style="--dl:360ms">Отдел продаж · ежедневно 9:00–21:00</li>
+          <li data-a="fade" style="--dl:430ms"><a href="tel:+74951250810">+7 (495) 125-08-10</a> · перезвоним за&nbsp;15&nbsp;минут</li>
+          <li data-a="fade" style="--dl:500ms">Москва, Ярославское шоссе · офис на&nbsp;площадке</li>
+        </ul>
+        <div class="v2-stage" data-a="curtain" style="--dl:300ms">
+          <img class="v2-stage__img" src="assets/img/v2/final.webp" width="2400" height="960" alt="СПА-зона с бассейном и водопадом в вечернем свете" loading="lazy" decoding="async">
+          <form class="v2-form" data-form="price" novalidate>
+            <div class="v2-form__body">
+              <p class="v2-form__kicker">Бронь цены</p>
+              <h3 class="v2-form__title">Сегодняшняя цена&nbsp;—<br>ваша на&nbsp;14 дней</h3>
+              <label class="v2-field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" maxlength="60" required></label>
+              <label class="v2-field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+              <p class="v2-form__label">Как&nbsp;планируете покупать</p>
+              <div class="v2-pills" data-single>
+                <button type="button" class="v2-pill" aria-pressed="false">100% оплата</button>
+                <button type="button" class="v2-pill" aria-pressed="false">Ипотека</button>
+                <button type="button" class="v2-pill" aria-pressed="false">Трейд-ин</button>
+              </div>
+              <button type="submit" class="v2-btn v2-form__send" aria-disabled="true"><span>Зафиксировать цену</span><span aria-hidden="true">↗</span></button>
+              <label class="v2-agree"><input type="checkbox" name="agree" required><span class="v2-agree__box" aria-hidden="true"></span><span>Я даю <a href="#" onclick="return false">согласие на&nbsp;обработку персональных данных</a> и&nbsp;подтверждаю, что&nbsp;ознакомлен(а) с <a href="#" onclick="return false">Политикой обработки персональных данных</a></span></label>
+              <p class="v2-form__hint" aria-live="polite"></p>
+            </div>
+            <div class="v2-form__done" hidden>
+              <span class="v2-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <h3 class="v2-form__title">Цена зафиксирована</h3>
+              <p class="v2-s" data-done-text></p>
+              <ol class="v2-steps">
+                <li><span>01</span>Менеджер позвонит и&nbsp;подтвердит бронь</li>
+                <li><span>02</span>Пришлём подборку квартир под&nbsp;ваш бюджет</li>
+                <li><span>03</span>Цена держится 14&nbsp;дней&nbsp;— без&nbsp;предоплаты</li>
+              </ol>
+              <p class="v2-form__demo">Демо-версия сайта: заявка никуда не&nbsp;отправляется</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- 13 · Футер -->
+    <footer class="v2 ft" data-seq data-light data-bg="#ededeb">
+      <div class="v2-in">
+        <div class="ft-cols">
+          <nav class="ft-nav" aria-label="Разделы">
+            <a href="#flats" data-a="fade" style="--dl:0ms">Квартиры</a>
+            <a href="#flats" data-a="fade" style="--dl:40ms">Планировки</a>
+            <a href="#mortgage" data-a="fade" style="--dl:80ms">Способы покупки</a>
+            <a href="#mortgage" data-a="fade" style="--dl:120ms">Ипотека</a>
+            <a href="#construction" data-a="fade" style="--dl:160ms">Ход строительства</a>
+            <a href="#construction" data-a="fade" style="--dl:200ms">Документы</a>
+          </nav>
+          <div class="ft-big">
+            <a href="#" onclick="return false" data-a="fade" style="--dl:120ms">Telegram</a>
+            <a href="#" onclick="return false" data-a="fade" style="--dl:180ms">WhatsApp</a>
+            <a href="#" onclick="return false" data-a="fade" style="--dl:240ms">ВКонтакте</a>
+          </div>
+          <div class="ft-big ft-big--r">
+            <a href="tel:+74951250810" data-a="fade" style="--dl:200ms">+7 (495) 125-08-10</a>
+            <a href="mailto:sales@vesna.com" data-a="fade" style="--dl:260ms">sales@vesna.com</a>
+            <span data-a="fade" style="--dl:320ms">Ярославское шоссе</span>
+          </div>
+        </div>
+        <div class="ft-notes v2-s">
+          <p data-a="fade" style="--dl:300ms">ЖК бизнес-класса «Весна» · Мелон Строй<br>Москва, Ярославское шоссе · офис продаж 9:00–21:00</p>
+          <p data-a="fade" style="--dl:360ms" class="ft-notes__r">Проектная декларация на&nbsp;наш.дом.рф<br>© 2026 Мелон Строй · Политика обработки персональных данных</p>
+        </div>
+      </div>
+      <div class="ft-word" aria-hidden="true"><span>весна</span></div>
+      <div class="ft-photo" data-a="curtain" style="--dl:200ms"><img src="assets/img/v2/footer.webp" width="740" height="965" alt="Девушка у панорамного окна с видом на лес" loading="lazy" decoding="async"></div>
+    </footer>
+
+
+  </div>
+
+  <!-- Чертежи планировок (примерка): planirovki/draw.js + данные planirovki/plans.js -->
+  <script src="v3/planirovki/draw.js?v=17" defer></script>
+  <script src="v3/planirovki/plans.js?v=9" defer></script>
+  <script src="v3/js/plans.js?v=21" defer></script>
+  <script src="v3/js/blocks.js?v=23" defer></script>
+  <script src="v3/js/reel.js?v=5" defer></script>
+  <script src="v3/js/ui.js?v=8" defer></script>
+  <script src="v3/js/v2.js?v=15" defer></script>
+  <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger + Flip (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
+  <script src="v3/js/score.js?v=1" defer></script>
+</body>
+</html>

@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
   <link rel="stylesheet" href="v3/css/v3.css?v=1">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
+  <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli)/)||[])[1]||"eli";d.classList.add("msg-"+m)})(document.documentElement)</script>
   <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
   <!-- старый Safari: без clamp()/svh — стили переписываются на понятные ему (современным браузерам скрипт не нужен, выходит сразу) -->
   <script src="v3/js/legacy.js?v=1"></script>
@@ -135,6 +136,8 @@
             <!-- Этап 01: башня с бассейном на крыше. Фото — стоп-кадр будущего видео-залёта (Ряд Б, Blender v10) -->
             <img class="hero__photo" src="assets/img/v3/hero.webp" srcset="assets/img/v3/hero-1280.webp 1280w, assets/img/v3/hero.webp 2048w" sizes="100vw"
                  alt="Башня «Весны» с бассейном на крыше над лесом и рекой" fetchpriority="high" decoding="async">
+            <!-- сравнение кадров: ?photo=new — башня справа, река слева (Figma «Сравнение · первый экран v3») -->
+            <script>if(/[?&]photo=new/.test(location.search)){var i=document.currentScript.previousElementSibling;i.srcset='assets/img/v3/hero-alt-1280.webp 1280w, assets/img/v3/hero-alt.webp 2048w';i.src='assets/img/v3/hero-alt.webp'}</script>
             <!-- Видео-залёт: положить файл в assets/video/hero-zalet.mp4 и раскомментировать — проигрывается скроллом (scrub) -->
             <!-- <video class="hero__film" muted playsinline preload="auto" data-scrub src="assets/video/hero-zalet.mp4"></video> -->
           </div>

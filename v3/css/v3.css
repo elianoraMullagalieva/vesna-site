@@ -548,3 +548,31 @@ html.msg-ios .msg__text { font-size: max(14px, calc(16 * var(--mu))); color: rgb
 
 /* плашки сайта на том же рецепте, что и сообщения варианта 1 */
 .v3 .glass:not(.callback), .v3 .hs__chip { background: var(--pl-bg) !important; -webkit-backdrop-filter: var(--pl-blur); backdrop-filter: var(--pl-blur); box-shadow: var(--pl-shadow); }
+
+/* ==========================================================================
+   Первый экран — типографика и раскладка «ИТОГ 1» (Figma 399:1061), фото — наше.
+   Координаты макета 1920×1141: x — от левого края, y — от низа кадра (100% − (1141 − Y)), чтобы на низких экранах всё сохраняло порядок
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .v3 .hero__heading { left: 0; top: 0; width: 100%; height: 100%; font-size: 16px; pointer-events: none; }
+  .v3 .hero__heading > * { pointer-events: auto; }
+  .v3 .hero__title { position: absolute; left: calc(34 * var(--d)); top: calc(100% - 655 * var(--d)); margin: 0; padding: 0;
+    font-family: var(--font); font-weight: 300; font-size: calc(310 * var(--d)); line-height: 1.5; letter-spacing: -0.06em; }
+  .v3 .hero__terms { left: calc(383 * var(--d)); top: calc(100% - 527 * var(--d)); transform: none; gap: calc(26 * var(--d));
+    font-family: var(--font); font-weight: 400; font-size: max(12px, calc(18 * var(--d))); line-height: 1.21; letter-spacing: -0.02em; }
+  .v3 .hero__dot { width: calc(5 * var(--d)); height: calc(5 * var(--d)); }
+  .v3 .hero__mark { position: absolute; left: calc(461 * var(--d)); top: calc(100% - 420 * var(--d)); width: calc(32 * var(--d)); height: calc(32 * var(--d)); color: #fff; }
+  .v3 .hero__cta { left: calc(551 * var(--d)); top: calc(100% - 258 * var(--d)); gap: calc(11 * var(--d)); padding-bottom: calc(7 * var(--d));
+    font-family: var(--font); font-weight: 400; font-size: max(14px, calc(24 * var(--d))); line-height: 1.5; letter-spacing: -0.03em; }
+  .v3 .hero__cta-icon { width: calc(25 * var(--d)); height: calc(25 * var(--d)); }
+  .v3 .hero__prices { left: calc(1110 * var(--d)); right: auto; bottom: auto; top: calc(100% - 103 * var(--d)); gap: calc(24 * var(--d)); }
+  .v3 .price { padding: calc(10 * var(--d)) calc(30 * var(--d)); font-family: var(--font); font-size: max(14px, calc(24 * var(--d))); line-height: 1.5; letter-spacing: -0.04em; }
+  .v3 .price__type, .v3 .price__value { font-weight: 300; }
+  .v3 .hero__note { left: calc(70 * var(--d)); top: calc(100% - 141 * var(--d)); bottom: auto; }
+  /* шапка над небом первого экрана — тёмный текст, как в макете */
+  .v3.on-hero .site-header { color: #111; }
+  .v3.on-hero .site-header .glass { color: #111; }
+}
+.hero__mark { display: none; }
+@media (min-width: 1024px) { .hero__mark { display: block; } }
+@media (min-width: 1024px) { .v3.on-hero .location { color: #111; } }

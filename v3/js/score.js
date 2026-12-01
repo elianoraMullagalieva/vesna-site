@@ -507,6 +507,8 @@
       var line = header.getBoundingClientRect().height * 0.6;
       var on = light.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
       root.classList.toggle('header-on-light', on);
+      var hero = $('.hero');
+      root.classList.toggle('on-hero', !on && !!hero && hero.getBoundingClientRect().top > -innerHeight * 0.4);   // над небом первого экрана шапка тёмная
     }
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     upd();

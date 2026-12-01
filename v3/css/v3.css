@@ -195,3 +195,92 @@ html.gs-pre .site-header > * { visibility: hidden; }
 
 /* карточки: вход ведёт GSAP, CSS-анимация v2 выключена */
 .v3 .card { animation: none; }
+
+/* ==========================================================================
+   Этап 04 · Детям есть чем заняться — hover: фото 1.03 внутри маски, подпись поднимается
+   ========================================================================== */
+.v3 .ivb-photo { overflow: hidden; }
+.v3 .ivb-photo img { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.v3 .ivb-item h3, .v3 .ivb-item p { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.v3 .ivb-item:hover .ivb-photo img { transform: scale(1.03); }
+.v3 .ivb-item:hover h3, .v3 .ivb-item:hover p { transform: translateY(-4px); }
+
+/* ==========================================================================
+   Этап 04b · Карта квартала — отдельный блок на весь экран
+   ========================================================================== */
+.map--v3 { position: relative; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; }
+@media (min-width: 1024px) {
+  .map--v3 .map__viewport { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  .map--v3 .map__canvas { position: absolute; left: 50%; top: 50%; width: max(100%, calc(100svh * 2048 / 1152)); height: auto; aspect-ratio: 2048 / 1152; transform: translate(-50%, -50%); }
+  .map--v3 .map__head { position: absolute; top: calc(160 * var(--d) + 40px); left: var(--gutter); right: auto; width: max(330px, calc(420 * var(--d))); padding: 0; text-align: left; transform: none; white-space: normal; }
+}
+@media (max-width: 1023.98px) {
+  .map--v3 .map__viewport { position: absolute; inset: 0; height: 100%; margin: 0; }
+  .map--v3 .map__canvas { aspect-ratio: 2048 / 1152; }
+  .map--v3 .map__head { position: absolute; top: 96px; left: var(--g); width: min(86vw, 360px); padding: 0; text-align: left; }
+}
+.map--v3 .map__head h2 { color: #fff; margin: 0; }
+
+/* ==========================================================================
+   Этап 05 · Инфраструктура — горизонтальный скролл слайдов
+   ========================================================================== */
+.hs { position: relative; z-index: 2; background: #0d0d0c; color: #fff; }
+.hs__pin { position: relative; height: 100svh; overflow: hidden; }
+.hs__track { display: flex; height: 100%; width: max-content; will-change: transform; }
+.hs__slide { position: relative; flex: 0 0 100vw; width: 100vw; height: 100%; overflow: hidden; }
+.hs__media { position: absolute; inset: 0; margin: 0; overflow: hidden; background: #1a1916; }
+.hs__media img { position: absolute; top: 0; left: -7%; width: 114%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+
+.hs__text { position: absolute; left: var(--gutter); bottom: calc(150 * var(--d) + 40px); width: max-content; max-width: 46vw; }
+.hs__title { margin: 0; font-family: var(--font-display); font-weight: 200; font-size: max(36px, calc(72 * var(--d))); line-height: 1; letter-spacing: -0.045em; }
+.hs__ln { display: block; white-space: nowrap; }
+.hs__stats { display: flex; gap: calc(48 * var(--d)); margin: calc(36 * var(--d)) 0 0; padding: 0; list-style: none; }
+.hs__stats li { display: flex; flex-direction: column; gap: 4px; }
+.hs__stats b { font-family: var(--font-display); font-weight: 200; font-size: max(24px, calc(38 * var(--d))); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs__stats span:not([data-n]) { font-size: max(11px, calc(14 * var(--d))); opacity: .85; }
+.hs__note { margin: calc(24 * var(--d)) 0 0; font-size: var(--fs-s); text-transform: uppercase; letter-spacing: -0.01em; max-width: 30em; }
+.hs__chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: calc(28 * var(--d)); }
+.hs__chip { padding: .5em 1.1em; font-size: var(--fs-s); color: #fff; }
+
+.hs__word {
+  position: absolute; right: calc(var(--gutter) - 0.04em); bottom: -0.2em; margin: 0;
+  font-family: var(--font-display); font-weight: 100; font-size: calc(300 * var(--d)); line-height: 1; letter-spacing: -0.06em;
+  color: #fff; pointer-events: none; white-space: nowrap;
+}
+.hs__open { position: absolute; left: var(--gutter); bottom: calc(40 * var(--d) + 24px); gap: 12px; padding: .7em 1.2em; font-size: var(--fs-s); color: #fff; cursor: pointer; }
+.hs__open i { font-style: normal; display: inline-block; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.hs__open:hover i { transform: translate(3px, -3px) scale(1.15); }
+.hs__count { position: absolute; z-index: 3; right: var(--gutter); top: calc(120 * var(--d) + 24px); margin: 0; font-size: var(--fs-s); letter-spacing: -0.01em; }
+.hs__count b { font-weight: 400; }
+.hs__bar { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: 20px; height: 1px; background: rgba(255, 255, 255, .22); }
+.hs__bar i { position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; transform: scaleX(.25); }
+
+.hs__msg { position: absolute; z-index: 2; }
+.hs__msg--park { right: calc(330 * var(--d)); top: calc(300 * var(--d) + 40px); }
+.hs__msg--pool { right: var(--gutter); top: calc(260 * var(--d) + 40px); }
+
+/* панель «Подробнее / Отзывы жителей» — тёмное стекло снизу */
+.hs__panel { position: absolute; z-index: 6; left: var(--gutter); right: var(--gutter); bottom: 32px; }
+.hs__panel-in {
+  position: relative; display: grid; gap: 18px; padding: 24px 28px 26px; border-radius: 20px; color: #fff;
+  background: linear-gradient(180deg, rgba(28, 26, 22, .5), rgba(20, 18, 16, .62));
+  -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 .5px rgba(255, 255, 255, .18), 0 24px 60px -24px rgba(0, 0, 0, .6);
+}
+.hs__tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hs__tabs button { padding: 8px 16px; border-radius: 999px; font-size: var(--fs-s); color: rgba(255, 255, 255, .7); transition: background .3s ease, color .3s ease; }
+.hs__tabs button[aria-selected="true"] { background: #fff; color: #111; }
+.hs__soon { margin-left: auto; padding-right: 44px; font-size: var(--fs-cap); color: rgba(255, 255, 255, .55); }
+.hs__pane p { margin: 0; max-width: 52em; font-size: var(--fs-m); line-height: 1.45; }
+.hs__pane .msgs { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.hs__close { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border-radius: 50%; font-size: 22px; line-height: 1; color: #fff; background: rgba(255, 255, 255, .12); }
+.hs__close:hover { background: rgba(255, 255, 255, .22); }
+
+@media (max-width: 767.98px) {
+  .hs__text { left: 20px; right: 20px; max-width: none; bottom: 120px; }
+  .hs__ln { white-space: normal; }
+  .hs__stats { gap: 18px; }
+  .hs__word { font-size: 28vw; }
+  .hs__msg--park, .hs__msg--pool { left: 20px; right: 20px; top: 110px; width: auto; }
+  .hs__open { left: 20px; bottom: 44px; }
+}

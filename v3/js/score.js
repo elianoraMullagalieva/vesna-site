@@ -205,11 +205,177 @@
   }
 
   /* ==========================================================================
+     Этап 04 · Детям есть чем заняться — заголовок из тумана, фото по очереди снизу (стаггер 150 мс),
+     подписи — через 200 мс после своего фото
+     ========================================================================== */
+  function kids() {
+    var sec = $('#infra'); if (!sec) return;
+    var tl = gsap.timeline({ paused: true });
+    var h = $('.iv-head h2', sec);
+    fog(tl, $$('.ln__i', h).length ? $$('.ln__i', h) : h, 0, { step: 0.15 });
+    fog(tl, $('.iv-lede', sec), 0.25, { blur: 10, y: 16, d: 0.8 });
+    $$('.ivb-item', sec).forEach(function (it, i) {
+      var at = 0.4 + i * 0.15;
+      curtain(tl, $('.ivb-photo', it), at, { d: 1 });
+      fog(tl, $('h3', it), at + 0.2, { blur: 10, y: 14, d: 0.7 });
+      fog(tl, $('p', it), at + 0.28, { blur: 8, y: 12, d: 0.7 });
+    });
+    onEnter(sec, tl);
+  }
+
+  /* ==========================================================================
+     Этап 04b · Карта квартала — карта проявляется (scale 1.04→1), точки «падают» по очереди
+     (back.out(1.2) — единственный акцент экрана), заголовок из тумана
+     ========================================================================== */
+  function quarterMap() {
+    var sec = $('#map'); if (!sec) return;
+    var tl = gsap.timeline({ paused: true });
+    var c = desktop() ? { xPercent: -50, yPercent: -50 } : {};   // на ПК холст отцентрован translate(-50%,-50%)
+    tl.fromTo($('.map__canvas', sec), Object.assign({ autoAlpha: 0, scale: 1.04 }, c),
+      Object.assign({ autoAlpha: 1, scale: 1, duration: 1.2, ease: EASE.photo }, c), 0);
+    tl.fromTo($$('.map__pin', sec), { autoAlpha: 0, y: -12, scale: 0.6 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: EASE.accent, stagger: 0.08, clearProps: 'transform' }, 0.8);
+    var h = $('.map__head h2', sec);
+    fog(tl, $$('.ln__i', h).length ? $$('.ln__i', h) : h, 0.9, { step: 0.15 });
+    onEnter(sec, tl, 'top 60%');
+  }
+
+  /* ==========================================================================
+     Этап 05 · Инфраструктура — горизонтальный скролл со scrub; фото слайда едет с параллаксом 0.8,
+     заголовок — 0.6 (разная скорость слоёв); цифры докручиваются, когда слайд в центре;
+     клик — снизу выезжает стеклянная панель «Подробнее / Отзывы жителей»
+     ========================================================================== */
+  var HS_ABOUT = {
+    park: 'Лосиный остров — 3&nbsp;000 гектаров леса в&nbsp;черте Москвы. От&nbsp;двора до&nbsp;входа в&nbsp;парк 6&nbsp;минут пешком: велодорожки летом, лыжня и&nbsp;каток зимой.',
+    pool: 'Два бассейна на&nbsp;30 этаже: взрослый 25&nbsp;метров глубиной 1,3–1,7&nbsp;м и&nbsp;детский глубиной 1&nbsp;м. Панорамные окна на&nbsp;лес, лаунж с&nbsp;мини-баром у&nbsp;лифтов. Только для жителей.',
+    gym: '230&nbsp;м² на&nbsp;верхнем этаже: кардиозона у&nbsp;окон, свободные веса и&nbsp;функциональная зона. Вход по&nbsp;ключу жителя.',
+    cowork: '120&nbsp;м² в&nbsp;своём доме: 30 рабочих мест, переговорная и&nbsp;тихая комната для звонков. Открыт для жителей круглосуточно.'
+  };
+  var HS_REVIEWS = {
+    park: [['a10', 'Денис', 'Зимой там лыжня прямо от&nbsp;входа, прошлой зимой катался']],
+    pool: [['a7', 'Илья', 'Отдельная, метр глубиной. Нам на&nbsp;экскурсии показывали план 👍']],
+    gym: [['a14', 'Сергей', 'В&nbsp;7 утра там почти никого, если что&nbsp;— я&nbsp;там']],
+    cowork: [['a1', 'Аня, корпус 2', 'Удобно: не&nbsp;надо ехать в&nbsp;офис ради одного созвона']]
+  };
+  function msgHTML(r) {
+    return '<div class="msg"><span class="msg__ava"><img src="assets/img/v2/ava/' + r[0] + '.webp?v=3" alt="" width="64" height="64"></span>' +
+      '<span class="msg__main"><span class="msg__head"><b class="msg__name">' + r[1] + '</b><span class="msg__time">сейчас</span></span>' +
+      '<span class="msg__text">' + r[2] + '</span></span></div>';
+  }
+  var hsApi = null;
+  function hscroll() {
+    var sec = $('#kvartal'); if (!sec) return;
+    var pin = $('.hs__pin', sec), track = $('.hs__track', sec), slides = $$('.hs__slide', sec);
+    var n = slides.length, cur = $('[data-hs-cur]', sec), name = $('[data-hs-name]', sec), bar = $('.hs__bar i', sec);
+    // ритм: разгон → торможение → остановка (в остановке читается текст) → следующий слайд.
+    // Позиция ленты p (0…n-1) ведётся таймлайном со scrub; параллакс считаем от p сами.
+    var state = { p: 0 }, HOLD = 0.45, last = -1, lives = [];
+    var master = gsap.timeline({
+      scrollTrigger: {
+        trigger: sec, pin: pin, scrub: 1, start: 'top top', invalidateOnRefresh: true, anticipatePin: 1,
+        end: function () { return '+=' + innerWidth * (n - 1) * 1.45; }
+      },
+      onUpdate: render
+    });
+    master.addLabel('s0').to(state, { p: 0, duration: HOLD * 0.6 });
+    for (var k = 1; k < n; k++) {
+      master.to(state, { p: k, duration: 1, ease: 'power2.inOut' }).addLabel('s' + k).to(state, { p: k, duration: k === n - 1 ? HOLD * 0.6 : HOLD });
+    }
+    var setX = gsap.quickSetter(track, 'x', 'px');
+    var parts = slides.map(function (sl) {
+      return { img: gsap.quickSetter($('.hs__media img', sl), 'x', 'px'), text: gsap.quickSetter([$('.hs__text', sl), $('.hs__word', sl)], 'x', 'px') };
+    });
+    function render() {
+      var W = innerWidth, p = state.p;
+      setX(-p * W);
+      parts.forEach(function (o, i) {
+        var off = i - p;                       // 1 — справа за кадром, 0 — в центре, −1 — ушёл влево
+        o.img(-off * W * 0.07);                // фото медленнее слайда (≈0.8)
+        o.text(off * W * 0.25);                // текст и большое слово — ещё медленнее (≈0.6)
+        if (Math.abs(off) < 0.35 && lives[i] && !lives[i].played) { lives[i].played = true; lives[i].play(); }
+      });
+      var cur0 = Math.round(p);
+      gsap.set(bar, { scaleX: (p + 1) / n });
+      if (cur0 !== last) { last = cur0; cur.textContent = '0' + (cur0 + 1); name.textContent = slides[cur0].dataset.slide; }
+    }
+    hsApi = { st: master.scrollTrigger, n: n, tl: master };
+    render();
+
+    slides.forEach(function (sl, i) {
+      var img = $('.hs__media img', sl), word = $('.hs__word', sl), msg = $('.hs__msg', sl);
+      // цифры и сообщение — когда слайд встал в центр
+      var nums = $$('[data-n]', sl);
+      var live = gsap.timeline({ paused: true });
+      nums.forEach(function (el, j) { count(live, el, j * 0.12, { d: 1.2, from: Math.round(parseFloat(el.dataset.n) * 0.82) }); });
+      if (msg) live.fromTo(msg, { autoAlpha: 0, y: -20, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.1)' }, 0.9);
+      if (i === 0) {
+        // вход первого слайда: фото 1200 мс (scale 1.06→1), «Парк» из тумана 900 мс, цифры стаггером 120 мс
+        var enter = gsap.timeline({ paused: true });
+        enter.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.2, ease: EASE.photo }, 0);
+        fog(enter, $$('.hs__ln', sl), 0.2, { step: 0.15 });
+        rise(enter, $$('.hs__stats li, .hs__chip', sl), 0.5, { y: 12, d: 0.6, step: 0.12 });
+        enter.fromTo(word, { yPercent: 30, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1, ease: EASE.text }, 0.3);
+        enter.add(function () { live.play(); }, 0.5);
+        onEnter(sec, enter, 'top 60%');
+      } else {
+        if (msg) gsap.set(msg, { autoAlpha: 0 });
+        lives[i] = live;                       // запустит render(), когда слайд встанет в центр
+      }
+      gsap.to(img, { scale: 1.03, duration: 8, ease: EASE.idle, yoyo: true, repeat: -1, delay: 1.4 });
+    });
+
+    // панель «Подробнее / Отзывы жителей»
+    var panel = $('[data-hs-panel]', sec), about = $('[data-hs-about]', sec), reviews = $('[data-hs-reviews]', sec);
+    var openSlide = null;
+    function showTab(t) {
+      $$('.hs__tabs [data-tab]', panel).forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+      $$('.hs__pane', panel).forEach(function (p) { p.hidden = p.dataset.pane !== t; });
+      gsap.fromTo($('.hs__pane[data-pane="' + t + '"]', panel), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: EASE.text });
+    }
+    function open(sl) {
+      openSlide = sl;
+      var id = sl.id;
+      about.innerHTML = HS_ABOUT[id] || '';
+      var rs = (HS_REVIEWS[id] || []).slice();
+      var own = $('.hs__msg', sl);
+      reviews.innerHTML = (own ? own.outerHTML.replace(/hs__msg[^"]*/, '') : '') + rs.map(msgHTML).join('');
+      showTab('about');
+      panel.hidden = false;
+      // фото «раскрывается»: текст и большое слово уходят, снизу выезжает панель (700 мс, expo.inOut)
+      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__open', sl), own].filter(Boolean), { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.in' });
+      gsap.fromTo(panel, { yPercent: 120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.inOut' });
+    }
+    function close() {
+      if (!openSlide) return;
+      var sl = openSlide; openSlide = null;
+      gsap.to(panel, { yPercent: 120, autoAlpha: 0, duration: 0.5, ease: 'expo.inOut', onComplete: function () { panel.hidden = true; } });
+      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__open', sl), $('.hs__msg', sl)].filter(Boolean), { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE.text, delay: 0.2 });
+    }
+    sec.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hs-open]'); if (b) { open(b.closest('.hs__slide')); return; }
+      if (e.target.closest('[data-hs-close]')) { close(); return; }
+      var t = e.target.closest('.hs__tabs [data-tab]'); if (t) showTab(t.dataset.tab);
+    });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onLeave: close, onLeaveBack: close });
+  }
+
+  // меню сайта (js/ui.js): «Квартал» и сцены 1–4 → координаты скролла
+  window.VesnaReel = {
+    y: function (k) {
+      if (!k) { var m = $('#map'); return m ? m.getBoundingClientRect().top + scrollY : 0; }
+      if (!hsApi) { var h = $('#kvartal'); return h ? h.getBoundingClientRect().top + scrollY : 0; }
+      var st = hsApi.st, tl = hsApi.tl;
+      return st.start + (st.end - st.start) * tl.labels['s' + (k - 1)] / tl.duration();
+    }
+  };
+
+  /* ==========================================================================
      Остальные блоки v2-разметки: переводим на инструменты оркестра
      [data-lines] — строки из тумана, шаг 150 мс; [data-a=curtain] — фото снизу;
      [data-a=fade] — детали; [data-a=pop] — плашки и кнопки волной
      ========================================================================== */
-  var handled = ['manifest', 'flats'];
+  var handled = ['manifest', 'flats', 'infra', 'map'];
   function generic() {
     $$('[data-seq]').forEach(function (sec) {
       if (handled.indexOf(sec.id) >= 0 || sec.closest('[data-reel]')) return;
@@ -245,6 +411,9 @@
     hero();
     manifest();
     plans();
+    kids();
+    quarterMap();
+    hscroll();
     generic();
     headerTone();
     ScrollTrigger.refresh();

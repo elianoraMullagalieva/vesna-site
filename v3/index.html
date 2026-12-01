@@ -383,10 +383,7 @@
     <!-- ===================== Блоки 4–8: закреплённая сцена =====================
          Сцена прилипает к экрану, колесо не двигает страницу, а переключает кадры:
          карта → парк → бассейн → спортзал → коворкинг. Логика — js/reel.js. -->
-    <div class="reel" data-reel>
-      <div class="reel__stage">
-      <!-- ===================== Блок 4 — Карта квартала ===================== -->
-      <section class="map scene" id="map" data-scene data-bg="#151514" aria-labelledby="map-title" data-map data-seq>
+<section class="map map--v3" id="map" data-bg="#151514" aria-labelledby="map-title" data-map>
         <div class="map__head">
           <h2 class="t-h3" id="map-title" data-lines style="--dl:200ms">Посмотрите, что <br>внутри квартала</h2>
         </div>
@@ -424,75 +421,86 @@
           </div>
         </div>
 
-        <p class="bigword map__word" aria-hidden="true"><span>Карта</span></p>
       </section>
 
-        <!-- Парк -->
-        <section class="park scene" id="park" data-scene aria-labelledby="park-title">
-          <div class="scene__media park__media">
-            <!-- сюда встанет видео: <video autoplay muted loop playsinline poster="…"> -->
-            <img src="assets/img/v3/park.webp?v=4" width="2048" height="1152" alt="" decoding="async">
+    <!-- Этап 05 · Инфраструктура «Обычный вторник»: горизонтальный скролл со scrub, параллакс слоёв (фото 0.8, текст 0.6).
+         Клик по слайду — снизу выезжает панель: подробнее · отзывы жителей; видео и 3D-прогулка — когда будут ролики (Ряд Б) -->
+    <section class="hs" id="kvartal" data-bg="#0d0d0c" aria-label="Обычный вторник в квартале">
+      <div class="hs__pin">
+        <p class="hs__count" aria-live="polite"><b data-hs-cur>01</b> / 04 · <span data-hs-name>Парк</span></p>
+        <div class="hs__track">
+        <article class="hs__slide" id="park" data-slide="Парк" data-i="0">
+          <figure class="hs__media"><img src="assets/img/v3/park.webp" srcset="assets/img/v3/park-1280.webp 1280w, assets/img/v3/park.webp 2048w" sizes="100vw" alt="Вечерний Лосиный остров: дорожка вдоль реки, девушка читает на траве" decoding="async"></figure>
+          <div class="hs__text">
+            <h2 class="hs__title" id="park-title"><span class="hs__ln">Лосиный остров</span><span class="hs__ln">начинается за&nbsp;двором</span></h2>
+            <ul class="hs__stats">
+              <li><b><span data-n="6">6</span> мин</b><span>до парка</span></li>
+              <li><b><span data-n="15">15</span> мин</b><span>до метро ВДНХ</span></li>
+              <li><b><span data-n="3000">3&nbsp;000</span> га</b><span>леса в&nbsp;черте Москвы</span></li>
+            </ul>
+            <div class="hs__chips"><span class="glass hs__chip">Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip">Зимой лыжи и&nbsp;каток</span></div>
           </div>
-          <div class="msg scene-msg park__msg park__msg--summer" data-ph="p1"><span class="msg__ava"><img src="assets/img/v2/ava/a6.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Ольга, корпус 1</b><span class="msg__time">сейчас</span></span><span class="msg__text">Летом&nbsp;— велосипеды и&nbsp;прогулки до&nbsp;озера 🚲</span></span></div>
-          <div class="msg scene-msg park__msg park__msg--winter" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Денис</b><span class="msg__time">сейчас</span></span><span class="msg__text">А&nbsp;зимой лыжи и&nbsp;каток в&nbsp;15&nbsp;минутах от&nbsp;подъезда ⛸</span></span></div>
-          <div class="park__text">
-            <h2 class="t-h2" id="park-title" data-ph="h"><span class="ln"><span class="ln__i">Лосиный остров</span></span><span class="ln"><span class="ln__i" style="--li:1">начинается за&nbsp;двором</span></span></h2>
-            <ul class="stats" data-ph="s">
-              <li style="--i:0"><b class="t-h3"><span data-count="6">6</span> мин</b><span class="t-cap">до парка</span></li>
-              <li style="--i:1"><b class="t-h3"><span data-count="15">15</span> мин</b><span class="t-cap">до метро ВДНХ</span></li>
-              <li style="--i:2"><b class="t-h3"><span data-count="3000">3&nbsp;000</span> га</b><span class="t-cap">леса в&nbsp;черте Москвы</span></li>
+          <div class="msg hs__msg hs__msg--park"><span class="msg__ava"><img src="assets/img/v2/ava/a6.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Ольга, корпус 1</b><span class="msg__time">сейчас</span></span><span class="msg__text">Прошлись после экскурсии до&nbsp;Лосиного&nbsp;— правда минут пять, не&nbsp;обманули</span></span></div>
+          <p class="hs__word" aria-hidden="true">Парк</p>
+          <button class="hs__open glass" type="button" data-hs-open aria-label="Парк: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
+        </article>
+        <article class="hs__slide" id="pool" data-slide="Бассейн" data-i="1">
+          <figure class="hs__media"><img src="assets/img/v3/pool.webp" srcset="assets/img/v3/pool-1280.webp 1280w, assets/img/v3/pool.webp 2048w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" decoding="async"></figure>
+          <div class="hs__text">
+            <h2 class="hs__title"><span class="hs__ln">Бассейн 25&nbsp;метров</span><span class="hs__ln">на&nbsp;30&nbsp;этаже</span></h2>
+            <ul class="hs__stats">
+              <li><b><span data-n="25">25</span> м</b><span>дорожка</span></li>
+              <li><b><span data-n="30">30</span> этаж</b><span>вид на&nbsp;лес</span></li>
+              <li><b><span data-n="2">2</span> чаши</b><span>взрослая и&nbsp;детская</span></li>
+            </ul>
+            <p class="hs__note">Взрослый бассейн 1,3–1,7&nbsp;м глубины и&nbsp;детский 1&nbsp;м</p>
+          </div>
+          <div class="msg hs__msg hs__msg--pool"><span class="msg__ava"><img src="assets/img/v2/ava/a9.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Марина, корпус 3</b><span class="msg__time">сейчас</span></span><span class="msg__text">А&nbsp;детская чаша точно отдельная? Мне это важнее вида 😅</span></span></div>
+          <p class="hs__word" aria-hidden="true">Бассейн</p>
+          <button class="hs__open glass" type="button" data-hs-open aria-label="Бассейн: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
+        </article>
+        <article class="hs__slide" id="gym" data-slide="Спортзал" data-i="2">
+          <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" decoding="async"></figure>
+          <div class="hs__text">
+            <h2 class="hs__title"><span class="hs__ln">Спортзал</span><span class="hs__ln">с&nbsp;видом на&nbsp;квартал</span></h2>
+            <ul class="hs__stats">
+              <li><b><span data-n="230">230</span> м²</b><span>площадь</span></li>
+              <li><b><span data-n="3">3</span> зоны</b><span>кардио, веса, функционал</span></li>
+              <li><b>6:00–23:00</b><span>каждый день</span></li>
             </ul>
           </div>
-          <svg class="park__mark" data-ph="p2" aria-hidden="true"><use href="#i-mark"/></svg>
-          <p class="bigword park__word is-in" data-ph="w" aria-hidden="true"><span>Парк</span></p>
-        </section>
-
-        <!-- Бассейн -->
-        <section class="pool scene" id="pool" data-scene aria-label="Бассейн 25 метров на 30 этаже">
-          <div class="scene__media pool__media">
-            <img src="assets/img/v3/pool.webp?v=5" width="2048" height="1157" alt="Бассейн с панорамными окнами и водопадом" decoding="async">
+          <p class="hs__word" aria-hidden="true">Спортзал</p>
+          <button class="hs__open glass" type="button" data-hs-open aria-label="Спортзал: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
+        </article>
+        <article class="hs__slide" id="cowork" data-slide="Коворкинг" data-i="3">
+          <figure class="hs__media"><img src="assets/img/v3/cowork.webp" srcset="assets/img/v3/cowork-1280.webp 1280w, assets/img/v3/cowork.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" decoding="async"></figure>
+          <div class="hs__text">
+            <h2 class="hs__title"><span class="hs__ln">Коворкинг</span><span class="hs__ln">в&nbsp;своём доме</span></h2>
+            <ul class="hs__stats">
+              <li><b><span data-n="120">120</span> м²</b><span>площадь</span></li>
+              <li><b><span data-n="30">30</span> мест</b><span>и&nbsp;переговорная</span></li>
+              <li><b>24/7</b><span>по&nbsp;ключу жителя</span></li>
+            </ul>
           </div>
-          <p class="frame-note frame-note--caps" data-ph="h">2 бассейна — взрослый 1,3–1,7&nbsp;м глубины и&nbsp;детский 1&nbsp;м глубины</p>
-        <p class="chip-dark frame-chip t-m" data-ph="p1">
-          <span><span data-count="25">25</span> метров</span>
-          <i aria-hidden="true"></i>
-          <span><span data-count="30">30</span> этаж</span>
-        </p>
-          <div class="msg scene-msg pool__msg" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a9.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Марина, корпус 3</b><span class="msg__time">сейчас</span></span><span class="msg__text">Два бассейна&nbsp;— взрослый и&nbsp;детский. Пока плаваю, за&nbsp;ребёнка спокойна 💛</span></span></div>
-          <p class="bigword pool__word is-in" data-ph="w" aria-hidden="true"><span>Бассейн</span></p>
-        </section>
-
-        <!-- Спорт зал -->
-        <section class="frame gym scene" id="gym" data-scene aria-label="Спортзал 230 метров, 3 зоны">
-          <div class="scene__media frame__media">
-            <!-- сюда встанет видео спортзала -->
-            <img src="assets/img/v3/gym.webp?v=4" width="2048" height="1152" alt="Спортзал с панорамными окнами и зеркальной стеной" decoding="async">
+          <p class="hs__word" aria-hidden="true">Коворкинг</p>
+          <button class="hs__open glass" type="button" data-hs-open aria-label="Коворкинг: подробнее"><span>Подробнее</span><i aria-hidden="true">↗</i></button>
+        </article>
+        </div>
+        <div class="hs__bar" aria-hidden="true"><i></i></div>
+        <div class="hs__panel" data-hs-panel role="dialog" aria-modal="false" aria-label="Подробнее" hidden>
+          <div class="hs__panel-in">
+            <div class="hs__tabs" role="tablist">
+              <button type="button" role="tab" aria-selected="true" data-tab="about">Подробнее</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="reviews">Отзывы жителей</button>
+              <span class="hs__soon">Видео и&nbsp;3D-прогулка&nbsp;— скоро</span>
+            </div>
+            <div class="hs__pane" data-pane="about"><p data-hs-about></p></div>
+            <div class="hs__pane" data-pane="reviews" hidden><div class="msgs" data-hs-reviews></div></div>
+            <button class="hs__close" type="button" data-hs-close aria-label="Закрыть">×</button>
           </div>
-        <p class="chip-dark chip-dark--s frame-chip frame-chip--low t-m" data-ph="p1">
-          <span><span data-count="230">230</span> метров</span>
-          <i aria-hidden="true"></i>
-          <span><span data-count="3">3</span> зоны</span>
-        </p>
-          <div class="msg scene-msg gym__msg" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a14.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Сергей</b><span class="msg__time">сейчас</span></span><span class="msg__text">Теперь без&nbsp;отмазок: тренируемся с&nbsp;соседями в&nbsp;7:00&nbsp;— слиться сложнее 💪</span></span></div>
-          <p class="bigword frame__word is-in" data-ph="w" aria-hidden="true"><span>Спорт зал</span></p>
-        </section>
-
-        <!-- Коворкинг -->
-        <section class="frame cowork scene" id="cowork" data-scene aria-label="Коворкинг 120 метров, 30 рабочих мест">
-          <div class="scene__media frame__media">
-            <!-- сюда встанет видео коворкинга -->
-            <img src="assets/img/v3/cowork.webp?v=4" width="2048" height="1152" alt="Коворкинг: диваны, книжные полки, рабочие места" decoding="async">
-          </div>
-        <p class="chip-dark chip-dark--s frame-chip frame-chip--low t-m" data-ph="p1">
-          <span><span data-count="120">120</span> метров</span>
-          <i aria-hidden="true"></i>
-          <span><span data-count="30">30</span> рабочих мест</span>
-        </p>
-          <div class="msg scene-msg cowork__msg" data-ph="p2"><span class="msg__ava"><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Денис</b><span class="msg__time">сейчас</span></span><span class="msg__text">Ждём всех на&nbsp;мафию в&nbsp;19:00 🎭 Лаунж, у&nbsp;картины</span></span></div>
-          <p class="bigword frame__word is-in" data-ph="w" aria-hidden="true"><span>Коворкинг</span></p>
-        </section>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- ======================================================================
          ВЕРСИЯ 2 · блоки 06–13 (макет «4 версия — основной поток»).
@@ -506,8 +514,7 @@
         <div class="v2-headrow v2-headrow--h2 lf-head">
           <h2 class="v2-h2" id="lf-title" data-lines style="--dl:0ms">Вся неделя<br>уже расписана</h2>
           <div class="lf-side msgs" aria-label="Переписка соседей">
-            <div class="msg" data-a="fade" style="--dl:200ms"><span class="msg__ava"><img src="assets/img/v2/ava/a1.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Аня, корпус 2</b><span class="msg__time">2 мин назад</span></span><span class="msg__text">Кто в&nbsp;субботу на&nbsp;пробежку, а&nbsp;потом завтракать в&nbsp;лобби? 🏃‍♀️</span></span></div>
-            <div class="msg" data-a="fade" style="--dl:520ms"><span class="msg__ava"><img src="assets/img/v2/ava/a10.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Денис</b><span class="msg__time">сейчас</span></span><span class="msg__text">Я! А&nbsp;вечером мафия&nbsp;— уже собираю стол на&nbsp;восьмерых 🎲</span></span></div>
+            <div class="msg" data-a="fade" style="--dl:200ms"><span class="msg__ava"><img src="assets/img/v2/ava/a1.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Аня, корпус 2</b><span class="msg__time">2 мин назад</span></span><span class="msg__text">Кто в&nbsp;субботу на&nbsp;пробежку? Потом можно кофе в&nbsp;лобби</span></span></div>
           </div>
         </div>
         <div class="lf-track" data-life tabindex="0" aria-label="События соседей, листаются вбок">
@@ -936,7 +943,6 @@
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
   <script src="v3/js/blocks.js?v=23" defer></script>
-  <script src="v3/js/reel.js?v=5" defer></script>
   <script src="v3/js/ui.js?v=8" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger + Flip (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->

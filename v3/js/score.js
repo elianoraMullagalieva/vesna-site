@@ -30,10 +30,10 @@
   function fog(tl, els, at, o) {
     o = o || {};
     if (!els || (els.length === 0)) return;
-    tl.from(els, {
-      autoAlpha: 0, y: o.y == null ? 24 : o.y, filter: 'blur(' + (o.blur || 18) + 'px)',
-      duration: o.d || 0.9, ease: EASE.text, stagger: o.step || 0, clearProps: 'filter'
-    }, at);
+    // fromTo с явным финалом: конечное состояние не зависит от того, что было в момент создания
+    tl.fromTo(els,
+      { autoAlpha: 0, y: o.y == null ? 24 : o.y, filter: 'blur(' + (o.blur || 18) + 'px)' },
+      { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: o.d || 0.9, ease: EASE.text, stagger: o.step || 0, clearProps: 'filter,transform' }, at);
   }
   function curtain(tl, fig, at, o) {
     if (!fig) return;
@@ -45,7 +45,8 @@
   function rise(tl, els, at, o) {
     o = o || {};
     if (!els || els.length === 0) return;
-    tl.from(els, { autoAlpha: 0, y: o.y == null ? 12 : o.y, duration: o.d || 0.6, ease: o.ease || EASE.text, stagger: o.step || 0 }, at);
+    tl.fromTo(els, { autoAlpha: 0, y: o.y == null ? 12 : o.y },
+      { autoAlpha: 1, y: 0, duration: o.d || 0.6, ease: o.ease || EASE.text, stagger: o.step || 0, clearProps: 'transform' }, at);
   }
   // число в тексте: «2 500 000», «5,4», «788» — докручиваем от доли финала, формат сохраняем
   function count(tl, el, at, o) {
@@ -74,7 +75,9 @@
   }
   // запуск партитуры, когда блок вошёл в кадр
   function onEnter(sec, tl, start) {
-    ScrollTrigger.create({ trigger: sec, start: start || 'top 72%', once: true, onEnter: function () { tl.play(); } });
+    var st = ScrollTrigger.create({ trigger: sec, start: start || 'top 72%', once: true, onEnter: function () { tl.play(); } });
+    // страница открыта уже прокрученной (якорь, перезагрузка): блок на экране или выше — играем сразу
+    if (st.start <= scrollY + 1) tl.play();
   }
 
   /* ==========================================================================
@@ -150,11 +153,63 @@
   }
 
   /* ==========================================================================
+     Этап 03 · Планировки — заголовок из тумана, счётчик докручивается, фильтры и карточки волной;
+     клик — планировка вырастает из карточки на весь экран (FLIP 600 мс, expo.inOut)
+     ========================================================================== */
+  function plans() {
+    var sec = $('#flats'); if (!sec) return;
+    var tl = gsap.timeline({ paused: true });
+    fog(tl, $('.plans__title', sec), 0, { blur: 18, y: 24, d: 0.9 });
+    fog(tl, $('.plans__lede', sec), 0.2, { blur: 10, y: 16, d: 0.8 });
+    var num = $('.plans__total-num', sec);
+    if (num) tl.add(function () {
+      var to = parseInt(num.textContent, 10) || 0, st = { v: Math.round(to * 0.8) };
+      gsap.to(st, { v: to, duration: 1.4, ease: EASE.num, onUpdate: function () { num.textContent = Math.round(st.v); } });
+    }, 0.3);
+    rise(tl, $$('.filters .chip, .filters .range', sec), 0.5, { y: 10, d: 0.5, step: 0.03 });
+    rise(tl, $$('.cards .card', sec).slice(0, 9), 0.6, { y: 40, d: 0.8, step: 0.09, ease: EASE.photo });
+    onEnter(sec, tl);
+
+    // FLIP: панель раскрывается из прямоугольника карточки
+    var drawer = $('[data-drawer]'), panel = drawer && $('.drawer__panel', drawer);
+    if (!drawer || !panel) return;
+    var fromCard = null;
+    sec.addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) fromCard = c; }, true);
+    function rectClip(el) {
+      var r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      return 'inset(' + Math.max(0, r.top) + 'px ' + Math.max(0, W - r.right) + 'px ' + Math.max(0, H - r.bottom) + 'px ' + Math.max(0, r.left) + 'px round 6px)';
+    }
+    new MutationObserver(function () {
+      if (!desktop()) return;
+      var open = drawer.classList.contains('is-open');
+      if (open && !drawer._open) {
+        drawer._open = true;
+        var g = gsap.timeline();
+        if (fromCard) g.fromTo(panel, { clipPath: rectClip(fromCard) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
+        g.from($$('.drawer__content > *', drawer), { autoAlpha: 0, y: 16, duration: 0.5, ease: EASE.text, stagger: 0.04 }, 0.35);
+      } else if (!open && drawer._open) {
+        drawer._open = false;
+        if (fromCard) gsap.fromTo(panel, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: rectClip(fromCard), duration: 0.42, ease: 'expo.inOut', clearProps: 'clipPath' });
+      }
+    }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+
+    // «План / Вид из окна» — кроссфейд 400 мс
+    drawer.addEventListener('click', function (e) {
+      var tab = e.target.closest('.dw__tab'); if (!tab) return;
+      var view = tab.dataset.view, box = tab.closest('.dw__view');
+      $$('.dw__tab', box).forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      var win = $('.dw__window', box);
+      gsap.to(win, { autoAlpha: view === 'window' ? 1 : 0, duration: 0.4, ease: 'power1.inOut' });
+      if (view === 'window') gsap.fromTo($('img', win), { scale: 1.06 }, { scale: 1, duration: 1.2, ease: EASE.photo });
+    });
+  }
+
+  /* ==========================================================================
      Остальные блоки v2-разметки: переводим на инструменты оркестра
      [data-lines] — строки из тумана, шаг 150 мс; [data-a=curtain] — фото снизу;
      [data-a=fade] — детали; [data-a=pop] — плашки и кнопки волной
      ========================================================================== */
-  var handled = ['manifest'];
+  var handled = ['manifest', 'flats'];
   function generic() {
     $$('[data-seq]').forEach(function (sec) {
       if (handled.indexOf(sec.id) >= 0 || sec.closest('[data-reel]')) return;
@@ -189,6 +244,7 @@
   function start() {
     hero();
     manifest();
+    plans();
     generic();
     headerTone();
     ScrollTrigger.refresh();

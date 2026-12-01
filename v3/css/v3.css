@@ -103,3 +103,95 @@ html.gs-pre .site-header > * { visibility: hidden; }
   .mf__body { left: 20px; right: 20px; width: auto; max-width: none; top: auto; bottom: 32px; transform: none; }
   .mf__ln { white-space: normal; }
 }
+
+/* ==========================================================================
+   Этап 03 · Планировки
+   ========================================================================== */
+/* hover: карточка поднимается, план внутри чуть крупнее, остальные притихают (300 мс, expo.out) */
+.v3 .card { transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s cubic-bezier(.16, 1, .3, 1), opacity .3s cubic-bezier(.16, 1, .3, 1), border-color .3s ease; }
+.v3 .card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -18px rgba(17, 17, 17, .14); }
+.v3 .card .plan-ph--drawn svg { transition: scale .3s cubic-bezier(.16, 1, .3, 1); }
+.v3 .card:hover .plan-ph--drawn svg { scale: 1.04; }
+@media (hover: hover) {
+  .v3 .cards:has(.card:hover) .card:not(:hover) { opacity: .7; }
+}
+
+/* раскрытая планировка — на весь экран, вырастает из карточки (clip-path ведёт GSAP) */
+@media (min-width: 1024px) {
+  .v3 .drawer__overlay { display: none; }
+  .v3 .drawer__panel { left: 0; width: 100%; transform: none; transition: none; }
+  .v3 .drawer__close { top: calc(24 * var(--d) + 8px); right: var(--gutter); }
+  .v3 .drawer__content {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); column-gap: calc(80 * var(--d));
+    align-items: start; min-height: 100%;
+    padding: calc(96 * var(--d) + 24px) var(--gutter) 0;
+  }
+  .v3 .drawer__content > * { grid-column: 2; }
+  .v3 .drawer__content > .dw__view { grid-column: 1; grid-row: 1 / span 12; position: sticky; top: calc(96 * var(--d) + 24px); }
+  .v3 .dw__sum { margin: 0 0 0; padding: 18px 0 calc(28px + var(--safe-b)); }
+}
+.dw__view { position: relative; }
+.dw__view .dw__plan { margin: 0; aspect-ratio: 4 / 3; }
+.dw__window { position: absolute; inset: 0; margin: 0; border-radius: var(--pl-radius); overflow: hidden; opacity: 0; visibility: hidden; }
+.dw__window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dw__window figcaption { position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; font-size: var(--pl-small); color: #111;
+  background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); }
+.dw__tabs { display: inline-flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 999px; background: var(--paper-2); }
+.dw__tab { padding: 8px 16px; border-radius: 999px; font-size: var(--pl-small); color: var(--ink-2); transition: background .3s ease, color .3s ease; }
+.dw__tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+
+/* карточка планировки: цена под площадью, стрелка — квадратная ↗ в системе сайта; ничего не режется краем */
+.v3 .card__body { grid-template-columns: minmax(0, 1fr) auto; }
+.v3 .card__area { grid-column: 1 / -1; grid-row: 2; }
+.v3 .card__price { grid-column: 1; grid-row: 3; justify-self: start; text-align: left; margin-top: 2px; }
+.v3 .card__meta { grid-column: 1; grid-row: 4; }
+.v3 .arrow {
+  grid-column: 2; grid-row: 3 / 5; align-self: end;
+  width: 48px; height: 44px; border-radius: 2px; margin-top: 0;
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+.v3 .arrow svg { rotate: -45deg; }
+.v3 .card:hover .arrow { transform: translate(3px, -3px); }
+
+/* ==========================================================================
+   «Жидкое стекло» — одно на весь сайт: плашки цен, ВДНХ, «Заказать звонок», теги, сообщения.
+   Сильное размытие + насыщенность, светлая кромка с преломлением (ярче слева сверху),
+   внутренний блик по верху. Без шума и мутной заливки.
+   ========================================================================== */
+.v3 .glass, .v3 .tag {
+  --rim-a: rgba(255, 255, 255, .78); --rim-b: rgba(255, 255, 255, .06); --rim-c: rgba(255, 255, 255, .4);
+  isolation: isolate;
+  border: 0 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .07) 100%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.8) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(1.8) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .42),
+    inset 0 -1px 0 rgba(255, 255, 255, .1),
+    0 10px 28px -14px rgba(0, 0, 0, .4);
+}
+.v3 .price, .v3 .tag { position: relative; }
+.v3 .glass::before, .v3 .tag::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, var(--rim-a), var(--rim-b) 40%, var(--rim-b) 60%, var(--rim-c));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.v3 a.glass:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .3) 0%, rgba(255, 255, 255, .12) 100%) !important; }
+
+/* светлое стекло на светлом фоне (теги на чертежах, шапка над белыми блоками) */
+.v3 .tag {
+  --rim-a: rgba(255, 255, 255, 1); --rim-b: rgba(17, 17, 17, .05); --rim-c: rgba(17, 17, 17, .12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72) 0%, rgba(255, 255, 255, .5) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 14px -6px rgba(17, 17, 17, .14);
+  color: var(--ink);
+}
+.v3.header-on-light .callback {
+  --rim-a: rgba(17, 17, 17, .28); --rim-b: rgba(17, 17, 17, .08); --rim-c: rgba(17, 17, 17, .2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .35) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 18px -10px rgba(17, 17, 17, .2);
+}
+
+/* карточки: вход ведёт GSAP, CSS-анимация v2 выключена */
+.v3 .card { animation: none; }

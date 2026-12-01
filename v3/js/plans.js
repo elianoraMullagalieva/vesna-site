@@ -542,8 +542,17 @@
     content.innerHTML =
       '<p class="dw__rooms">' + NAMES[L.r] + ' · планировка ' + L.id + '</p>' +
       '<h3 class="dw__title" id="drawer-title">' + m2(L.area) + '</h3>' +
-      (drawnPlan(L.id, true) ? '<div class="dw__plan plan-ph plan-ph--drawn">' + drawnPlan(L.id, true) + '</div>'
-                             : '<div class="dw__plan plan-ph">' + PLAN_SVG + '<span class="plan-ph__tag">Здесь будет чертёж планировки</span></div>') +
+      // v3: «план / вид из окна» — переключение кроссфейдом (js/score.js). 3D-вид добавим, когда будут рендеры
+      '<div class="dw__view">' +
+        '<div class="dw__tabs" role="tablist"><button type="button" class="dw__tab" role="tab" aria-selected="true" data-view="plan">План</button>' +
+        '<button type="button" class="dw__tab" role="tab" aria-selected="false" data-view="window">Вид из окна</button></div>' +
+        '<div style="position:relative">' +
+        (drawnPlan(L.id, true) ? '<div class="dw__plan plan-ph plan-ph--drawn">' + drawnPlan(L.id, true) + '</div>'
+                               : '<div class="dw__plan plan-ph">' + PLAN_SVG + '<span class="plan-ph__tag">Здесь будет чертёж планировки</span></div>') +
+        '<figure class="dw__window"><img src="assets/img/v3/' + (picked.floor >= 12 ? 'view-high' : 'view-low') + '.webp" alt="Вид из окна, ' + picked.floor + ' этаж" loading="lazy">' +
+        '<figcaption>' + picked.floor + ' этаж · ' + (picked.floor >= 12 ? 'лес и река до горизонта' : 'парк под окнами') + '</figcaption></figure>' +
+        '</div>' +
+      '</div>' +
       '<div class="dw__tags">' + tags + '</div>' +
       '<p class="dw__h">' + (current.showAll ? 'Все квартиры этой планировки' : 'Квартиры под ваши условия') +
         ' · ' + shown.length + '</p>' +

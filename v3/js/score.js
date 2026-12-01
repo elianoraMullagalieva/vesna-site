@@ -238,6 +238,16 @@
     var h = $('.map__head h2', sec);
     fog(tl, $$('.ln__i', h).length ? $$('.ln__i', h) : h, 0.9, { step: 0.15 });
     onEnter(sec, tl, 'top 60%');
+
+    // телефон и планшет: быстрые кнопки мест открывают точку; подсказка гаснет после первого касания
+    var pins = $$('.map__pin', sec), places = $$('.map__place', sec), vp = $('.map__viewport', sec);
+    places.forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); sec.classList.add('is-touched'); var p = pins[+b.dataset.place]; if (p) p.click(); });
+    });
+    new MutationObserver(function () {
+      places.forEach(function (b, i) { b.classList.toggle('is-active', pins[i] && pins[i].classList.contains('is-active')); });
+    }).observe(sec, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    if (vp) ['scroll', 'touchstart', 'pointerdown'].forEach(function (ev) { vp.addEventListener(ev, function () { sec.classList.add('is-touched'); }, { passive: true, once: true }); });
   }
 
   /* ==========================================================================

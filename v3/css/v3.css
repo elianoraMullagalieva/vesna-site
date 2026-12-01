@@ -390,3 +390,108 @@ html.gs-pre .site-header > * { visibility: hidden; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(255, 255, 255, .18), inset 0 0 0 .5px rgba(255, 255, 255, .45), 0 12px 32px -14px rgba(0, 0, 0, .35);
 }
 .v3 .ios-note__app { display: none; }
+
+/* ==========================================================================
+   Правки по отзыву: воздух в сообщениях, заголовки на планшете, первый экран и манифест на планшете,
+   интерактивная карта на телефоне и планшете
+   ========================================================================== */
+.nw { white-space: nowrap; }
+
+/* сообщения: щедрые поля, как у уведомлений iPhone — текст не жмётся к краям */
+.v3 .msg {
+  width: max(320px, calc(400 * var(--mu))); min-width: 0;
+  padding: max(14px, calc(16 * var(--mu))) max(18px, calc(20 * var(--mu))) max(15px, calc(17 * var(--mu))) max(14px, calc(16 * var(--mu)));
+  column-gap: max(12px, calc(14 * var(--mu)));
+}
+.v3 .msg__head { margin-bottom: 3px; }
+.v3 .msg__text { line-height: 1.38; }
+.v3 .ios-note { padding: max(14px, calc(16 * var(--u))) max(18px, calc(20 * var(--u))) max(15px, calc(17 * var(--u))) max(14px, calc(16 * var(--u))); column-gap: max(12px, calc(14 * var(--u))); }
+.v3 .ios-note__text { line-height: 1.38; margin-top: 3px; }
+
+@media (max-width: 1023.98px) {
+  /* заголовки блоков — слева, сторонняя колонка под ними */
+  .v3 .v2-headrow { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .v3 .v2-headrow > h2 { white-space: normal; }
+  .v3 .v2-side, .v3 .lf-side { align-items: flex-start; width: auto; }
+  .v3 .lf-side .msg:nth-child(2) { margin-right: 0; }
+  /* манифест: фото сверху, текст под ним на тёплом фоне */
+  .mf { height: auto; }
+  .mf__stage { position: relative; height: auto; overflow: visible; }
+  .mf__photo { position: relative; height: 62svh; }
+  .mf__body { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; width: auto; max-width: none; padding: 40px 24px 56px; }
+  .mf__ln { white-space: normal; }
+}
+
+/* первый экран на планшете в вертикали: мобильная раскладка не раздувается по ширине (иначе кнопка ложится на «Весну») */
+@media (min-width: 768px) and (max-width: 1199.98px) and (orientation: portrait) {
+  .v3 { --m: min(calc(100vw / 390), calc(100svh / 760)); --ms: min(calc(0.04266rem + 0.0814vw), calc(100svh / 760)); }
+}
+
+/* карта на телефоне и планшете: двигается пальцем, точки крупные, быстрые кнопки мест внизу */
+.map__hint, .map__places { display: none; }
+@media (max-width: 1023.98px) {
+  .map--v3 .map__viewport { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+  .map--v3 .map__pin { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+  .map__hint { display: inline-flex; position: absolute; z-index: 3; left: 50%; bottom: 96px; transform: translateX(-50%); padding: 10px 16px; font-size: 14px; color: #fff; white-space: nowrap; transition: opacity .4s ease; pointer-events: none; }
+  .map--v3.is-touched .map__hint, .map--v3.has-open .map__hint { opacity: 0; }
+  .map__places { display: flex; position: absolute; z-index: 3; left: 0; right: 0; bottom: 20px; gap: 8px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; transition: opacity .3s ease; }
+  .map__places::-webkit-scrollbar { display: none; }
+  .map--v3.has-open .map__places { opacity: 0; pointer-events: none; }
+  .map__place { flex: none; padding: 11px 16px; border-radius: 999px; font-size: 14px; color: #fff; white-space: nowrap;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08)); -webkit-backdrop-filter: blur(20px) saturate(1.7); backdrop-filter: blur(20px) saturate(1.7);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 0 0 .5px rgba(255, 255, 255, .35); }
+  .map__place.is-active { background: #fff; color: #111; }
+}
+
+/* ==========================================================================
+   ПЛАНШЕТ И ТЕЛЕФОН (< 1024) — своя пропорция и раскладки блоков 06–13.
+   Причина прежних проблем: единица --u = 100vw/1920 сжимала отступы до 0,4 от макета,
+   а шрифты упирались в нижний предел → тесно, дыры, разнобой. Здесь база — 1100 px.
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+  .v3 .v2 { --u: calc(100vw / 1100); }
+  .v3 .msg { --mu: calc(100vw / 1100); }
+  .v3 .v2-in { width: auto; margin: 0 var(--gutter-t, 32px); }
+  .v3 .v2 { padding-top: 72px; padding-bottom: 72px; }
+
+  /* сторонняя колонка под заголовком: превью и подпись в одну строку, без пустоты справа */
+  .v3 .v2-side { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: 20px; align-items: end; width: 100%; margin-top: 0; }
+  .v3 .v2-side .v2-thumb { height: 150px; }
+  .v3 .v2-side__cap { margin-top: 0; max-width: 30ch; }
+
+  /* 06 и 12: фото сверху, форма под ним на всю ширину */
+  .v3 .v2-stage { flex-direction: column; align-items: stretch; min-height: 0; padding: 0; background: none; overflow: visible; }
+  .v3 .v2-stage__img { position: relative; inset: auto; height: min(58vw, 520px); border-radius: 6px; }
+  .v3 .v2-form { width: 100%; min-width: 0; min-height: 0; margin-top: 16px; padding: 32px 28px 28px; border-radius: 12px; box-shadow: 0 1px 0 rgba(17, 17, 17, .06), 0 20px 50px -30px rgba(17, 17, 17, .25); }
+  .v3 .v2-form__title { max-width: none; }
+  .v3 .ios-stack { left: 20px; top: 20px; }
+
+  /* 07: билеты листаются вбок, как карточки в приложении */
+  .v3 .by-cards { display: flex; overflow-x: auto; gap: 14px; margin-left: calc(-1 * var(--gutter-t, 32px)); margin-right: calc(-1 * var(--gutter-t, 32px)); padding: 0 var(--gutter-t, 32px) 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .v3 .by-cards::-webkit-scrollbar { display: none; }
+  .v3 .by-card { flex: 0 0 min(80vw, 400px); scroll-snap-align: start; min-height: 600px; padding: 26px 24px 22px; }
+  .v3 .by-perf { margin: 18px -24px 0; }
+  .v3 .by-big { margin-top: 48px; }
+  .v3 .by-pills { margin-top: 28px; }
+
+  /* 09: «Лучшее входит / в стоимость» — две строки в потоке, без слов-одиночек */
+  .v3 .bs-title { position: static; height: auto; display: flex; flex-wrap: wrap; column-gap: .24em; font-size: clamp(52px, 10vw, 104px); margin-bottom: 32px; pointer-events: auto; }
+  .v3 .bs-w { position: static; display: block; }
+  .v3 .bs-w1, .v3 .bs-w2 { order: 1; }
+  .v3 .bs-title::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .v3 .bs-w3, .v3 .bs-w4 { order: 3; }
+}
+@media (max-width: 767.98px) {
+  .v3 .v2-in { margin: 0 20px; }
+  .v3 .v2-side { grid-template-columns: 1fr; }
+  .v3 .by-cards { margin-left: -20px; margin-right: -20px; padding: 0 20px 8px; }
+}
+
+/* 12 · финал: контакты — три колонки «подпись / значение»; форма в левом углу (на траве), люди справа свободны */
+.v3 .fn-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: calc(28 * var(--u)); border-top: 1px solid rgba(17, 17, 17, .1); }
+.v3 .fn-info li { display: flex; flex-direction: column; gap: 6px; }
+.v3 .fn-info small { font-size: var(--fs-cap); color: rgba(17, 17, 17, .5); }
+.v3 .fn-info b { font-weight: 300; font-size: var(--fs-m); letter-spacing: -0.01em; }
+.v3 #final .v2-stage { justify-content: flex-start; }
+.v3 .v2-headrow > h2 { width: 100%; }
+@media (max-width: 1023.98px) { .v3 .fn-info { grid-template-columns: 1fr; gap: 16px; } }

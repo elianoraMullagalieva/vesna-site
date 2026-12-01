@@ -360,6 +360,101 @@
     ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onLeave: close, onLeaveBack: close });
   }
 
+  /* ==========================================================================
+     Этапы 06–13 — партитуры по подписям кадров
+     ========================================================================== */
+  function lines(h) { return h ? ($$('.ln__i', h).length ? $$('.ln__i', h) : h) : null; }
+  // 06 соседи и 12 финал: заголовок построчно, фото снизу, форма поднимается
+  function stageForm(sec, o) {
+    if (!sec) return;
+    var tl = gsap.timeline({ paused: true });
+    fog(tl, $$('.v2-crumbs, .v2-topline .v2-s', sec).slice(0, 1), 0, { blur: 8, y: 10, d: 0.6 });
+    fog(tl, lines($('.v2-mega, .v2-h2', sec)), 0.1, { step: o.step });
+    fog(tl, $$('.v2-side, .v2-pills, .fn-info, .nb-points', sec), 0.35, { blur: 10, y: 14, d: 0.8, step: 0.08 });
+    var stage = $('.v2-stage', sec), img = $('.v2-stage__img', sec);
+    if (stage) {
+      tl.fromTo(stage, { clipPath: 'inset(100% 0% 0% 0% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', duration: 1.2, ease: EASE.photo, clearProps: 'clipPath' }, o.photo);
+      if (img) tl.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.5, ease: EASE.photo }, o.photo);
+    }
+    rise(tl, $('.v2-form', sec), o.form, { y: 30, d: 0.8, ease: EASE.photo });
+    if (img) tl.call(function () { idle(img); }, null, o.photo + 1.4);
+    onEnter(sec, tl);
+  }
+  function late() {
+    stageForm($('#neighbors'), { step: 0.15, photo: 0.6, form: 1.0 });
+    stageForm($('#final'), { step: 0.18, photo: 0.5, form: 1.1 });
+
+    // 07 способы покупки: заголовок из тумана, билеты волной (стаггер 120 мс); «+» — комбинация раскрывается
+    var by = $('#buy');
+    if (by) {
+      var t7 = gsap.timeline({ paused: true });
+      fog(t7, $('.by-head h2', by), 0, {});
+      fog(t7, $('.by-lede', by), 0.2, { blur: 10, y: 16, d: 0.8 });
+      rise(t7, $$('.by-combo > *', by), 0.35, { y: 10, d: 0.6, step: 0.08 });
+      rise(t7, $$('.by-card', by), 0.45, { y: 40, d: 0.8, step: 0.12, ease: EASE.photo });
+      $$('.by-card', by).forEach(function (c, i) {
+        var at = 0.75 + i * 0.12;
+        t7.fromTo($('.by-big span', c), { autoAlpha: 0, filter: 'blur(14px)', y: 16 }, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 0.9, ease: EASE.text, clearProps: 'filter' }, at);
+      });
+      onEnter(by, t7);
+      var plus = $('.by-plus', by), sum = $('#by-sum'), lns = $$('.by-sum__ln, .by-sum__go', by);
+      plus.addEventListener('click', function () {
+        var open = plus.getAttribute('aria-expanded') !== 'true';
+        plus.setAttribute('aria-expanded', open ? 'true' : 'false');
+        by.classList.toggle('is-combo', open);
+        gsap.to(plus, { rotation: open ? 45 : 0, duration: 0.6, ease: 'expo.inOut' });
+        if (open) {
+          sum.hidden = false;
+          gsap.fromTo(sum, { height: 0 }, { height: 'auto', duration: 0.6, ease: 'expo.inOut' });
+          gsap.fromTo(lns, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE.text, stagger: 0.08, delay: 0.25 });
+        } else {
+          gsap.to(sum, { height: 0, duration: 0.5, ease: 'expo.inOut', onComplete: function () { sum.hidden = true; } });
+        }
+      });
+    }
+
+    // 09 лучшее: фото из темноты 1400 мс, заголовок по слову (шаг 180 мс), строки сверху вниз (70 мс), зачёркивание слева направо
+    var bs = $('#best');
+    if (bs) {
+      var t9 = gsap.timeline({ paused: true });
+      var ph = $('.bs-photo', bs);
+      if (ph) t9.fromTo(ph, { filter: 'brightness(0)' }, { filter: 'brightness(1)', duration: 1.4, ease: EASE.photo, clearProps: 'filter' }, 0);
+      fog(t9, $$('.bs-w', bs), 0.2, { blur: 18, y: 24, d: 0.9, step: 0.18 });
+      rise(t9, $$('.bs-lead, .bs-thead', bs), 0.8, { y: 12, d: 0.6, step: 0.1 });
+      var rows = $$('.bs-row', bs);
+      rise(t9, rows, 1.0, { y: 14, d: 0.6, step: 0.07 });
+      t9.fromTo($$('.bs-old', bs), { backgroundSize: '0% 1px' }, { backgroundSize: '100% 1px', duration: 0.4, ease: 'power2.out', stagger: 0.07 }, 1.3);
+      onEnter(bs, t9);
+    }
+
+    // 11 стройка: кадр камеры включается как экран (яркость 0→1 за 600 мс, scale 1.02→1)
+    var cs = $('#construction');
+    if (cs) {
+      var t11 = gsap.timeline({ paused: true });
+      fog(t11, lines($('.v2-h2', cs)), 0, { step: 0.15 });
+      var cam = $('.cs-cam', cs);
+      if (cam) t11.fromTo(cam, { filter: 'brightness(0)', scale: 1.02 }, { filter: 'brightness(1)', scale: 1, duration: 0.6, ease: 'power2.out', clearProps: 'filter,transform' }, 0.3);
+      rise(t11, $$('.cs-side > *, .cs-track, .cs-escrow, .cs-docs', cs), 0.6, { y: 14, d: 0.6, step: 0.08 });
+      onEnter(cs, t11);
+    }
+
+    // 13 футер: огромное «весна» поднимается из-под линии по буквам (60 мс), фото проявляется поверх
+    var ft = $('.ft');
+    if (ft) {
+      var word = $('.ft-word span', ft);
+      if (word && !word.dataset.split) {
+        word.dataset.split = '1';
+        word.innerHTML = word.textContent.split('').map(function (ch) { return '<i class="ft-ch">' + ch + '</i>'; }).join('');
+      }
+      var t13 = gsap.timeline({ paused: true });
+      t13.fromTo($$('.ft-ch', ft), { yPercent: 100 }, { yPercent: 0, duration: 1, ease: EASE.text, stagger: 0.06 }, 0);
+      curtain(t13, $('.ft-photo', ft), 0.45, { d: 1.2 });
+      rise(t13, $$('.ft-cols > *, .ft-notes', ft), 0.2, { y: 12, d: 0.6, step: 0.08 });
+      t13.call(function () { idle($('.ft-photo img', ft)); }, null, 1.8);
+      onEnter(ft, t13, 'top 80%');
+    }
+  }
+
   // меню сайта (js/ui.js): «Квартал» и сцены 1–4 → координаты скролла
   window.VesnaReel = {
     y: function (k) {
@@ -375,10 +470,10 @@
      [data-lines] — строки из тумана, шаг 150 мс; [data-a=curtain] — фото снизу;
      [data-a=fade] — детали; [data-a=pop] — плашки и кнопки волной
      ========================================================================== */
-  var handled = ['manifest', 'flats', 'infra', 'map'];
+  var handled = ['manifest', 'flats', 'infra', 'map', 'neighbors', 'final', 'buy', 'best', 'construction'];
   function generic() {
     $$('[data-seq]').forEach(function (sec) {
-      if (handled.indexOf(sec.id) >= 0 || sec.closest('[data-reel]')) return;
+      if (handled.indexOf(sec.id) >= 0 || sec.classList.contains('ft') || sec.closest('[data-reel]')) return;
       var tl = gsap.timeline({ paused: true });
       $$('[data-a="curtain"]', sec).forEach(function (f) { curtain(tl, f, dl(f)); });
       $$('[data-lines]', sec).forEach(function (h) { fog(tl, $$('.ln__i', h).length ? $$('.ln__i', h) : h, dl(h) + 0.1, { step: 0.15 }); });
@@ -414,6 +509,7 @@
     kids();
     quarterMap();
     hscroll();
+    late();
     generic();
     headerTone();
     ScrollTrigger.refresh();

@@ -635,6 +635,70 @@
       </div>
     </section>
 
+    <!-- Этап 07 · Способы покупки (Figma «4 · На верстку», 383:1430): три билета, способы комбинируются -->
+    <section class="v2 by" id="buy" data-light data-bg="#ffffff" aria-labelledby="by-title">
+      <div class="v2-in">
+        <div class="v2-rule"></div>
+        <div class="by-head">
+          <div>
+            <h2 class="v2-h2" id="by-title">Платите как удобно</h2>
+            <p class="v2-m v2-mute by-lede">Три способа. Можно комбинировать: например, трейд-ин как первый взнос по&nbsp;семейной ипотеке.</p>
+          </div>
+          <div class="by-combo">
+            <p class="v2-s v2-mute2">Способы можно комбинировать</p>
+            <div class="by-combo__row">
+              <span class="by-chip"><i></i>Трейд-ин как первый взнос</span>
+              <button type="button" class="by-plus" aria-expanded="false" aria-controls="by-sum" aria-label="Показать, как сложить способы">+</button>
+              <span class="by-chip by-chip--dark">Семейная ипотека</span>
+            </div>
+          </div>
+        </div>
+        <div class="by-sum" id="by-sum" hidden>
+          <div class="by-sum__in">
+            <p class="by-sum__ln">Ваша квартира засчитывается как первый взнос&nbsp;— <b>0&nbsp;₽ из&nbsp;своих</b></p>
+            <p class="by-sum__ln">На&nbsp;остаток&nbsp;— семейная ипотека <b>от&nbsp;5,4%</b> на&nbsp;срок до&nbsp;30&nbsp;лет</p>
+            <p class="by-sum__ln">Живёте в&nbsp;своей квартире до&nbsp;ключей&nbsp;— переезжаете один раз</p>
+            <a class="by-sum__go" href="#mortgage">Посчитать платёж <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <ul class="by-cards">
+          <li class="by-card by-card--dark" data-card="1">
+            
+            <div class="by-top"><svg class="by-mark" aria-hidden="true"><use href="#i-mark"/></svg><span class="by-label">100% оплата</span><span class="by-num">01</span></div>
+            <p class="by-big"><small>до&nbsp;</small><span>12%</span></p>
+            <p class="by-sub">скидка на&nbsp;квартиру</p>
+            <div class="by-pills"><span class="by-pill"><i></i>Полная оплата</span><span class="by-pill">В&nbsp;день брони</span></div>
+            <p class="by-desc">Максимальная скидка при полной оплате. Фиксируется в&nbsp;день брони.</p>
+            <div class="by-perf" aria-hidden="true"><i></i><i></i></div>
+            <div class="by-key"><span class="by-key__l">Ваша выгода</span><b>до&nbsp;12%</b><span class="by-key__n">Фиксируем скидку</span></div>
+            <a class="by-btn" href="#callback"><span>Узнать условия</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="by-card by-card--light" data-card="2">
+            
+            <div class="by-top"><svg class="by-mark" aria-hidden="true"><use href="#i-mark"/></svg><span class="by-label">Семейная ипотека</span><span class="by-num">02</span></div>
+            <p class="by-big"><small>от&nbsp;</small><span>5,4%</span></p>
+            <p class="by-sub">ставка по&nbsp;ипотеке</p>
+            <div class="by-pills"><span class="by-pill"><i></i>Ребёнок до&nbsp;7&nbsp;лет</span><span class="by-pill">До&nbsp;30&nbsp;лет</span></div>
+            <p class="by-desc">Для семей с&nbsp;ребёнком до&nbsp;7&nbsp;лет. Первый взнос от&nbsp;20%, срок до&nbsp;30&nbsp;лет.</p>
+            <div class="by-perf" aria-hidden="true"><i></i><i></i></div>
+            <div class="by-key"><span class="by-key__l">Первый взнос</span><b>от&nbsp;20%</b><span class="by-key__n">Срок до&nbsp;30&nbsp;лет</span></div>
+            <a class="by-btn" href="#mortgage"><span>Рассчитать ипотеку</span><span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="by-card by-card--trade" data-card="3">
+            <figure class="by-photo"><img src="assets/img/v3/tradein-1280.webp" alt="" loading="lazy" decoding="async"></figure>
+            <div class="by-top"><svg class="by-mark" aria-hidden="true"><use href="#i-mark"/></svg><span class="by-label">Трейд-ин</span><span class="by-num">03</span></div>
+            <p class="by-big"><span>0&nbsp;₽</span><small>&nbsp;взнос</small></p>
+            <p class="by-sub">первоначальный взнос</p>
+            <div class="by-pills"><span class="by-pill"><i></i>Ваша квартира в&nbsp;зачёт</span><span class="by-pill">Оценка за&nbsp;3&nbsp;дня</span></div>
+            <p class="by-desc">Засчитываем вашу квартиру. Оценка за&nbsp;3&nbsp;дня, живёте в&nbsp;ней до&nbsp;ключей.</p>
+            <div class="by-perf" aria-hidden="true"><i></i><i></i></div>
+            <div class="by-key"><span class="by-key__l">Оценка квартиры</span><b>3&nbsp;дня</b><span class="by-key__n">Живите в&nbsp;ней до&nbsp;ключей</span></div>
+            <a class="by-btn" href="#callback"><span>Оценить квартиру</span><span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 08 · Ипотека: вся сумма до разговора с менеджером -->
     <section class="v2 mg" id="mortgage" data-seq data-light data-bg="#ffffff" aria-labelledby="mg-title">
       <div class="v2-in">
@@ -869,7 +933,7 @@
           <li data-a="fade" style="--dl:500ms">Москва, Ярославское шоссе · офис на&nbsp;площадке</li>
         </ul>
         <div class="v2-stage" data-a="curtain" style="--dl:300ms">
-          <img class="v2-stage__img" src="assets/img/v3/final.webp" width="2400" height="960" alt="СПА-зона с бассейном и водопадом в вечернем свете" loading="lazy" decoding="async">
+          <img class="v2-stage__img" src="assets/img/v3/final.webp" width="2400" height="960" alt="Соседи ужинают на крыше на закате" loading="lazy" decoding="async">
           <form class="v2-form" data-form="price" novalidate>
             <div class="v2-form__body">
               <p class="v2-form__kicker">Бронь цены</p>
@@ -910,7 +974,7 @@
           <nav class="ft-nav" aria-label="Разделы">
             <a href="#flats" data-a="fade" style="--dl:0ms">Квартиры</a>
             <a href="#flats" data-a="fade" style="--dl:40ms">Планировки</a>
-            <a href="#mortgage" data-a="fade" style="--dl:80ms">Способы покупки</a>
+            <a href="#buy" data-a="fade" style="--dl:80ms">Способы покупки</a>
             <a href="#mortgage" data-a="fade" style="--dl:120ms">Ипотека</a>
             <a href="#construction" data-a="fade" style="--dl:160ms">Ход строительства</a>
             <a href="#construction" data-a="fade" style="--dl:200ms">Документы</a>

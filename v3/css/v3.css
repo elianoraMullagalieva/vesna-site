@@ -6,7 +6,7 @@
    ========================================================================== */
 
 /* ---------- до старта партитуры: первый экран пустой (ТЗ, кадр 01 «0 мс — пусто») ---------- */
-html.gs-pre .hero__photo,
+html.gs-pre .hero__photo, html.gs-pre .hero__soft,
 html.gs-pre .hero__content > *,
 html.gs-pre .site-header > * { visibility: hidden; }
 
@@ -546,6 +546,33 @@ html.msg-ios .msg::before { display: none; }
 html.msg-ios .msg__name { font-size: max(14px, calc(16 * var(--mu))); }
 html.msg-ios .msg__text { font-size: max(14px, calc(16 * var(--mu))); color: rgba(0, 0, 0, .88); }
 
+/* --- Вариант 3 (по умолчанию, ?msg=real): уведомление iPhone на чистом стекле —
+   полупрозрачное, чуть беловатое, тонкая светлая кромка, мягкая тень; без белой плашки и жёсткого блюра --- */
+html.msg-real .msg {
+  width: max(330px, calc(392 * var(--mu))); min-width: 0;
+  grid-template-columns: auto 1fr; align-items: center;
+  column-gap: max(10px, calc(12 * var(--mu)));
+  padding: max(11px, calc(13 * var(--mu))) max(15px, calc(17 * var(--mu))) max(12px, calc(14 * var(--mu))) max(11px, calc(13 * var(--mu)));
+  border-radius: max(20px, calc(24 * var(--mu)));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, .13) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5) brightness(1.04); backdrop-filter: blur(16px) saturate(1.5) brightness(1.04);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .42), inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 26px -14px rgba(0, 0, 0, .28);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", var(--font), sans-serif;
+  color: #fff;
+}
+html.msg-real .msg::before { display: none; }
+html.msg-real .msg__ava { width: max(38px, calc(42 * var(--mu))); height: max(38px, calc(42 * var(--mu))); }
+html.msg-real .msg__head { margin-bottom: 1px; }
+html.msg-real .msg__name { font-size: max(14px, calc(15.5 * var(--mu))); font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+html.msg-real .msg__time { font-size: max(12px, calc(13.5 * var(--mu))); color: rgba(255, 255, 255, .62); }
+html.msg-real .msg__text { margin-top: 0; font-size: max(14px, calc(15.5 * var(--mu))); line-height: 1.3; letter-spacing: -0.01em; color: rgba(255, 255, 255, .92); }
+/* на светлых блоках стекло светлее, текст тёмный */
+html.msg-real [data-light] .msg { background: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .44)); color: #111;
+  box-shadow: inset 0 0 0 .5px rgba(17, 17, 17, .07), inset 0 1px 0 rgba(255, 255, 255, .8), 0 10px 26px -16px rgba(17, 17, 17, .2); }
+html.msg-real [data-light] .msg__name { color: #111; }
+html.msg-real [data-light] .msg__time { color: rgba(17, 17, 17, .5); }
+html.msg-real [data-light] .msg__text { color: rgba(17, 17, 17, .86); }
+
 /* плашки сайта на том же рецепте, что и сообщения варианта 1 */
 .v3 .glass:not(.callback), .v3 .hs__chip { background: var(--pl-bg) !important; -webkit-backdrop-filter: var(--pl-blur); backdrop-filter: var(--pl-blur); box-shadow: var(--pl-shadow); }
 
@@ -580,10 +607,11 @@ html.msg-ios .msg__text { font-size: max(14px, calc(16 * var(--mu))); color: rgb
 /* ==========================================================================
    Первый экран по «ИТОГ 3» (Figma 430:1079): дрон ниже, башня на фоне неба.
    Фото в координатах макета 1920×1141, привязка к низу экрана (как вся типографика героя).
-   Фон размыт 4,5 px, башня резкая — её копия (.hero__front) лежит над «Весной», и «а» уходит за дом.
+   Фон резкий, размытие объектива только под текстом (.hero__soft); башня — копия (.hero__front) над «Весной», «а» уходит за дом.
    ========================================================================== */
-.hero__front { display: none; }
+.hero__front, .hero__soft { display: none; }
 @media (min-width: 1024px) {
+  .v3 .hero__soft { display: block; }
   .v3 .hero__bg { background: #b0bfcd; }                         /* цвет неба: если экран выше кадра */
   .v3 .hero__photo, .v3 .hero__front-photo {
     position: absolute; inset: auto; max-width: none;
@@ -591,7 +619,17 @@ html.msg-ios .msg__text { font-size: max(14px, calc(16 * var(--mu))); color: rgb
     width: calc(2100 * var(--d)); height: calc(1277 * var(--d));
     object-fit: fill;
   }
-  .v3 .hero__photo { filter: blur(calc(2.25 * var(--d))); }
+  /* размытие объектива — не на весь кадр: мягкая копия видна только под «Весной», подзаголовком и кнопкой.
+     Маска в долях кадра 2100×1277 (тот же бокс, что у фото): эллипс от «Весны» до «Выбрать квартиру», края растворяются */
+  .v3 .hero__soft {
+    position: absolute; inset: auto; max-width: none; object-fit: fill;
+    left: calc(-85 * var(--d)); top: calc(100% - 1267 * var(--d));
+    width: calc(2100 * var(--d)); height: calc(1277 * var(--d));
+    filter: blur(calc(1.6 * var(--d)));
+    -webkit-mask-image: radial-gradient(ellipse 27% 19% at 25% 66%, #000 35%, rgba(0, 0, 0, .55) 65%, transparent 100%);
+    mask-image: radial-gradient(ellipse 27% 19% at 25% 66%, #000 35%, rgba(0, 0, 0, .55) 65%, transparent 100%);
+    pointer-events: none;
+  }
   /* экран выше кадра (4:3): верх фото мягко растворяется в цвет неба — без полосы */
   .v3 .hero__photo { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }       /* «размытие слоя 4,5» в Figma ≈ blur(2,25px) в CSS */
   .v3 .hero__cta-icon { color: #111; }
@@ -614,4 +652,105 @@ html.msg-ios .msg__text { font-size: max(14px, calc(16 * var(--mu))); color: rgb
   }
   .v3.on-hero .site-header .callback::before, .v3.on-hero .hero .location::before { opacity: 0; }
   .v3.on-hero .hero .location { color: #111; }
+}
+
+/* ==========================================================================
+   Сцена-пролёт (карта → парк → бассейн → спортзал → коворкинг): кадры лежат стопкой,
+   экран закреплён, кадры сменяются на месте «пролётом» камеры (без окон и смены формы). Логика — score.js hscroll()
+   ========================================================================== */
+.hs--fly .hs__track { position: absolute; inset: 0; z-index: 2; display: block; width: auto; height: auto; transform: none !important; will-change: auto; pointer-events: none; }
+.hs--fly .hs__slide { pointer-events: none; }
+.hs--fly .hs__slide.is-on { pointer-events: auto; }
+.hs--fly .hs__slide { position: absolute; inset: 0; width: 100%; height: 100%; flex: none; }
+.hs--fly .hs__media { will-change: transform, filter; }
+.hs--fly .hs__media img { left: 0; width: 100%; }
+.hs--fly .hs__map { position: absolute; inset: 0; z-index: 1; height: 100%; min-height: 0; background: #151514; }
+.hs--fly .hs__map .map__viewport { will-change: transform, filter; }
+.hs--fly .hs__count { z-index: 20; }
+.hs--fly .hs__panel { z-index: 30; }
+.hs--fly .map-card { z-index: 25; }
+/* «тоннель»: тонкие лучи скорости от центра + мягкая засветка — видны только на разгоне */
+.hs__rush { position: absolute; inset: -10%; z-index: 15; pointer-events: none; opacity: 0; visibility: hidden;
+  background:
+    radial-gradient(closest-side, rgba(255, 250, 240, .38), rgba(255, 250, 240, 0) 70%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0) 0deg 3.1deg, rgba(255, 255, 255, .16) 3.4deg, rgba(255, 255, 255, 0) 3.8deg 7.3deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 22%, #000 78%); mask: radial-gradient(closest-side, transparent 22%, #000 78%);
+  mix-blend-mode: screen; }
+.hs--fly .hs__word { will-change: transform; }
+
+/* Слайдшоу в карточке «Детский центр»: кадры стопкой, смена — пролёт сквозь кадр (как в сцене квартала) */
+.ivb-show .ivb-shot { position: absolute; left: 0; top: 0; width: 100%; height: 112%; margin-top: -6%; object-fit: cover; }
+.ivb-show .ivb-shot:not(:first-child) { visibility: hidden; }
+.ivb-show::after { content: ""; display: block; padding-top: 133.33%; }   /* рамка 3:4 держится без кадра в потоке */
+.ivb-show__dots { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 6px; pointer-events: none; }
+.ivb-show__dots i { flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.ivb-show__dots i b { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+.v3 .ivb-show .ivb-shot { transition: none; }
+.v3 .ivb-item:hover .ivb-show .ivb-shot { transform: none; }
+.v3 .ivb-show .chip-glass, .v3 .ivb-show .ivb-show__dots { z-index: 10; }
+
+/* ==========================================================================
+   Блоки 1–2 без обычного скролла (ПК): манифест лежит поверх первого экрана (отрицательный отступ),
+   пока он прозрачен — виден первый экран. Скролл переключает кадры на месте: гостиная во весь экран → кадр манифеста.
+   Логика — score.js manifest()
+   ========================================================================== */
+.mf__c { display: none; }
+@media (min-width: 1024px) {
+  .v3 .mf { height: 260svh; margin-top: -160svh; background: transparent; pointer-events: none; }
+  .v3 .mf.is-shown .mf__stage { pointer-events: auto; }
+  .v3 .mf__stage > .mf__photo, .v3 .mf__stage > .mf__c, .v3 .mf__stage > .mf__body { visibility: hidden; opacity: 0; }
+  .v3 .mf__c { display: block; position: absolute; inset: 0; background: #efe9e1; }
+  .v3 .mf__win { position: absolute; top: 9%; right: 4%; bottom: 7%; left: 50%; margin: 0; overflow: hidden; border-radius: 6px; }
+  .v3 .mf__win img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .v3 .mf__body { z-index: 2; }
+}
+
+/* «Детям есть чем заняться»: вторая плашка проявляется под первой при наведении — хочется трогать карточки.
+   На тач-экранах наведения нет — плашка видна сразу */
+.ivb-photo .ivb-more { top: calc(12px + 2.9em); opacity: 0; translate: 0 -6px; filter: blur(6px);
+  transition: opacity .45s ease, translate .6s cubic-bezier(.16, 1, .3, 1), filter .45s ease; pointer-events: none; }
+@media (min-width: 1024px) { .ivb-photo .ivb-more { top: calc(12 * var(--d) + 2.9em); } }
+@media (hover: hover) { .ivb-item:hover .ivb-more { opacity: 1; translate: 0 0; filter: blur(0); transition-delay: .08s; } }
+@media (hover: none) { .ivb-photo .ivb-more { opacity: 1; translate: 0 0; filter: none; } }
+.ivb-show .ivb-more { z-index: 10; }
+
+/* ==========================================================================
+   Карта: превью при наведении на точку и подробная карточка по клику. Открытие и закрытие — плавные, из блюра
+   ========================================================================== */
+.map-peek {
+  position: absolute; z-index: 24; left: 0; top: 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 16px 6px 6px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .14));
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .45), inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 26px -14px rgba(0, 0, 0, .35);
+  color: #fff; white-space: nowrap; pointer-events: none;
+  opacity: 0; filter: blur(5px);
+  transform: translate(-50%, calc(-100% + 8px)) scale(.94); transform-origin: 50% 100%;
+  transition: opacity .3s ease, filter .3s ease, transform .5s cubic-bezier(.16, 1, .3, 1), left .45s cubic-bezier(.16, 1, .3, 1), top .45s cubic-bezier(.16, 1, .3, 1);
+}
+.map-peek.is-on { opacity: 1; filter: blur(0); transform: translate(-50%, -100%) scale(1); }
+.map-peek img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+.map-peek b { display: block; font-weight: 500; font-size: 14px; line-height: 1.2; letter-spacing: -0.01em; }
+.map-peek small { display: block; font-size: 12px; line-height: 1.25; color: rgba(255, 255, 255, .72); }
+@media (hover: none) { .map-peek { display: none; } }
+
+.v3 .map-card { filter: blur(6px);
+  transition: opacity .45s ease, filter .45s ease, transform .6s cubic-bezier(.16, 1, .3, 1),
+              left .6s cubic-bezier(.16, 1, .3, 1), top .6s cubic-bezier(.16, 1, .3, 1); }
+.v3 .map-card.is-open { filter: none; }
+.map-card__facts { display: grid; grid-template-columns: 1fr auto; margin: 14px 0 0; font-size: 14px; line-height: 1.3; }
+.map-card__facts dt, .map-card__facts dd { padding: 7px 0; border-top: 1px solid rgba(17, 17, 17, .08); }
+.map-card__facts dt { color: #5e5e5e; }
+.map-card__facts dd { margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.map-card__flats { display: inline-block; margin-top: 10px; color: #111; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.map-card__flats span { display: inline-block; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.map-card__flats:hover span { transform: translate(3px, -3px); }
+.map-card.is-switching .map-card__facts, .map-card.is-switching .map-card__flats { opacity: 0; }
+.map-card__facts, .map-card__flats { transition: opacity .2s ease; }
+
+/* телефон: счётчик сцены не наезжает на меню, плашка «Зимой…» — не на заголовок */
+@media (max-width: 1023.98px) {
+  .hs--fly .hs__count { top: calc(84px + var(--safe-t, 0px)); }
+  .hs__chip--b { top: 50%; right: 20px; }
 }

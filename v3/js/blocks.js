@@ -291,16 +291,39 @@
 
   var IMG = 'assets/img/blocks/';
   // порядок = порядок точек и листания стрелками (по схеме квартала)
+  // hint — подпись в превью при наведении; facts — строки подробной карточки [подпись, значение].
+  // Подтверждено Эли: садик 120 мест и работает до 21:00, продлёнка в школе, детская чаша 1 м.
+  // ПРОВЕРИТЬ: остальные цифры — заглушки (часы поликлиники и бассейна, продлёнка до 19:00, свободные квартиры по корпусам)
   var PLACES = [
-    { title: 'Детский сад',      text: 'Садик на 120 мест прямо во дворе: от подъезда 1–3 минуты, без выхода за территорию.', img: 'kindergarten-1000.webp?v=1' },
-    { title: 'Детская площадка', text: 'Большой игровой городок в центре двора: горки, канатный комплекс, качели и карусели.', img: 'playground.webp' },
-    { title: 'Школа',            text: '5 минут пешком. Ребёнок доходит сам — без машины и без переходов через шоссе.', img: 'school-1000.webp?v=1' },
-    { title: 'Площадка для малышей', text: 'Отдельная площадка для самых маленьких: песочница, качели и домики — подальше от активных игр.', img: 'playground-small.webp?v=1' },
-    { title: 'Поликлиника',      text: 'Детское отделение в 6 минутах пешком. Взрослая поликлиника — в соседнем квартале.', img: 'clinic-1000.webp?v=1' },
-    { title: 'Корпус 1',         text: 'Корпус у леса: окна на сосны и тихий двор, на крышах — озеленённые террасы.', img: 'korpus-1.webp?v=2' },
-    { title: 'Корпус 2',         text: 'Центральный и самый высокий корпус: лобби с ресепшеном, бассейн на 30 этаже.', img: 'korpus-2.webp?v=2' },
-    { title: 'Корпус 3',         text: 'Рядом со школой и спортплощадкой, выход прямо к детской площадке.', img: 'korpus-3.webp?v=2' }
+    { title: 'Детский сад', hint: 'во дворе · до 21:00', img: 'kindergarten-1000.webp?v=1',
+      text: 'Садик на 120 мест прямо во дворе: от подъезда 1–3 минуты, без выхода за территорию.',
+      facts: [['Мест', '120'], ['Работает', '7:00–21:00'], ['От подъезда', '1–3 мин']] },
+    { title: 'Детская площадка', hint: 'в центре двора', img: 'playground.webp',
+      text: 'Большой игровой городок в центре двора: горки, канатный комплекс, качели и карусели.',
+      facts: [['Возраст', '4–12 лет'], ['Покрытие', 'мягкое'], ['Машин во дворе', 'нет']] },
+    { title: 'Школа', hint: '5 минут пешком · продлёнка', img: 'school-1000.webp?v=1',
+      text: '5 минут пешком. Ребёнок доходит сам — без машины и без переходов через шоссе.',
+      facts: [['Дорога', '5 мин пешком'], ['Продлёнка', 'до 19:00'], ['Переходы через шоссе', 'нет']] },
+    { title: 'Площадка для малышей', hint: 'для самых маленьких', img: 'playground-small.webp?v=1',
+      text: 'Отдельная площадка для самых маленьких: песочница, качели и домики — подальше от активных игр.',
+      facts: [['Возраст', '1–4 года'], ['Покрытие', 'мягкое']] },
+    { title: 'Поликлиника', hint: '6 минут пешком', img: 'clinic-1000.webp?v=1',
+      text: 'Детское отделение в 6 минутах пешком. Взрослая поликлиника — в соседнем квартале.',
+      facts: [['Дорога', '6 мин пешком'], ['Приём', '8:00–20:00'], ['Отделение', 'детское']] },
+    { title: 'Корпус 1', hint: 'у леса', img: 'korpus-1.webp?v=2',
+      text: 'Корпус у леса: окна на сосны и тихий двор, на крышах — озеленённые террасы.',
+      facts: [['Свободных квартир', '18'], ['Ключи', 'III кв. 2028'], ['Окна', 'на лес']], flats: true },
+    { title: 'Корпус 2', hint: 'бассейн на 30 этаже', img: 'korpus-2.webp?v=2',
+      text: 'Центральный и самый высокий корпус: лобби с ресепшеном, бассейн на 30 этаже.',
+      facts: [['Свободных квартир', '24'], ['Этажей', '30'], ['Ключи', 'III кв. 2028']], flats: true },
+    { title: 'Корпус 3', hint: 'рядом со школой', img: 'korpus-3.webp?v=2',
+      text: 'Рядом со школой и спортплощадкой, выход прямо к детской площадке.',
+      facts: [['Свободных квартир', '31'], ['До школы', '4 мин'], ['Ключи', 'III кв. 2028']], flats: true },
+    { title: 'Бассейн и детская чаша', hint: '30 этаж · детская чаша', img: '../v3/pool-1280.webp',
+      text: 'На 30 этаже корпуса 2 — два бассейна: взрослый 25 метров и отдельная детская чаша глубиной 1 метр. Только для жителей.',
+      facts: [['Взрослый', '25 м'], ['Детская чаша', 'глубина 1 м'], ['Открыт', '7:00–23:00']] }
   ];
+
 
   var viewport = map.querySelector('[data-map-viewport]');
   var pins = [].slice.call(map.querySelectorAll('.map__pin'));
@@ -309,6 +332,8 @@
   var cTitle = card.querySelector('[data-mc-title]');
   var cText = card.querySelector('[data-mc-text]');
   var cCount = card.querySelector('[data-mc-count]');
+  var cFacts = card.querySelector('[data-mc-facts]');
+  var cFlats = card.querySelector('[data-mc-flats]');
   var current = -1;
   var lastPin = null;
   var desktop = window.matchMedia('(min-width: 1024px)');
@@ -322,7 +347,35 @@
     cTitle.textContent = d.title;
     cText.textContent = d.text;
     cCount.textContent = (i + 1) + '/' + PLACES.length;
+    if (cFacts) cFacts.innerHTML = (d.facts || []).map(function (f) { return '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>'; }).join('');
+    if (cFlats) cFlats.hidden = !d.flats;
   }
+
+  // превью при наведении (ПК): мини-фото места и название плавно проявляются над точкой; клик — подробная карточка
+  var peek = document.createElement('div');
+  peek.className = 'map-peek'; peek.setAttribute('aria-hidden', 'true');
+  peek.innerHTML = '<img alt="" width="64" height="64" decoding="async"><span><b></b><small></small></span>';
+  map.appendChild(peek);
+  var peekT = 0;
+  function showPeek(i) {
+    if (!desktop.matches || i === current) return;
+    clearTimeout(peekT);
+    var d = PLACES[i], m = map.getBoundingClientRect(), r = pins[i].getBoundingClientRect();
+    peek.querySelector('img').src = IMG + d.img;
+    peek.querySelector('b').textContent = d.title;
+    peek.querySelector('small').textContent = d.hint || '';
+    var half = peek.offsetWidth / 2 + 16;                  // у края экрана превью не обрезается
+    peek.style.left = Math.round(Math.max(half, Math.min(m.width - half, r.left + r.width / 2 - m.left))) + 'px';
+    peek.style.top = Math.round(r.top - m.top - 10) + 'px';
+    peek.classList.add('is-on');
+  }
+  function hidePeek() { clearTimeout(peekT); peekT = setTimeout(function () { peek.classList.remove('is-on'); }, 60); }
+  pins.forEach(function (p, i) {
+    p.addEventListener('mouseenter', function () { showPeek(i); });
+    p.addEventListener('mouseleave', hidePeek);
+    p.addEventListener('focus', function () { showPeek(i); });
+    p.addEventListener('blur', hidePeek);
+  });
 
   // карточка рядом с точкой: справа, если влезает, иначе слева; по вертикали — по центру точки
   function place(i) {
@@ -377,6 +430,7 @@
     current = i;
     setActive(i);
     map.classList.add('has-open');
+    peek.classList.remove('is-on');
     bringIntoView(i);
 
     if (!wasOpen) {

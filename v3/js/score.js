@@ -88,7 +88,8 @@
     var media = $('.hero__media', sec), photo = $('.hero__photo', sec), film = $('.hero__film', sec);
     // резкая башня (слой над «Весной») повторяет все движения фото
     var fMedia = $('.hero__front-media', sec), fPhoto = $('.hero__front-photo', sec);
-    var photos = fPhoto ? [photo, fPhoto] : photo, medias = fMedia ? [media, fMedia] : media;
+    var soft = $('.hero__soft', sec);                     // мягкая копия: размытие объектива только под текстом
+    var photos = [photo, fPhoto, soft].filter(Boolean), medias = fMedia ? [media, fMedia] : media;
     var headerParts = $$('.site-header .menu-btn, .site-header .logo, .site-header .contacts, .site-header .callback, .hero .location');
     var title = $('.hero__title-i', sec), terms = $('.hero__terms', sec);
     var cta = $$('.hero__cta > span', sec), prices = $$('.hero__prices .price', sec), msgs = $$('.hero__note .msg', sec);
@@ -121,6 +122,7 @@
     scroll.to(medias, { scale: 1.32, ease: 'none', duration: 1 }, 0);
     scroll.to(heading, { yPercent: -60, autoAlpha: 0, ease: 'none', duration: 0.7 }, 0);
     scroll.to(fades, { autoAlpha: 0, y: -14, ease: 'none', duration: 0.18 }, 0);
+    if (soft) scroll.to(soft, { autoAlpha: 0, ease: 'none', duration: 0.5 }, 0);   // текст ушёл — размытие под ним тоже
     if (film && film.readyState !== undefined) {
       scroll.to(film, { autoAlpha: 1, duration: 0.05 }, 0.02);
       ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: function (s) {
@@ -134,26 +136,40 @@
      ========================================================================== */
   function manifest() {
     var sec = $('#manifest'); if (!sec) return;
-    var photo = $('.mf__photo', sec), img = $('img', photo);
-    // вход: фото проявляется и чуть поднимается (200–1400 мс); обрезку окна ведёт только скролл
-    var tl = gsap.timeline({ paused: true });
-    tl.from(photo, { autoAlpha: 0, duration: 1.2, ease: EASE.photo }, 0.2)
-      .from(img, { yPercent: 5, duration: 1.4, ease: EASE.photo }, 0.2);
-    onEnter(sec, tl, 'top 70%');
-    // текст: манифест построчно из тумана (шаг 150 мс), детали стаггером 100 мс
+    var photo = $('.mf__photo', sec), img = $('img', photo), frame = $('.mf__c', sec), body = $('.mf__body', sec);
+    // текст манифеста — на своём месте из лёгкого блюра, без выездов
     var words = gsap.timeline({ paused: true });
-    rise(words, $('.mf__mark', sec), 0, { y: 10, d: 0.6 });
-    fog(words, $$('.mf__ln', sec), 0.1, { blur: 16, y: 24, d: 0.9, step: 0.15 });
-    rise(words, $$('.mf__facts li', sec), 0.8, { y: 12, d: 0.6, step: 0.1 });
-    if (!desktop()) { onEnter(sec, words, 'top 40%'); return; }
-    // скролл: фото уезжает в окно справа и освобождает место манифесту
-    gsap.timeline({
-      scrollTrigger: { trigger: sec, start: 'top top', end: '+=100%', scrub: 0.8,
-        onUpdate: function (s) { if (s.progress > 0.45 && words.progress() === 0) words.play(); } }
-    })
-      .fromTo(photo, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(9% 4% 7% 50% round 6px)', ease: 'power2.inOut', duration: 1, immediateRender: false }, 0)
-      .to(img, { xPercent: 12, scale: 1.04, ease: 'power2.inOut', duration: 1 }, 0);
+    fog(words, $('.mf__mark', sec), 0, { blur: 10, y: 0, d: 0.8 });
+    fog(words, $$('.mf__ln', sec), 0.1, { blur: 16, y: 0, d: 1.1, step: 0.15 });
+    fog(words, $$('.mf__facts li', sec), 0.6, { blur: 10, y: 0, d: 0.8, step: 0.1 });
+    if (!desktop()) {
+      var tl = gsap.timeline({ paused: true });
+      tl.from(photo, { autoAlpha: 0, duration: 1.2, ease: EASE.photo }, 0.2);
+      onEnter(sec, tl, 'top 70%');
+      onEnter(sec, words, 'top 40%');
+      return;
+    }
+    // ПК: кадр сменяет кадр на месте, как в ролике. Скролл только выбирает кадр, смена идёт по своему времени:
+    // 0 — первый экран (манифест прозрачен) · 1 — гостиная во весь экран (здесь будет видео) · 2 — кадр манифеста
+    var state = 0, drift = null;
+    gsap.set([photo, frame, body], { autoAlpha: 0 });
+    function show(s) {
+      if (s === state) return;
+      var was = state; state = s;
+      sec.classList.toggle('is-shown', s > 0);
+      gsap.to(photo, { autoAlpha: s >= 1 ? 1 : 0, duration: 1.1, ease: 'power1.inOut', overwrite: 'auto' });
+      if (s === 1 && was === 0) { if (drift) drift.kill(); drift = gsap.fromTo(img, { scale: 1.07 }, { scale: 1, duration: 7, ease: 'sine.out' }); }
+      gsap.to(frame, { autoAlpha: s >= 2 ? 1 : 0, duration: 1.1, ease: 'power1.inOut', overwrite: 'auto' });
+      if (s >= 2) { gsap.set(body, { autoAlpha: 1 }); words.pause(0); gsap.delayedCall(0.45, function () { if (state >= 2) words.play(0); }); }
+      else gsap.to(body, { autoAlpha: 0, duration: 0.4, ease: 'power1.in', overwrite: 'auto' });
+    }
+    ScrollTrigger.create({
+      trigger: sec, start: 'top top', end: 'bottom bottom',
+      onUpdate: function (st) { show(st.progress < 0.1 ? 0 : st.progress < 0.5 ? 1 : 2); },
+      onLeaveBack: function () { show(0); }
+    });
   }
+
 
   /* ==========================================================================
      Этап 03 · Планировки — заголовок из тумана, счётчик докручивается, фильтры и карточки волной;
@@ -254,8 +270,8 @@
   }
 
   /* ==========================================================================
-     Этап 05 · Инфраструктура — горизонтальный скролл со scrub; фото слайда едет с параллаксом 0.8,
-     заголовок — 0.6 (разная скорость слоёв); цифры докручиваются, когда слайд в центре;
+     Этап 05 · Инфраструктура — одна закреплённая сцена с картой: пролёт сквозь кадр между помещениями (scrub);
+     цифры докручиваются, когда помещение «село»;
      клик — снизу выезжает стеклянная панель «Подробнее / Отзывы жителей»
      ========================================================================== */
   var HS_ABOUT = {
@@ -278,64 +294,117 @@
   var hsApi = null;
   function hscroll() {
     var sec = $('#kvartal'); if (!sec) return;
-    var pin = $('.hs__pin', sec), track = $('.hs__track', sec), slides = $$('.hs__slide', sec);
-    var n = slides.length, cur = $('[data-hs-cur]', sec), name = $('[data-hs-name]', sec), bar = $('.hs__bar i', sec);
-    // ритм: разгон → торможение → остановка (в остановке читается текст) → следующий слайд.
-    // Позиция ленты p (0…n-1) ведётся таймлайном со scrub; параллакс считаем от p сами.
-    var state = { p: 0 }, HOLD = 0.45, last = -1, lives = [];
-    var master = gsap.timeline({
-      scrollTrigger: {
-        trigger: sec, pin: pin, scrub: 1, start: 'top top', invalidateOnRefresh: true, anticipatePin: 1,
-        end: function () { return '+=' + innerWidth * (n - 1) * 1.45; }
-      },
-      onUpdate: render
-    });
-    master.addLabel('s0').to(state, { p: 0, duration: HOLD * 0.6 });
-    for (var k = 1; k < n; k++) {
-      master.to(state, { p: k, duration: 1, ease: 'power2.inOut' }).addLabel('s' + k).to(state, { p: k, duration: k === n - 1 ? HOLD * 0.6 : HOLD });
-    }
-    var setX = gsap.quickSetter(track, 'x', 'px');
-    var parts = slides.map(function (sl) {
-      return { img: gsap.quickSetter($('.hs__media img', sl), 'x', 'px'), text: gsap.quickSetter([$('.hs__text', sl), $('.hs__word', sl)], 'x', 'px') };
-    });
-    function render() {
-      var W = innerWidth, p = state.p;
-      setX(-p * W);
-      parts.forEach(function (o, i) {
-        var off = i - p;                       // 1 — справа за кадром, 0 — в центре, −1 — ушёл влево
-        o.img(-off * W * 0.07);                // фото медленнее слайда (≈0.8)
-        o.text(off * W * 0.25);                // текст и большое слово — ещё медленнее (≈0.6)
-        if (Math.abs(off) < 0.35 && lives[i] && !lives[i].played) { lives[i].played = true; lives[i].play(); }
-      });
-      var cur0 = Math.round(p);
-      if (bar) gsap.set(bar, { scaleX: (p + 1) / n });
-      if (cur0 !== last) { last = cur0; cur.textContent = '0' + (cur0 + 1); name.textContent = slides[cur0].dataset.slide; }
-    }
-    hsApi = { st: master.scrollTrigger, n: n, tl: master };
-    render();
+    var pin = $('.hs__pin', sec), slides = $$('.hs__slide', sec), map = $('#map', sec);
+    var n = slides.length, cur = $('[data-hs-cur]', sec), name = $('[data-hs-name]', sec), counter = $('.hs__count', sec);
+    var vp = map ? $('.map__viewport', map) : null, mHead = map ? $('.map__head', map) : null;
+    // Сцена квартала: широкий экран закреплён, кадры сменяются на месте — без окон и смены формы.
+    // Скролл только запускает переход, дальше он идёт по своему времени (как ролик): камера разгоняется сквозь кадр,
+    // текст растворяется в лёгкий блюр, следующий кадр «проваливается» из приближения и замедляется,
+    // текст возвращается на своё место. Кадр-видео (<video> в .hs__media) играет до конца, на разгоне ускоряется.
+    // Вариант появления текста: по умолчанию слово снизу, заголовок слева направо; ?reveal=soft — всё из блюра на месте.
+    var SOFT = /[?&]reveal=soft/.test(location.search);
+    var stops = (map ? [map] : []).concat(slides), N = stops.length, base = map ? 1 : 0;
+    var DIVE = '16% 26%';                    // с карты ныряем в лес в левом верхнем углу — к Лосиному острову
+    var rush = document.createElement('div'); rush.className = 'hs__rush'; rush.setAttribute('aria-hidden', 'true');
+    pin.appendChild(rush);
 
-    slides.forEach(function (sl, i) {
-      var img = $('.hs__media img', sl), word = $('.hs__word', sl), msg = $('.hs__msg', sl);
-      // цифры и сообщение — когда слайд встал в центр
-      var nums = $$('[data-n]', sl);
+    function mediaOf(s) { return s === map ? vp : $('.hs__media', s); }
+    function videoOf(s) { return s === map ? null : $('.hs__media video', s); }
+    function partsOf(s) {
+      if (s === map) return { all: [mHead].concat($$('.map__pin, .map__hint, .map__places', map)).filter(Boolean) };
+      return {
+        word: $('.hs__word', s), lines: $$('.hs__ln', s),
+        soft: $$('.hs__stats li, .hs__chip, .hs__msg', s),
+        all: [$('.hs__word', s)].concat($$('.hs__ln, .hs__stats li, .hs__chip, .hs__msg', s)).filter(Boolean)
+      };
+    }
+    slides.forEach(function (sl) { gsap.set(sl, { autoAlpha: 0 }); gsap.set(partsOf(sl).all, { autoAlpha: 0 }); });
+    gsap.set(counter, { autoAlpha: 0 });
+
+    // цифры докручиваются, когда помещение «село»
+    var lives = slides.map(function (sl) {
       var live = gsap.timeline({ paused: true });
-      nums.forEach(function (el, j) { count(live, el, j * 0.12, { d: 1.2, from: Math.round(parseFloat(el.dataset.n) * 0.82) }); });
-      if (msg) live.fromTo(msg, { autoAlpha: 0, y: -20, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.1)' }, 0.9);
-      if (i === 0) {
-        // вход первого слайда: фото 1200 мс (scale 1.06→1), «Парк» из тумана 900 мс, цифры стаггером 120 мс
-        var enter = gsap.timeline({ paused: true });
-        enter.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.2, ease: EASE.photo }, 0);
-        fog(enter, $$('.hs__ln', sl), 0.2, { step: 0.15 });
-        rise(enter, $$('.hs__stats li, .hs__chip', sl), 0.5, { y: 12, d: 0.6, step: 0.12 });
-        enter.fromTo(word, { yPercent: 30, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1, ease: EASE.text }, 0.3);
-        enter.add(function () { live.play(); }, 0.5);
-        onEnter(sec, enter, 'top 60%');
-      } else {
-        if (msg) gsap.set(msg, { autoAlpha: 0 });
-        lives[i] = live;                       // запустит render(), когда слайд встанет в центр
-      }
-      gsap.to(img, { scale: 1.03, duration: 8, ease: EASE.idle, yoyo: true, repeat: -1, delay: 1.4 });
+      $$('[data-n]', sl).forEach(function (el, j) { count(live, el, j * 0.12, { d: 1.2, from: Math.round(parseFloat(el.dataset.n) * 0.82) }); });
+      return live;
     });
+
+    var at = 0, want = 0, busy = false, z = 2, drift = null;
+    // кадр «играет»: видео — с начала до конца, фото — медленный проезд камеры, будто кадр из ролика
+    function play(s) {
+      if (drift) drift.kill();
+      var v = videoOf(s);
+      if (v) { v.playbackRate = 1; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); return; }
+      var img = s === map ? null : $('.hs__media img', s);
+      if (img) drift = gsap.fromTo(img, { scale: 1 }, { scale: 1.07, duration: 9, ease: 'sine.out' });
+    }
+    function contentIn(s, t0, tl) {
+      var p = partsOf(s);
+      if (s === map) { tl.fromTo(p.all, { autoAlpha: 0, filter: 'blur(12px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.03, ease: 'power2.out', clearProps: 'filter' }, t0); return; }
+      if (SOFT) {
+        tl.fromTo(p.all, { autoAlpha: 0, filter: 'blur(14px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.05, ease: 'power2.out', clearProps: 'filter' }, t0);
+      } else {
+        tl.fromTo(p.word, { autoAlpha: 0, yPercent: 100, filter: 'blur(10px)' }, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: 1.3, ease: 'expo.out', clearProps: 'filter' }, t0)
+          .fromTo(p.lines, { autoAlpha: 0, x: -70, filter: 'blur(10px)' }, { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.09, ease: 'expo.out', clearProps: 'filter' }, t0 + 0.08)
+          .fromTo(p.soft, { autoAlpha: 0, filter: 'blur(12px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.06, ease: 'power2.out', clearProps: 'filter' }, t0 + 0.3);
+      }
+    }
+
+    function go() {
+      if (busy || want === at) return;
+      busy = true;
+      var from = stops[at], to = stops[want], fwd = want > at, k = want;
+      var mf = mediaOf(from), mt = mediaOf(to), vf = videoOf(from);
+      close();
+      if (from === map) { var x = $('[data-mc-close]', map); if (x && map.classList.contains('has-open')) x.click(); }
+      if (to !== map) gsap.set(to, { zIndex: ++z });
+      gsap.set([mf, mt], { transformOrigin: '50% 50%' });
+      if (from === map || to === map) gsap.set(vp, { transformOrigin: DIVE });
+      var tl = gsap.timeline({ onComplete: function () {
+        if (from !== map) gsap.set(from, { autoAlpha: 0 });
+        gsap.set(partsOf(from).all, { autoAlpha: 0 });
+        gsap.set(mf, { scale: 1, filter: 'none' });
+        if (vf) vf.pause();
+        busy = false; go();
+      } });
+      // 1 · текст уходит мягко — растворяется в блюр, без рывка
+      tl.to(partsOf(from).all, { autoAlpha: 0, filter: 'blur(14px)', duration: 0.55, ease: 'power1.in', overwrite: 'auto' }, 0);
+      // 2 · камера разгоняется сквозь кадр: наезд, размытие движения, свет; видео ускоряется
+      tl.fromTo(mf, { scale: 1, filter: 'blur(0px) brightness(1)' },
+        { scale: fwd ? (from === map ? 2.6 : 1.38) : 0.86, filter: 'blur(9px) brightness(' + (fwd ? 1.28 : 0.85) + ')', duration: 0.95, ease: 'power2.in' }, 0.08);
+      if (vf) tl.to(vf, { playbackRate: 3, duration: 0.8, ease: 'power2.in' }, 0);
+      tl.fromTo(rush, { autoAlpha: 0, scale: fwd ? 0.9 : 1.25 }, { autoAlpha: 1, scale: 1.1, duration: 0.5, ease: 'power2.in' }, 0.4)
+        .to(rush, { autoAlpha: 0, scale: fwd ? 1.35 : 0.95, duration: 0.7, ease: 'power2.out' }, 0.9);
+      // 3 · следующий кадр проваливается из приближения и замедляется до покоя
+      if (to === map) tl.to(from, { autoAlpha: 0, duration: 0.45, ease: 'power1.inOut' }, 0.6);
+      else tl.fromTo(to, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: 'power1.inOut' }, 0.6);
+      tl.fromTo(mt, { scale: fwd ? 1.5 : (to === map ? 2.2 : 0.82), filter: 'blur(10px) brightness(' + (fwd ? 1.3 : 0.85) + ')' },
+        { scale: 1, filter: 'blur(0px) brightness(1)', duration: 1.5, ease: 'expo.out', immediateRender: false }, 0.6);
+      tl.call(play, [to], 0.7);
+      // 4 · текст возвращается на своё место из лёгкого полупрозрачного блюра
+      contentIn(to, 1.05, tl);
+      if (to !== map) {
+        var j = k - base;
+        tl.call(function () { lives[j].play(0); }, null, 1.2);
+        gsap.to(counter, { autoAlpha: 1, duration: 0.4, delay: 0.9, overwrite: true });
+        tl.call(function () { cur.textContent = '0' + (j + 1); name.textContent = slides[j].dataset.slide; }, null, 0.9);
+      } else gsap.to(counter, { autoAlpha: 0, duration: 0.3, overwrite: true });
+      stops.forEach(function (s) { s.classList.toggle('is-on', s === to); });
+      at = want;
+    }
+
+    // скролл внутри закреплённой сцены выбирает кадр; переход стартует, едва человек начал листать
+    var st = ScrollTrigger.create({
+      trigger: sec, pin: pin, start: 'top top', anticipatePin: 1, invalidateOnRefresh: true,
+      end: function () { return '+=' + innerHeight * (N - 1) * 0.85; },
+      onUpdate: function (self) {
+        want = Math.max(0, Math.min(N - 1, Math.floor(self.progress * (N - 1) + 0.8)));
+        go();
+      }
+    });
+    stops[0].classList.add('is-on');
+    if (!map) { gsap.set(slides[0], { autoAlpha: 1 }); onEnter(sec, (function () { var t = gsap.timeline({ paused: true }); contentIn(slides[0], 0, t); t.call(play, [slides[0]], 0); return t; })()); }
+    hsApi = { st: st, n: N };
+    window.VesnaFly = { st: st, go: function (k) { want = k; go(); }, get at() { return at; } };   // отладка из консоли
 
     // панель «Подробнее / Отзывы жителей»
     var panel = $('[data-hs-panel]', sec), about = $('[data-hs-about]', sec), reviews = $('[data-hs-reviews]', sec);
@@ -346,29 +415,29 @@
       gsap.fromTo($('.hs__pane[data-pane="' + t + '"]', panel), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: EASE.text });
     }
     function open(sl) {
+      if (busy) return;
       openSlide = sl;
       var id = sl.id;
       about.innerHTML = HS_ABOUT[id] || '';
       var rs = (HS_REVIEWS[id] || []).slice();
       var own = $('.hs__msg', sl);
-      reviews.innerHTML = (own ? own.outerHTML.replace(/hs__msg[^"]*/, '') : '') + rs.map(msgHTML).join('');
+      reviews.innerHTML = (own ? own.outerHTML.replace(/hs__msg[^"]*/, '').replace(/style="[^"]*"/, '') : '') + rs.map(msgHTML).join('');
       showTab('about');
       panel.hidden = false;
-      // фото «раскрывается»: текст и большое слово уходят, снизу выезжает панель (700 мс, expo.inOut)
-      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__chips', sl), own].filter(Boolean), { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.in' });
+      gsap.to([$('.hs__text', sl), $('.hs__chips', sl), own].filter(Boolean), { autoAlpha: 0, duration: 0.35, ease: 'power2.in' });
       gsap.fromTo(panel, { yPercent: 120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.inOut' });
     }
     function close() {
       if (!openSlide) return;
       var sl = openSlide; openSlide = null;
       gsap.to(panel, { yPercent: 120, autoAlpha: 0, duration: 0.5, ease: 'expo.inOut', onComplete: function () { panel.hidden = true; } });
-      gsap.to([$('.hs__text', sl), $('.hs__word', sl), $('.hs__chips', sl), $('.hs__msg', sl)].filter(Boolean), { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE.text, delay: 0.2 });
+      if (sl === stops[want]) gsap.to([$('.hs__text', sl), $('.hs__chips', sl), $('.hs__msg', sl)].filter(Boolean), { autoAlpha: 1, duration: 0.5, ease: EASE.text, delay: 0.2 });
+      else gsap.set([$('.hs__text', sl), $('.hs__chips', sl), $('.hs__msg', sl)].filter(Boolean), { autoAlpha: 1, delay: 0.5 });
     }
     sec.addEventListener('click', function (e) {
+      if (e.target.closest('#map')) return;                 // клики по карте — у карты свои
       if (e.target.closest('[data-hs-panel]')) { if (e.target.closest('[data-hs-close]')) close(); else { var t0 = e.target.closest('.hs__tabs [data-tab]'); if (t0) showTab(t0.dataset.tab); } return; }
       var b = e.target.closest('[data-hs-open]'); if (b) { if (openSlide === b) close(); else open(b); return; }
-      if (e.target.closest('[data-hs-close]')) { close(); return; }
-      var t = e.target.closest('.hs__tabs [data-tab]'); if (t) showTab(t.dataset.tab);
     });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onLeave: close, onLeaveBack: close });
@@ -472,10 +541,9 @@
   // меню сайта (js/ui.js): «Квартал» и сцены 1–4 → координаты скролла
   window.VesnaReel = {
     y: function (k) {
-      if (!k) { var m = $('#map'); return m ? m.getBoundingClientRect().top + scrollY : 0; }
       if (!hsApi) { var h = $('#kvartal'); return h ? h.getBoundingClientRect().top + scrollY : 0; }
-      var st = hsApi.st, tl = hsApi.tl;
-      return st.start + (st.end - st.start) * tl.labels['s' + (k - 1)] / tl.duration();
+      var st = hsApi.st;                                     // k = 0 — карта, 1…4 — помещения; кадр k включается с 0,2 своего отрезка
+      return st.start + (st.end - st.start) * Math.min(1, (k ? k - 0.1 : 0) / (hsApi.n - 1));
     }
   };
 
@@ -500,18 +568,67 @@
     });
   }
 
+  /* ==========================================================================
+     Слайдшоу в карточке (.ivb-show): кадр стоит data-show мс (4 с), затем бесшовное растворение
+     в следующий; камера всё время медленно едет, поэтому смена читается как монтаж одного ролика.
+     Кадр-видео играет свою длину. Вне экрана слайдшоу на паузе.
+     ========================================================================== */
+  function shows() {
+    $$('.ivb-show').forEach(function (box) {
+      var shots = $$('.ivb-shot', box), n = shots.length;
+      if (n < 2) { if (shots[0]) idle(shots[0]); return; }
+      var hold = +box.dataset.show || 4000, i = 0, timer = 0, visible = false, busy = false;
+      var dots = document.createElement('div'); dots.className = 'ivb-show__dots'; dots.setAttribute('aria-hidden', 'true');
+      dots.innerHTML = shots.map(function () { return '<i><b></b></i>'; }).join('');
+      box.appendChild(dots);
+      var bars = $$('b', dots), bar = null;
+      gsap.set(shots, { zIndex: function (k) { return n - k; } });
+      function dur(el) { return el.tagName === 'VIDEO' && el.duration ? el.duration * 1000 : hold; }
+      function run() {
+        var el = shots[i];
+        if (el.tagName === 'VIDEO') { el.currentTime = 0; el.play().catch(function () {}); }
+        gsap.set(bars, { scaleX: function (k) { return k < i ? 1 : 0; } });
+        bar = gsap.fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: dur(el) / 1000, ease: 'none' });
+        gsap.fromTo(el, { scale: 1 }, { scale: 1.07, duration: dur(el) / 1000 + 1.6, ease: 'none', overwrite: 'auto' });   // медленный наезд — длится и сквозь растворение
+        timer = setTimeout(next, dur(el));
+      }
+      function next() {
+        if (!visible) return;
+        busy = true;
+        var a = shots[i], j = (i + 1) % n, b = shots[j];
+        gsap.set(b, { visibility: 'visible', zIndex: n + 1 });
+        gsap.set(a, { zIndex: n });
+        var tl = gsap.timeline({ onComplete: function () {
+          gsap.set(a, { autoAlpha: 0 });
+          if (a.tagName === 'VIDEO') a.pause();
+          i = j; busy = false; run();
+        } });
+        // бесшовно: следующий кадр растворяется поверх, оба продолжают медленный проезд камеры — без окон и рамок
+        tl.fromTo(b, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: 'power1.inOut' }, 0);
+      }
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible && !busy && !timer) run();
+        if (!visible) { clearTimeout(timer); timer = 0; if (bar) bar.kill(); }
+      }, { threshold: 0.35 }).observe(box);
+    });
+  }
+
   /* ---------- шапка темнеет над светлыми блоками ---------- */
   function headerTone() {
     var header = $('.site-header'); if (!header) return;
-    var light = $$('[data-light]');
+    // первый экран и манифест — одна сцена: шапка тёмная и не меняет цвет, пока не кончится манифест
+    var mf = $('#manifest');
+    var light = $$('[data-light]').filter(function (el) { return el !== mf; });
     var raf = 0;
     function upd() {
       raf = 0;
       var line = header.getBoundingClientRect().height * 0.6;
       var on = light.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
       root.classList.toggle('header-on-light', on);
-      var hero = $('.hero');
-      root.classList.toggle('on-hero', !on && !!hero && hero.getBoundingClientRect().top > -innerHeight * 0.4);   // над небом первого экрана шапка тёмная
+      var hero = $('.hero'), m = mf ? mf.getBoundingClientRect() : null;
+      var inScene = (!!hero && hero.getBoundingClientRect().bottom > line) || (!!m && m.top <= line && m.bottom > line);
+      root.classList.toggle('on-hero', !on && inScene);
     }
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     upd();
@@ -527,6 +644,7 @@
     hscroll();
     late();
     generic();
+    shows();
     headerTone();
     ScrollTrigger.refresh();
   }

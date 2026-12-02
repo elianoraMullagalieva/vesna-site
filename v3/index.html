@@ -71,9 +71,9 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=6">
+  <link rel="stylesheet" href="v3/css/v3.css?v=17">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
-  <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli)/)||[])[1]||"eli";d.classList.add("msg-"+m)})(document.documentElement)</script>
+  <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m)})(document.documentElement)</script>
   <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
   <!-- старый Safari: без clamp()/svh — стили переписываются на понятные ему (современным браузерам скрипт не нужен, выходит сразу) -->
   <script src="v3/js/legacy.js?v=1"></script>
@@ -133,9 +133,11 @@
       <div class="hero__stage">
         <div class="hero__bg">
           <div class="hero__media" data-hero-media>
-            <!-- Этап 01 по «ИТОГ 3» (Figma 430:1079): дрон ниже, башня на фоне неба. Фон чуть размыт — резкая только башня (слой .hero__front) -->
+            <!-- Этап 01 по «ИТОГ 3» (Figma 430:1079): дрон ниже, башня на фоне неба. Фон резкий, размытие объектива — только под текстом (.hero__soft); башня поверх «Весны» (.hero__front) -->
             <img class="hero__photo" src="assets/img/v3/hero3.webp" srcset="assets/img/v3/hero3-1280.webp 1280w, assets/img/v3/hero3.webp 2048w" sizes="100vw"
                  alt="Башня «Весны» с бассейном на крыше над лесом и рекой" fetchpriority="high" decoding="async">
+            <!-- Мягкая копия кадра: размыта только под «Весной», подзаголовком и кнопкой — как естественное размытие объектива (маска в CSS) -->
+            <img class="hero__soft" src="assets/img/v3/hero3.webp" srcset="assets/img/v3/hero3-1280.webp 1280w, assets/img/v3/hero3.webp 2048w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
             <!-- Видео-залёт: положить файл в assets/video/hero-zalet.mp4 и раскомментировать — проигрывается скроллом (scrub) -->
             <!-- <video class="hero__film" muted playsinline preload="auto" data-scrub src="assets/video/hero-zalet.mp4"></video> -->
           </div>
@@ -208,6 +210,9 @@
     <section class="mf" id="manifest" data-bg="#efe9e1" data-light aria-labelledby="mf-title">
       <div class="mf__stage">
         <figure class="mf__photo"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="100vw" alt="Мама кружит дочку в гостиной, папа режет апельсины на кухне" loading="lazy" decoding="async"></figure>
+        <!-- ПК: кадры сменяют друг друга на месте, как в ролике — первый экран → гостиная во весь экран (здесь будет видео) → кадр манифеста.
+             Кадр манифеста: тёплый фон, та же гостиная в окне справа, текст слева. Никаких выездов и смены формы -->
+        <div class="mf__c" aria-hidden="true"><figure class="mf__win"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="50vw" alt="" loading="lazy" decoding="async"></figure></div>
         <div class="mf__body">
           <svg class="mf__mark" aria-hidden="true"><use href="#i-mark"/></svg>
           <h2 class="mf__title t-h2" id="mf-title"><span class="mf__ln">Квартира&nbsp;— это стены.</span> <span class="mf__ln">Жизнь&nbsp;— это люди вокруг.</span></h2>
@@ -364,12 +369,12 @@
       </div>
       <ul class="ivb-list">
         <li class="ivb-item" style="--dl:60ms">
-          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/kindergarten.webp?v=3" srcset="assets/img/blocks/kindergarten-1000.webp?v=1 1000w, assets/img/blocks/kindergarten.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Детский сад во дворе: деревянный фасад, дети на беговеле и самокате" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="chip-glass chip-line t-cap" data-a="pop">во дворе</span></div>
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/kindergarten.webp?v=3" srcset="assets/img/blocks/kindergarten-1000.webp?v=1 1000w, assets/img/blocks/kindergarten.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Детский сад во дворе: деревянный фасад, дети на беговеле и самокате" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="chip-glass chip-line t-cap" data-a="pop">во дворе</span><span class="chip-glass chip-line t-cap ivb-more">работает до&nbsp;21:00</span></div>
           <h3 class="t-h4" data-lines>Садик во дворе</h3>
           <p class="t-s" data-a="fade">Встроенный садик на&nbsp;120 мест в&nbsp;первом корпусе. Не&nbsp;выходя за&nbsp;территорию.</p>
         </li>
         <li class="ivb-item" style="--dl:140ms">
-          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/school.webp?v=3" srcset="assets/img/blocks/school-1000.webp?v=1 1000w, assets/img/blocks/school.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Здание школы с деревянным фасадом" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="chip-glass chip-line t-cap" data-a="pop">5 минут пешком</span></div>
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/school.webp?v=3" srcset="assets/img/blocks/school-1000.webp?v=1 1000w, assets/img/blocks/school.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Здание школы с деревянным фасадом" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="chip-glass chip-line t-cap" data-a="pop">5 минут пешком</span><span class="chip-glass chip-line t-cap ivb-more">есть продлёнка</span></div>
           <h3 class="t-h4" data-lines>Школа</h3>
           <p class="t-s" data-a="fade">Ребёнок доходит сам. Без&nbsp;машины, без&nbsp;переходов через&nbsp;шоссе.</p>
         </li>
@@ -379,7 +384,9 @@
           <p class="t-s" data-a="fade">Детское отделение. Взрослая поликлиника — в&nbsp;соседнем квартале.</p>
         </li>
         <li class="ivb-item" style="--dl:300ms">
-          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/kids-center.webp?v=3" srcset="assets/img/blocks/kids-center-1000.webp?v=1 1000w, assets/img/blocks/kids-center.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Класс детского центра: стол для рисования и мольберты" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="chip-glass chip-line t-cap" data-a="pop">7 минут пешком</span></div>
+          <!-- Слайдшоу: каждый кадр стоит 4 с, смена — бесшовное растворение, камера всё время медленно едет (без окон и рамок).
+               Кадр может быть <img> или <video class="ivb-shot" muted playsinline preload="none" src="…mp4"> — видео играет свою длину, потом следующий -->
+          <div class="ivb-photo ivb-show" data-a="curtain" data-show="4000"><img class="ivb-shot" src="assets/img/blocks/kids-center.webp?v=3" srcset="assets/img/blocks/kids-center-1000.webp?v=1 1000w, assets/img/blocks/kids-center.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Класс детского центра: стол для рисования и мольберты" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="chip-glass chip-line t-cap" data-a="pop">7 минут пешком</span><span class="chip-glass chip-line t-cap ivb-more">14 направлений</span></div>
           <h3 class="t-h4" data-lines>Детский центр</h3>
           <p class="t-s" data-a="fade">Кружки, рисование и&nbsp;подготовка к&nbsp;школе — рядом с&nbsp;домом.</p>
         </li>
@@ -389,7 +396,13 @@
     <!-- ===================== Блоки 4–8: закреплённая сцена =====================
          Сцена прилипает к экрану, колесо не двигает страницу, а переключает кадры:
          карта → парк → бассейн → спортзал → коворкинг. Логика — js/reel.js. -->
-<section class="map map--v3" id="map" data-bg="#151514" aria-labelledby="map-title" data-map>
+    <!-- Этап 04b–05 · Карта и «Обычный вторник» — одна закреплённая сцена-пролёт: карта → парк → бассейн → спортзал → коворкинг.
+         Переход — камера пролетает сквозь кадр в следующее помещение (под будущий видеоряд: ролик заканчивается движением вперёд, следующий начинается с приближения).
+         Клик по слайду — снизу выезжает панель: подробнее · отзывы жителей; видео и 3D-прогулка — когда будут ролики (Ряд Б) -->
+    <section class="hs hs--fly" id="kvartal" data-bg="#0d0d0c" aria-label="Обычный вторник в квартале">
+      <div class="hs__pin">
+        <!-- кадр 0 · карта квартала: закреплена, точки кликаются; со скроллом камера «ныряет» в лес — к парку -->
+        <section class="map map--v3 hs__map" id="map" data-bg="#151514" aria-labelledby="map-title" data-map>
         <div class="map__head">
           <h2 class="t-h3" id="map-title" data-lines style="--dl:200ms">Посмотрите, что <br>внутри квартала</h2>
         </div>
@@ -406,11 +419,12 @@
             <button class="map__pin" type="button" style="--x:27%;--y:44%" data-i="5" aria-label="Корпус 1"></button>
             <button class="map__pin" type="button" style="--x:46.7%;--y:33%" data-i="6" aria-label="Корпус 2"></button>
             <button class="map__pin" type="button" style="--x:69.7%;--y:45%" data-i="7" aria-label="Корпус 3"></button>
+            <button class="map__pin" type="button" style="--x:47%;--y:17%" data-i="8" aria-label="Бассейн и детская чаша"></button>
           </div>
         </div>
 
         <p class="map__hint glass" aria-hidden="true">Листайте карту и&nbsp;нажимайте на&nbsp;точки</p>
-        <div class="map__places" aria-label="Места в квартале"><button type="button" class="map__place" data-place="0">Детский&nbsp;сад</button><button type="button" class="map__place" data-place="1">Детская площадка</button><button type="button" class="map__place" data-place="2">Школа</button><button type="button" class="map__place" data-place="3">Площадка для малышей</button><button type="button" class="map__place" data-place="4">Поликлиника</button><button type="button" class="map__place" data-place="5">Корпус&nbsp;1</button><button type="button" class="map__place" data-place="6">Корпус&nbsp;2</button><button type="button" class="map__place" data-place="7">Корпус&nbsp;3</button></div>
+        <div class="map__places" aria-label="Места в квартале"><button type="button" class="map__place" data-place="0">Детский&nbsp;сад</button><button type="button" class="map__place" data-place="1">Детская площадка</button><button type="button" class="map__place" data-place="2">Школа</button><button type="button" class="map__place" data-place="3">Площадка для малышей</button><button type="button" class="map__place" data-place="4">Поликлиника</button><button type="button" class="map__place" data-place="5">Корпус&nbsp;1</button><button type="button" class="map__place" data-place="6">Корпус&nbsp;2</button><button type="button" class="map__place" data-place="7">Корпус&nbsp;3</button><button type="button" class="map__place" data-place="8">Бассейн и&nbsp;детская чаша</button></div>
         <div class="map-card" data-map-card role="dialog" aria-labelledby="map-card-title" hidden>
           <div class="map-card__photo">
             <img data-mc-img src="" alt="" width="300" height="209">
@@ -421,6 +435,8 @@
           <div class="map-card__body" data-mc-body>
             <h3 class="t-h4" id="map-card-title" data-mc-title></h3>
             <p class="t-s" data-mc-text></p>
+            <dl class="map-card__facts" data-mc-facts></dl>
+            <a class="map-card__flats t-s" href="#flats" data-mc-flats hidden>Смотреть квартиры в&nbsp;корпусе <span aria-hidden="true">↗</span></a>
           </div>
           <div class="map-card__nav">
             <button class="t-m" type="button" data-mc-prev aria-label="Предыдущий объект">←</button>
@@ -430,11 +446,6 @@
         </div>
 
       </section>
-
-    <!-- Этап 05 · Инфраструктура «Обычный вторник»: горизонтальный скролл со scrub, параллакс слоёв (фото 0.8, текст 0.6).
-         Клик по слайду — снизу выезжает панель: подробнее · отзывы жителей; видео и 3D-прогулка — когда будут ролики (Ряд Б) -->
-    <section class="hs" id="kvartal" data-bg="#0d0d0c" aria-label="Обычный вторник в квартале">
-      <div class="hs__pin">
         <p class="hs__count" aria-live="polite"><b data-hs-cur>01</b> / 04 · <span data-hs-name>Парк</span></p>
         <div class="hs__track">
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="park" data-slide="Парк" data-i="0">
@@ -1003,13 +1014,13 @@
   <script src="v3/planirovki/draw.js?v=17" defer></script>
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
-  <script src="v3/js/blocks.js?v=23" defer></script>
+  <script src="v3/js/blocks.js?v=26" defer></script>
   <script src="v3/js/ui.js?v=8" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger + Flip (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
-  <script src="v3/js/score.js?v=2" defer></script>
+  <script src="v3/js/score.js?v=9" defer></script>
 </body>
 </html>

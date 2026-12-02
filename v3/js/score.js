@@ -109,7 +109,7 @@
     rise(tl, headerParts, 0.2, { y: 8, d: 0.5, step: 0.05 });
     // 03 · 350–1250 мс — «Весна» из тумана (слой 3); подзаголовок и кнопка — слой 4 с 600 мс
     fog(tl, title, 0.35, { blur: 18, y: 24, d: 0.9 });
-    fog(tl, [terms].concat(cta), 0.6, { blur: 10, y: 16, d: 0.8, step: 0.08 });
+    fog(tl, [terms, $('.hero__badge', sec)].concat(cta), 0.6, { blur: 10, y: 16, d: 0.8, step: 0.08 });
     // 04 · 900–1600 мс — цены (слой 5): стаггер 80 мс, y 12; back.out — только у стрелки
     rise(tl, prices, 0.9, { y: 12, d: 0.6, step: 0.08 });
     tl.from($('.hero__cta-icon', sec), { scale: 0.6, duration: 0.6, ease: EASE.accent }, 1.0);
@@ -128,7 +128,7 @@
     scroll.to(medias, { scale: 1.06, ease: 'none', duration: 1 }, 0);   // лёгкий наезд: крыша не заезжает под шапку
     // текст, цены и сообщение — одной волной растворяются на месте (без сдвига вверх), вместе с размытием под текстом
     if (!PLANE) {
-      var wave = [$('.hero__mark', sec), $('.hero__title', sec), terms, $('.hero__cta', sec)].concat($$('.hero__prices .price', sec), $$('.hero__note .msg', sec)).filter(Boolean);   // сами плашки, не их контейнеры: прозрачность/фильтр на родителе отключают блюр стекла
+      var wave = [$('.hero__mark', sec), $('.hero__title', sec), $('.hero__badge', sec), terms, $('.hero__cta', sec)].concat($$('.hero__prices .price', sec), $$('.hero__note .msg', sec)).filter(Boolean);   // сами плашки, не их контейнеры: прозрачность/фильтр на родителе отключают блюр стекла
       var out = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + innerHeight * 0.3; }, scrub: 0.5 } });
       out.to(wave, { autoAlpha: 0, filter: 'blur(12px)', duration: 0.5, stagger: 0.07, ease: 'power1.in' }, 0);
       if (soft) out.to(soft, { autoAlpha: 0, duration: 0.5 }, 0.2);
@@ -620,12 +620,19 @@
       // манифест уезжает вверх (липкий кадр отпустило) — дальше шапка компактная на светлом стекле, а не поверх заголовка
       var st = mf && mf.querySelector('.mf__stage');
       if (!on && st) { var sr = st.getBoundingClientRect(); if (sr.top < -2 && sr.bottom > line) on = true; }
-      root.classList.toggle('header-on-light', on);
       var hero = $('.hero'), m = mf ? mf.getBoundingClientRect() : null;
+      // ПК, сцена манифеста: гостиная во весь экран — шапка компактная на стекле (тёмная шапка на тёмном кадре не видна);
+      // кадр манифеста — компактная светлая (высокая шапка налезала на окно с фото). Пороги — по таймлайну manifest()
+      var living = false;
+      if (m && innerWidth >= 1024 && m.top <= 0 && m.bottom > line) {
+        var p = -m.top / Math.max(1, m.height - innerHeight);
+        if (p > 0.6) on = true; else if (p > 0.22) living = true;
+      }
+      root.classList.toggle('header-on-light', on);
       var inScene = (!!hero && hero.getBoundingClientRect().bottom > line) || (!!m && m.top <= line && m.bottom > line);
-      root.classList.toggle('on-hero', !on && inScene);
+      root.classList.toggle('on-hero', !on && inScene && !living);
       // за пределами первого экрана над тёмными блоками — та же компактная шапка, но на тёмном стекле: ни логотип, ни телефон не ложатся на текст
-      root.classList.toggle('header-on-dark', !on && !inScene);
+      root.classList.toggle('header-on-dark', !on && (!inScene || living));
     }
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     upd();

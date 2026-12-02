@@ -71,7 +71,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=42">
+  <link rel="stylesheet" href="v3/css/v3.css?v=46">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
@@ -177,7 +177,7 @@
           <div class="hero__heading hero__fade m-keep">
             <svg class="hero__mark" aria-hidden="true"><use href="#i-mark"/></svg>
             <h1 class="hero__title" data-hero-title><span class="hero__title-i">Весна</span></h1>
-            <p class="hero__badge" aria-hidden="true">Цена котлована</p>
+            <p class="hero__badge hero__fade" aria-hidden="true">Цена котлована</p>
             <p class="hero__terms">
               <span class="hero__terms-p">Цена котлована</span>
               <i class="hero__dot" aria-hidden="true"></i>
@@ -304,7 +304,7 @@
         <div class="mf__c" aria-hidden="true"><figure class="mf__win"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="50vw" alt="" loading="lazy" decoding="async"></figure></div>
         <div class="mf__body">
           <svg class="mf__mark" aria-hidden="true"><use href="#i-mark"/></svg>
-          <h2 class="mf__title t-h2" id="mf-title"><span class="mf__ln">Квартира&nbsp;— это стены.</span> <span class="mf__ln">Жизнь&nbsp;— это люди вокруг.</span></h2>
+          <h2 class="mf__title t-h2" id="mf-title"><span class="mf__ln">Квартира&nbsp;— это&nbsp;стены.</span> <span class="mf__ln">Жизнь&nbsp;— это&nbsp;люди&nbsp;вокруг.</span></h2>
           <ul class="mf__facts">
             <li>Цена котлована</li>
             <li>Ключи&nbsp;— III&nbsp;квартал 2028</li>
@@ -1110,6 +1110,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
-  <script src="v3/js/score.js?v=15" defer></script>
+  <script src="v3/js/score.js?v=16" defer></script>
 </body>
 </html>

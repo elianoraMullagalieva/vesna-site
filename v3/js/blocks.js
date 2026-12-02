@@ -555,3 +555,70 @@
   window.addEventListener('resize', onScroll);
   tick();
 })();
+
+/* ==========================================================================
+   Тон плашки сообщения под фон: под каждой плашкой меряем яркость фото (тот же кадр, та же раскладка),
+   на светлом — светлое плотное стекло с тёмным текстом (.msg--light), на тёмном и пёстром — тёмное стекло 7% (эталон).
+   Пересчёт — при появлении плашки на экране и при ресайзе
+   ========================================================================== */
+(function () {
+  var msgs = Array.prototype.slice.call(document.querySelectorAll('.msg'));
+  if (!msgs.length) return;
+  var cv = document.createElement('canvas'), SW = 32, SH = 16;
+  cv.width = SW; cv.height = SH;
+  var cx = cv.getContext('2d', { willReadFrequently: true });
+
+  // фото под плашкой: ближайший контейнер (слайд, первый экран, секция), кадр, который накрывает центр плашки
+  function photoUnder(m, r) {
+    var box = m.closest('.hs__slide, .hero, section') || document.body;
+    var x = r.left + r.width / 2, y = r.top + r.height / 2, best = null, area = 0;
+    box.querySelectorAll('img, video').forEach(function (el) {
+      if (m.contains(el) || el.closest('.msg, .hero__front')) return;
+      var b = el.getBoundingClientRect(), a = b.width * b.height;
+      if (x < b.left || x > b.right || y < b.top || y > b.bottom || a <= area) return;
+      var ready = el.tagName === 'VIDEO' ? el.readyState >= 2 : (el.complete && el.naturalWidth);
+      if (ready) { best = el; area = a; }
+    });
+    return best;
+  }
+  // прямоугольник плашки (в координатах экрана) → область исходного кадра с учётом object-fit / object-position
+  function srcRect(el, r) {
+    var b = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    var nw = el.videoWidth || el.naturalWidth, nh = el.videoHeight || el.naturalHeight;
+    var fit = cs.objectFit, sx, sy, ox = 0, oy = 0;
+    if (fit === 'cover' || fit === 'contain') {
+      var s = fit === 'cover' ? Math.max(b.width / nw, b.height / nh) : Math.min(b.width / nw, b.height / nh);
+      var pos = cs.objectPosition.split(' ').map(function (v) { return v.indexOf('%') > -1 ? parseFloat(v) / 100 : 0.5; });
+      ox = (b.width - nw * s) * pos[0]; oy = (b.height - nh * s) * (pos[1] == null ? 0.5 : pos[1]);
+      sx = sy = s;
+    } else { sx = b.width / nw; sy = b.height / nh; }
+    var x0 = (r.left - b.left - ox) / sx, y0 = (r.top - b.top - oy) / sy;
+    var w = r.width / sx, h = r.height / sy;
+    x0 = Math.max(0, x0); y0 = Math.max(0, y0);
+    return [x0, y0, Math.max(1, Math.min(w, nw - x0)), Math.max(1, Math.min(h, nh - y0))];
+  }
+  function tone(m) {
+    var r = m.getBoundingClientRect();
+    if (!r.width || r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+    var el = photoUnder(m, r); if (!el) return;
+    try {
+      var s = srcRect(el, r);
+      cx.drawImage(el, s[0], s[1], s[2], s[3], 0, 0, SW, SH);
+      var d = cx.getImageData(0, 0, SW, SH).data, sum = 0;
+      for (var i = 0; i < d.length; i += 4) sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      var L = sum / (d.length / 4);
+    } catch (e) { return; }
+    // гистерезис: переключаемся только при явной разнице, чтобы плашка не мигала на границе
+    var light = m.classList.contains('msg--light') ? L > 0.55 : L > 0.62;
+    m.classList.add('msg--tone');
+    m.classList.toggle('msg--light', light);
+    m.dataset.lum = L.toFixed(2);
+  }
+  function all() { msgs.forEach(tone); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) tone(e.target); }); }, { rootMargin: '20% 0px' });
+    msgs.forEach(function (m) { io.observe(m); });
+  }
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 220); });
+  if (document.readyState === 'complete') all(); else window.addEventListener('load', function () { setTimeout(all, 300); });
+})();

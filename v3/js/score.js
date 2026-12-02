@@ -617,10 +617,15 @@
       raf = 0;
       var line = header.getBoundingClientRect().height * 0.6;
       var on = light.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+      // манифест уезжает вверх (липкий кадр отпустило) — дальше шапка компактная на светлом стекле, а не поверх заголовка
+      var st = mf && mf.querySelector('.mf__stage');
+      if (!on && st) { var sr = st.getBoundingClientRect(); if (sr.top < -2 && sr.bottom > line) on = true; }
       root.classList.toggle('header-on-light', on);
       var hero = $('.hero'), m = mf ? mf.getBoundingClientRect() : null;
       var inScene = (!!hero && hero.getBoundingClientRect().bottom > line) || (!!m && m.top <= line && m.bottom > line);
       root.classList.toggle('on-hero', !on && inScene);
+      // за пределами первого экрана над тёмными блоками — та же компактная шапка, но на тёмном стекле: ни логотип, ни телефон не ложатся на текст
+      root.classList.toggle('header-on-dark', !on && !inScene);
     }
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     upd();

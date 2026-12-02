@@ -939,3 +939,26 @@ html.msg-real .msg.msg--tone:not(.msg--light) { background: linear-gradient(160d
   .mq--card .mq__item + .mq__item { border-top: 1px solid rgba(255, 255, 255, .18); }
   .mq--card .mq__price { font-size: 18px; }
 }
+
+/* ==========================================================================
+   ШАПКА НИГДЕ НЕ ЛОЖИТСЯ НА КОНТЕНТ (Эли, 02.12, проверено на 3840 / 2560 / 1920 / 1440 / 390):
+   после первого экрана шапка всегда компактная (72 px) и на подложке — над светлыми блоками светлое стекло (как было),
+   над тёмными блоками и фото — тёмное стекло тоном блока, текст белый
+   ========================================================================== */
+.v3.header-on-dark .site-header { color: #fff; height: 72px; --header-y: 36px; }
+.v3.header-on-dark .site-header::before {
+  opacity: 1; background: rgba(13, 13, 12, .58); border-bottom-color: rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+}
+.v3.header-on-dark .callback { background-color: transparent; }
+/* Большие экраны (2K-ultrawide, 4K): шапка растёт вместе с макетом — без потолков в rem, компактная высота тоже пропорциональна */
+@media (min-width: 2200px) {
+  html.v3 {
+    --fs-l:  round(nearest, calc(24 * var(--ds)), 1px);
+    --fs-m:  round(nearest, calc(20 * var(--ds)), 1px);
+    --fs-s:  round(nearest, calc(18 * var(--ds)), 1px);
+    --fs-xs: round(nearest, calc(16 * var(--ds)), 1px);
+  }
+  .v3 .contacts__phone { font-size: round(nearest, calc(28 * var(--ds)), 1px); }
+  .v3.header-on-light .site-header, .v3.header-on-dark .site-header { height: calc(72 * var(--ds)); --header-y: calc(36 * var(--ds)); }
+}

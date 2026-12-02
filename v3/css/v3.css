@@ -554,9 +554,10 @@ html.msg-real .msg {
   column-gap: max(10px, calc(12 * var(--mu)));
   padding: max(11px, calc(13 * var(--mu))) max(15px, calc(17 * var(--mu))) max(12px, calc(14 * var(--mu))) max(11px, calc(13 * var(--mu)));
   border-radius: max(20px, calc(24 * var(--mu)));
-  background: linear-gradient(180deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, .13) 100%);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5) brightness(1.04); backdrop-filter: blur(16px) saturate(1.5) brightness(1.04);
-  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .42), inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 26px -14px rgba(0, 0, 0, .28);
+  /* тёмное стекло: почти чёрный на 7%, фон под ним размыт сильнее — текст читается на любом кадре */
+  background: rgba(12, 12, 12, .07);
+  -webkit-backdrop-filter: blur(30px) saturate(1.4); backdrop-filter: blur(30px) saturate(1.4);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .3), inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 26px -14px rgba(0, 0, 0, .3);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", var(--font), sans-serif;
   color: #fff;
 }
@@ -776,3 +777,9 @@ html.msg-real [data-light] .msg__text { color: rgba(17, 17, 17, .86); }
 .by-key__l, .by-key__n { font-size: max(13px, calc(14 * var(--u))); }
 .by-num { font-size: max(12px, var(--fs-chip)); }
 .by-desc { font-size: max(14px, var(--fs-s)); }
+
+/* цены первого экрана: блюр мягче, внешней тени почти нет — стекло лежит на кадре, а не парит над ним */
+.v3 .hero__prices .price.glass {
+  -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 4px 12px -10px rgba(0, 0, 0, .12);
+}

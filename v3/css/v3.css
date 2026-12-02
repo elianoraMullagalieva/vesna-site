@@ -1164,10 +1164,10 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
 }
 /* бесшовные кадры: без плашки, белый текст прямо на фото; «Заказать звонок» — та же стеклянная пилюля, что над кадром первого экрана */
 @media (min-width: 1024px) {
-.v3.header-bleed .site-header::before { opacity: 0; }
+.v3.header-bleed:not(.hs-plate) .site-header::before { opacity: 0; }
 /* без плашки текст держится на любом кадре (водопад бассейна, светлое небо) мягкой тенью — фона нет, а читается */
-.v3.header-bleed .site-header .logo, .v3.header-bleed .site-header .contacts, .v3.header-bleed .site-header .callback { text-shadow: 0 1px 2px rgba(0, 0, 0, .28), 0 0 14px rgba(0, 0, 0, .32); }
-.v3.header-bleed .site-header .logo__mark, .v3.header-bleed .site-header .menu-btn__icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3)) drop-shadow(0 0 10px rgba(0, 0, 0, .28)); }
+.v3.header-bleed:not(.hs-plate) .site-header .logo, .v3.header-bleed:not(.hs-plate) .site-header .contacts, .v3.header-bleed:not(.hs-plate) .site-header .callback { text-shadow: 0 1px 2px rgba(0, 0, 0, .28), 0 0 14px rgba(0, 0, 0, .32); }
+.v3.header-bleed:not(.hs-plate) .site-header .logo__mark, .v3.header-bleed:not(.hs-plate) .site-header .menu-btn__icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3)) drop-shadow(0 0 10px rgba(0, 0, 0, .28)); }
 }
 
 /* ==========================================================================
@@ -1187,4 +1187,32 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
   .v3 .bt-main { --by: round(nearest, clamp(1.625rem, 6vw, 2.75rem), 1px); }
   .v3 .bt-year { right: 16px; font-size: var(--by); }
   .v3 .bt-cap { right: calc(16px + var(--by) * 2.6 + 12px); }
+}
+
+/* ==========================================================================
+   5-й прогон критика (03.12)
+   ========================================================================== */
+/* точки карты: сцена прячет их классом (у прозрачности один хозяин — вход карты), уходят за 0,25 с, возвращаются сразу */
+.hs--fly .map.pins-off .map__pin { opacity: 0 !important; visibility: hidden !important; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+
+/* 2 · кадр «Бассейн» (светлая стена и водопад вверху) — шапка на обычной плашке (.hs-plate), на тёмных кадрах квартала — без плашки */
+/* 3 · зоны нажатия в шапке ≥ 44 px (сенсорные планшеты 1024+): невидимая область вокруг; «Заказать звонок» не мельче 14 px */
+@media (min-width: 1024px) {
+  .v3 .menu-btn::after, .v3 .site-header .logo::after, .v3 .contacts__phone::after, .v3 .site-header .callback::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+  .v3 .contacts__phone { position: relative; display: inline-block; }
+  .v3.header-on-light .site-header .callback, .v3.header-on-dark .site-header .callback { font-size: max(14px, var(--fs-s)); }
+  .v3 .site-header .callback { font-size: max(14px, var(--fs-m)); }
+}
+/* 5 · бесконечные анимации на паузе за экраном и у спрятанных точек карты */
+.is-off *, .is-off *::before, .is-off *::after, .map.pins-off .map__pin { animation-play-state: paused !important; }
+/* блик кнопки финала — сдвигом (transform), а не left: без пересчёта раскладки каждый кадр */
+.v3 #final .v2-btn::after { left: -40%; animation-name: v3-glint-t; }
+@keyframes v3-glint-t { 0%, 82% { transform: translateX(0) skewX(-18deg); } 100% { transform: translateX(567%) skewX(-18deg); } }
+/* 6 · телефон: крошки — метки без «/» (перенос строки не оставляет висячий разделитель); подписи подвала — по левому краю */
+@media (max-width: 1023.98px) {
+  .v3 .v2-crumbs i { display: none; }
+  .v3 .v2-crumbs { column-gap: 16px; }
+  .v3 .ft-notes__r { text-align: left; }
 }

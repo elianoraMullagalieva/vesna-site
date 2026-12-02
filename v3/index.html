@@ -27,7 +27,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..400&family=Onest:wght@200..500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..400&family=Onest:wght@200..500&display=swap"></noscript>
   <!-- v3: первый кадр — башня с бассейном на крыше -->
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" imagesizes="100vw" fetchpriority="high" media="(min-width: 1200px), (min-width: 768px) and (orientation: landscape)">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/v3/hero11m-828.webp 828w, assets/img/v3/hero11m.webp 1152w" imagesizes="124vw" fetchpriority="high" media="(max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait)">
 
   <!-- Прелоадер: критичные стили прямо здесь, чтобы он показался раньше всего остального -->
   <style>
@@ -71,7 +72,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=58">
+  <link rel="stylesheet" href="v3/css/v3.css?v=61">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -143,7 +144,7 @@
                    alt="Башня «Весны» с бассейном на крыше над лесом и рекой" fetchpriority="high" decoding="async">
             </picture>
             <!-- Мягкая копия кадра: размыта только под «Весной», подзаголовком и кнопкой — как естественное размытие объектива (маска в CSS) -->
-            <img class="hero__soft" src="assets/img/v3/hero11.webp" srcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
+            <picture><source media="(max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait)" srcset="assets/img/v3/hero11m-828.webp 828w, assets/img/v3/hero11m.webp 1152w" sizes="124vw"><img class="hero__soft" src="assets/img/v3/hero11.webp" srcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" sizes="100vw" alt="" aria-hidden="true" decoding="async"></picture>
             <!-- Видео-залёт: положить файл в assets/video/hero-zalet.mp4 и раскомментировать — проигрывается скроллом (scrub) -->
             <!-- <video class="hero__film" muted playsinline preload="auto" data-scrub src="assets/video/hero-zalet.mp4"></video> -->
           </div>
@@ -189,7 +190,7 @@
 
           <!-- Резкая копия башни поверх «Весны»: буква «а» уходит за дом. Двигается вместе с фото (тот же кадр и наезд) -->
           <div class="hero__front" aria-hidden="true">
-            <div class="hero__front-media"><img class="hero__front-photo" src="assets/img/v3/hero11.webp" srcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" sizes="100vw" alt="" decoding="async"></div>
+            <div class="hero__front-media"><picture><source media="(max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait)" srcset="assets/img/v3/hero11m-828.webp 828w, assets/img/v3/hero11m.webp 1152w" sizes="124vw"><img class="hero__front-photo" src="assets/img/v3/hero11.webp" srcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" sizes="100vw" alt="" decoding="async"></picture></div>
           </div>
 
           <div class="hero__bottom">
@@ -303,7 +304,7 @@
         <figure class="mf__photo"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="100vw" alt="Мама кружит дочку в гостиной, папа режет апельсины на кухне" loading="lazy" decoding="async"></figure>
         <!-- ПК: кадры сменяют друг друга на месте, как в ролике — первый экран → гостиная во весь экран (здесь будет видео) → кадр манифеста.
              Кадр манифеста: тёплый фон, та же гостиная в окне справа, текст слева. Никаких выездов и смены формы -->
-        <div class="mf__c" aria-hidden="true"><figure class="mf__win"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="50vw" alt="" loading="lazy" decoding="async"></figure></div>
+        <div class="mf__c" aria-hidden="true"><figure class="mf__win"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="100vw" alt="" loading="lazy" decoding="async"></figure></div>
         <div class="mf__body">
           <svg class="mf__mark" aria-hidden="true"><use href="#i-mark"/></svg>
           <h2 class="mf__title t-h2" id="mf-title"><span class="mf__ln">Квартира&nbsp;— это&nbsp;стены.</span> <span class="mf__ln">Жизнь&nbsp;— это&nbsp;люди&nbsp;вокруг.</span></h2>
@@ -551,7 +552,7 @@
           <div class="hs__chips"><span class="glass hs__chip hs__chip--a">Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip hs__chip--b">Зимой лыжи и&nbsp;каток</span></div>
           <p class="hs__word" aria-hidden="true">Парк</p>
         </article>
-        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-i="1">
+        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-hdr="plate" data-i="1">
           <figure class="hs__media"><img src="assets/img/v3/pool.webp" srcset="assets/img/v3/pool-1280.webp 1280w, assets/img/v3/pool.webp 2048w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" loading="lazy" decoding="async"></figure>
           <div class="hs__text">
             <h2 class="hs__title t-h2"><span class="hs__ln">Бассейн 25&nbsp;метров</span><span class="hs__ln">на&nbsp;30&nbsp;этаже</span></h2>
@@ -1105,12 +1106,12 @@
   <script src="v3/planirovki/draw.js?v=17" defer></script>
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
-  <script src="v3/js/blocks.js?v=32" defer></script>
+  <script src="v3/js/blocks.js?v=33" defer></script>
   <script src="v3/js/ui.js?v=8" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=23" defer></script>
+  <script src="v3/js/score.js?v=25" defer></script>
 </body>
 </html>

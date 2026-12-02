@@ -568,9 +568,12 @@
       if (im.decode) im.decode().catch(function () {});
     });
   };
-  // только после загрузки первого экрана и в свободное время — не отнимаем канал у фото первого экрана
-  var idleRun = function () { (window.requestIdleCallback || setTimeout)(preload, { timeout: 1500 }); };
-  if (document.readyState === 'complete') idleRun(); else window.addEventListener('load', idleRun);
+  // при подходе к блоку: за полтора экрана до инфраструктуры — фото успевают загрузиться и декодироваться,
+  // но не отнимают канал у первого экрана и не качаются у тех, кто до блока не долистал
+  var near = document.querySelector('#infra') || photos[0];
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); preload(); } }, { rootMargin: '0px 0px 150% 0px' }).observe(near);
+  } else preload();
   var imgs = photos.map(function (ph) { return ph.querySelector('img'); });
   window.VesnaGeo.add(photos);
   addEventListener('load', function () { setTimeout(tick, 50); });
@@ -672,4 +675,17 @@
   }
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 220); });
   if (document.readyState === 'complete') all(); else window.addEventListener('load', function () { setTimeout(all, 300); });
+})();
+
+/* ==========================================================================
+   Бесконечные CSS-анимации (пульс точек карты, «запись» камеры, блик кнопки финала) не крутятся за экраном:
+   блок вне кадра получает .is-off — его анимации на паузе (см. v3.css)
+   ========================================================================== */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var secs = [].slice.call(document.querySelectorAll('main > section, footer'));
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); });
+  }, { rootMargin: '10% 0px' });
+  secs.forEach(function (s) { io.observe(s); });
 })();

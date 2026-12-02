@@ -77,7 +77,8 @@
   }
   // запуск партитуры, когда блок вошёл в кадр
   function onEnter(sec, tl, start) {
-    var st = ScrollTrigger.create({ trigger: sec, start: start || 'top 72%', once: true, onEnter: function () { tl.play(); } });
+    var go = function () { tl.play(); };
+    var st = ScrollTrigger.create({ trigger: sec, start: start || 'top 72%', once: true, onEnter: go, onEnterBack: go, onLeave: go });
     // страница открыта уже прокрученной (якорь, перезагрузка): блок на экране или выше — играем сразу
     if (st.start <= scrollY + 1) tl.play();
   }
@@ -325,7 +326,7 @@
     var HOLD = 0.18;
     var MH = map ? 0.8 : 0;          // карта стоит дольше остальных кадров: её разглядывают и нажимают точки
     function parts(s) {
-      if (s === map) return { out: [mHead].concat($$('.map__pin, .map__hint, .map__places', map)).filter(Boolean) };
+      if (s === map) return { out: [mHead].concat($$('.map__hint, .map__places', map)).filter(Boolean) };   // точки — классом .pins-off в tick()
       return {
         word: $('.hs__word', s), lines: $$('.hs__ln', s), media: $('.hs__media', s),
         soft: $$('.hs__stats li, .hs__chip, .hs__msg', s),
@@ -398,7 +399,7 @@
       $$('[data-n]', sl).forEach(function (el, j) { count(live, el, j * 0.12, { d: 1.2, from: Math.round(parseFloat(el.dataset.n) * 0.82) }); });
       return live;
     });
-    var last = -2;
+    var last = -2, pinsOff = false;
     function tick() {
       var t = tl.time(), idx = -1;
       for (var k = 0; k < n; k++) if (t >= k + MH + 0.6) idx = k;
@@ -408,12 +409,14 @@
         if (idx >= 0) { cur.textContent = '0' + (idx + 1); name.textContent = slides[idx].dataset.slide; }
         slides.forEach(function (s, j) { s.classList.toggle('is-on', j === idx); });
         if (map) map.classList.toggle('is-on', idx < 0);
+        root.classList.toggle('hs-plate', idx >= 0 && slides[idx].getAttribute('data-hdr') === 'plate');   // светлый верх кадра — шапка на плашке
       }
       for (var j = 0; j < n; j++) {
         if (t >= j + MH + 0.9 && !lives[j].played) { lives[j].played = true; lives[j].play(0); }
         if (t < j + MH + 0.3 && lives[j].played) lives[j].played = false;
       }
       if (openSlide && Math.abs(t - tl.labels['s' + (+openSlide.dataset.i)]) > 0.15) close();
+      if (map) { var off = t > MH + HOLD; if (off !== pinsOff) { pinsOff = off; map.classList.toggle('pins-off', off); } }
       if (map && t > MH + HOLD && map.classList.contains('has-open')) { var x = $('[data-mc-close]', map); if (x) x.click(); }
     }
     if (map) map.classList.add('is-on');

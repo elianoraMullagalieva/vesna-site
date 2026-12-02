@@ -582,9 +582,18 @@
     return best;
   }
   // прямоугольник плашки (в координатах экрана) → область исходного кадра с учётом object-fit / object-position
-  function srcRect(el, r) {
+  // у картинок со srcset naturalWidth «поправлен на плотность» (на телефоне 1280w → ~390), а drawImage рисует в реальных пикселях —
+  // поэтому меряем по чистой копии того же файла без srcset
+  var raw = {};
+  function rawOf(el) {
+    if (el.tagName === 'VIDEO') return el;
+    var src = el.currentSrc || el.src, im = raw[src];
+    if (!im) { im = raw[src] = new Image(); im.onload = function () { all(); }; im.src = src; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  function srcRect(el, r, im) {
     var b = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    var nw = el.videoWidth || el.naturalWidth, nh = el.videoHeight || el.naturalHeight;
+    var nw = im.videoWidth || im.naturalWidth, nh = im.videoHeight || im.naturalHeight;
     var fit = cs.objectFit, sx, sy, ox = 0, oy = 0;
     if (fit === 'cover' || fit === 'contain') {
       var s = fit === 'cover' ? Math.max(b.width / nw, b.height / nh) : Math.min(b.width / nw, b.height / nh);
@@ -601,9 +610,10 @@
     var r = m.getBoundingClientRect();
     if (!r.width || r.bottom < -innerHeight || r.top > innerHeight * 2) return;
     var el = photoUnder(m, r); if (!el) return;
+    var im = rawOf(el); if (!im) return;
     try {
-      var s = srcRect(el, r);
-      cx.drawImage(el, s[0], s[1], s[2], s[3], 0, 0, SW, SH);
+      var s = srcRect(el, r, im);
+      cx.drawImage(im, s[0], s[1], s[2], s[3], 0, 0, SW, SH);
       var d = cx.getImageData(0, 0, SW, SH).data, sum = 0;
       for (var i = 0; i < d.length; i += 4) sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
       var L = sum / (d.length / 4);

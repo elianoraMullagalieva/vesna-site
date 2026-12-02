@@ -1169,3 +1169,22 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
 .v3.header-bleed .site-header .logo, .v3.header-bleed .site-header .contacts, .v3.header-bleed .site-header .callback { text-shadow: 0 1px 2px rgba(0, 0, 0, .28), 0 0 14px rgba(0, 0, 0, .32); }
 .v3.header-bleed .site-header .logo__mark, .v3.header-bleed .site-header .menu-btn__icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3)) drop-shadow(0 0 10px rgba(0, 0, 0, .28)); }
 }
+
+/* ==========================================================================
+   Узкие экраны (< 1024): ничего не вылезает за край (проверка 390 / 360)
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+  /* «Мы построили 4 дома»: заголовок переносится по словам, а не тянет колонку шире экрана */
+  .v3 .bt-head h2 { white-space: normal; }
+  .v3 .bt-head > div { max-width: 100%; }
+  /* хлебные крошки финала переносятся строкой ниже */
+  .v3 .v2-crumbs { flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
+  /* «весна» в подвале — одним словом во всю ширину, в потоке под подписями: не наезжает на адрес и не рвётся на «весн» + «а» */
+  .v3 .ft { padding-bottom: 0; }
+  .v3 .ft-word { position: relative; top: auto; bottom: auto; margin-top: 40px; line-height: 0; }
+  .v3 .ft-word span { font-size: round(down, 31vw, 1px); line-height: .86; white-space: nowrap; }
+  /* «Мы построили»: подпись дома не заезжает под крупный год справа */
+  .v3 .bt-main { --by: round(nearest, clamp(1.625rem, 6vw, 2.75rem), 1px); }
+  .v3 .bt-year { right: 16px; font-size: var(--by); }
+  .v3 .bt-cap { right: calc(16px + var(--by) * 2.6 + 12px); }
+}

@@ -1113,9 +1113,13 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
   background: transparent !important; border-color: transparent; box-shadow: none !important;
   -webkit-backdrop-filter: none; backdrop-filter: none; color: inherit;
 }
+/* текст кнопки встаёт ровно на правое поле — в линию с краем фото манифеста и цен */
+@media (min-width: 1024px) { .v3.header-on-light .site-header .callback { padding-right: 0; justify-content: flex-end; } }
 /* мобилка: компактная шапка одной высоты над светлыми и тёмными блоками */
 @media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
   .v3.header-on-dark .site-header { height: 56px; padding-top: 0; }
+  /* низкие телефоны (390×664, 360×640): кадр не уезжает вверх выше, чем на обычном телефоне — крыша остаётся под «Ценой котлована», подпись на небе; срезается низ кадра (лес) */
+  .v3 .hero__photo { top: max(calc(50% - 118.4vw), calc(100% - 220.4vw), -4vw); }
 }
 /* светлая шапка — тон того блока, что под ней (data-bg), а не белая полоса: над бежевым манифестом бежевая, над белым — белая */
 .v3.header-on-light .site-header::before { background: color-mix(in srgb, var(--hdr-bg, #fff) 86%, transparent); border-bottom-color: transparent; }

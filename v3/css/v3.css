@@ -793,11 +793,13 @@ html.msg-real [data-light] .msg__text { color: rgba(17, 17, 17, .86); }
 @media (min-width: 1024px) {
   .v3 { --hdr-g: calc(139 * var(--d) - 52 * var(--ds)); }          /* шаг = зазор меню → логотип */
   .v3 .hero .location { top: var(--header-y); left: calc(209 * var(--d) + 219 * var(--ds) + var(--hdr-g) - 0.625em); }
-  .v3 .contacts { left: auto; right: calc(var(--gutter) + var(--col-w) + var(--hdr-g)); transform: translateY(-50%); gap: calc(3 * var(--ds)); }
+  .v3 .contacts { left: auto; right: calc(var(--gutter) + var(--col-w) + var(--hdr-g)); transform: translateY(-50%); gap: calc(9 * var(--ds)); line-height: 1.1; }
   .v3 .contacts__phone { font-size: round(nearest, clamp(1rem, calc(28 * var(--ds)), 2.25rem), 1px); letter-spacing: -0.03em; }
   /* «Заказать звонок» над небом: без заливки, но с тонкой тёмной обводкой — читается кнопкой */
   .v3.on-hero .site-header .callback { --rim-a: rgba(17, 17, 17, .34); --rim-b: rgba(17, 17, 17, .2); --rim-c: rgba(17, 17, 17, .3); }
   .v3.on-hero .site-header .callback::before { opacity: 1; }
-  /* фото первого экрана на 10px ниже — над крышей чуть больше неба */
-  .v3 .hero__photo, .v3 .hero__front-photo, .v3 .hero__soft { top: calc(100% - 1257 * var(--d)); }
+  /* фото первого экрана ниже — над крышей больше неба, крыша не упирается в шапку */
+  .v3 .hero__photo, .v3 .hero__front-photo, .v3 .hero__soft { top: calc(100% - 1234 * var(--d)); }
+  /* «Заказать звонок» компактнее — не упирается в крышу башни */
+  .v3 .callback { padding: 0.5em 0.75em; }
 }

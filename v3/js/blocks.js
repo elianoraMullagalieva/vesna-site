@@ -612,6 +612,8 @@
     var light = m.classList.contains('msg--light') ? L > 0.55 : L > 0.62;
     m.classList.add('msg--tone');
     m.classList.toggle('msg--light', light);
+    // светлый тон: белого тем меньше, чем светлее фон — 7% у порога, 5% на самом светлом
+    m.style.setProperty('--tone-a', light ? (0.07 - Math.min(1, Math.max(0, (L - 0.62) / 0.3)) * 0.02).toFixed(3) : '');
     m.dataset.lum = L.toFixed(2);
   }
   function all() { msgs.forEach(tone); }

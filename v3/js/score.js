@@ -128,7 +128,7 @@
     scroll.to(medias, { scale: 1.06, ease: 'none', duration: 1 }, 0);   // лёгкий наезд: крыша не заезжает под шапку
     // текст, цены и сообщение — одной волной растворяются на месте (без сдвига вверх), вместе с размытием под текстом
     if (!PLANE) {
-      var wave = [$('.hero__mark', sec), $('.hero__title', sec), terms, $('.hero__cta', sec)].concat($$('.hero__prices', sec), $$('.hero__note', sec)).filter(Boolean);
+      var wave = [$('.hero__mark', sec), $('.hero__title', sec), terms, $('.hero__cta', sec)].concat($$('.hero__prices .price', sec), $$('.hero__note .msg', sec)).filter(Boolean);   // сами плашки, не их контейнеры: прозрачность/фильтр на родителе отключают блюр стекла
       var out = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + innerHeight * 0.3; }, scrub: 0.5 } });
       out.to(wave, { autoAlpha: 0, filter: 'blur(12px)', duration: 0.5, stagger: 0.07, ease: 'power1.in' }, 0);
       if (soft) out.to(soft, { autoAlpha: 0, duration: 0.5 }, 0.2);

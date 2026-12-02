@@ -811,9 +811,13 @@ html.msg-real .msg.msg--tone:not(.msg--light) { background: rgba(12, 12, 12, .07
 html.msg-real .msg.msg--tone:not(.msg--light) .msg__name { color: #fff; }
 html.msg-real .msg.msg--tone:not(.msg--light) .msg__time { color: rgba(255, 255, 255, .62); }
 html.msg-real .msg.msg--tone:not(.msg--light) .msg__text { color: rgba(255, 255, 255, .92); }
-html.msg-real .msg.msg--tone.msg--light { background: rgba(255, 255, 255, .52); color: #111; text-shadow: none;
-  box-shadow: inset 0 0 0 .5px rgba(17, 17, 17, .08), inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 26px -16px rgba(17, 17, 17, .18); }
+html.msg-real .msg.msg--tone.msg--light { background: rgba(255, 255, 255, var(--tone-a, .06)); color: #111; text-shadow: none;
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .5), inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 8px -6px rgba(17, 17, 17, .06); }
 html.msg-real .msg.msg--tone.msg--light .msg__name { color: #111; }
 html.msg-real .msg.msg--tone.msg--light .msg__time { color: rgba(17, 17, 17, .5); }
 html.msg-real .msg.msg--tone.msg--light .msg__text { color: rgba(17, 17, 17, .86); }
 html.msg-real .msg.msg--tone { transition: background-color .4s ease, color .4s ease; }
+
+/* блюр стекла работает, только если у родителей плашек нет will-change/opacity/filter
+   (иначе стекло «видит» пустоту и становится просто прозрачным, каждый листик виден) */
+.v3 .hero__fade { will-change: auto; }

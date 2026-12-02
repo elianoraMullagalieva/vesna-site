@@ -629,6 +629,10 @@
         if (p > 0.6) on = true; else if (p > 0.22) living = true;
       }
       root.classList.toggle('header-on-light', on);
+      if (on) {   // подложка светлой шапки — цвет блока под ней
+        var under = light.concat(mf ? [mf] : []).filter(function (el) { var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; })[0];
+        root.style.setProperty('--hdr-bg', (under && under.getAttribute('data-bg')) || '#ffffff');
+      }
       var inScene = (!!hero && hero.getBoundingClientRect().bottom > line) || (!!m && m.top <= line && m.bottom > line);
       root.classList.toggle('on-hero', !on && inScene && !living);
       // за пределами первого экрана над тёмными блоками — та же компактная шапка, но на тёмном стекле: ни логотип, ни телефон не ложатся на текст

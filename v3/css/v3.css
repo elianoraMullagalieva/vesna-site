@@ -556,7 +556,8 @@ html.msg-real .msg {
   border-radius: max(20px, calc(24 * var(--mu)));
   /* тёмное стекло: почти чёрный на 7%, фон под ним размыт сильнее — текст читается на любом кадре */
   background: rgba(12, 12, 12, .07);
-  -webkit-backdrop-filter: blur(30px) saturate(1.4); backdrop-filter: blur(30px) saturate(1.4);
+  -webkit-backdrop-filter: blur(36px) saturate(1.3); backdrop-filter: blur(36px) saturate(1.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .16);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .3), inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 26px -14px rgba(0, 0, 0, .3);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", var(--font), sans-serif;
   color: #fff;
@@ -782,4 +783,21 @@ html.msg-real [data-light] .msg__text { color: rgba(17, 17, 17, .86); }
 .v3 .hero__prices .price.glass {
   -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 4px 12px -10px rgba(0, 0, 0, .12);
+}
+
+/* ==========================================================================
+   Шапка — одна ось и один шаг (правка Эли 02.12):
+   все элементы на линии --header-y; слева «меню — логотип — ВДНХ» с одинаковым шагом G (как меню→логотип),
+   справа «телефон — звонок» прижаты к правому полю тем же шагом; телефон крупнее; у «Заказать звонок» вернулась обводка
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .v3 { --hdr-g: calc(139 * var(--d) - 52 * var(--ds)); }          /* шаг = зазор меню → логотип */
+  .v3 .hero .location { top: var(--header-y); left: calc(209 * var(--d) + 219 * var(--ds) + var(--hdr-g) - 0.625em); }
+  .v3 .contacts { left: auto; right: calc(var(--gutter) + var(--col-w) + var(--hdr-g)); transform: translateY(-50%); gap: calc(3 * var(--ds)); }
+  .v3 .contacts__phone { font-size: round(nearest, clamp(1rem, calc(28 * var(--ds)), 2.25rem), 1px); letter-spacing: -0.03em; }
+  /* «Заказать звонок» над небом: без заливки, но с тонкой тёмной обводкой — читается кнопкой */
+  .v3.on-hero .site-header .callback { --rim-a: rgba(17, 17, 17, .34); --rim-b: rgba(17, 17, 17, .2); --rim-c: rgba(17, 17, 17, .3); }
+  .v3.on-hero .site-header .callback::before { opacity: 1; }
+  /* фото первого экрана на 10px ниже — над крышей чуть больше неба */
+  .v3 .hero__photo, .v3 .hero__front-photo, .v3 .hero__soft { top: calc(100% - 1257 * var(--d)); }
 }

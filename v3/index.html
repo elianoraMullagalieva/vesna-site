@@ -71,7 +71,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=40">
+  <link rel="stylesheet" href="v3/css/v3.css?v=42">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
@@ -233,7 +233,64 @@
         <a class="mq__link" href="#flats">Смотреть планировки</a>
       </div>
     </section>
-    <script>if(/[?&]p=2/.test(location.search))document.getElementById("prices-m").classList.add("mq--card")</script>
+    <script>
+    /* блок цен на мобилке: ?p=2 карточка, ?p=3 выбор + одометр, ?p=4 этажи, ?p=5 лента */
+    (function () {
+      var v = (location.search.match(/[?&]p=([1-5])/) || [])[1] || "1", sec = document.getElementById("prices-m");
+      if (!sec || v === "1") return;
+      var foot = sec.querySelector(".mq__foot"), list = sec.querySelector(".mq__list"), items = [].slice.call(list.children);
+      var data = items.map(function (li) { return { t: li.children[0].textContent, n: li.children[1].textContent.replace(/\D/g, "") }; });
+      var full = ["Студии", "1-комнатные", "2-комнатные", "3-комнатные", "4-комнатные", "5-комнатные"];
+      var short = ["С", "1", "2", "3", "4", "5"];
+      if (v === "2") { sec.classList.add("mq--card"); return; }
+      if (v === "4") {
+        sec.classList.add("mq--floors");
+        items.forEach(function (li, k) { li.style.setProperty("--k", k); li.children[1].innerHTML = "<small>от</small>" + data[k].n + "<small>млн</small>"; });
+        new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { sec.classList.add("is-in"); o.disconnect(); } }, { threshold: .35 }).observe(list);
+        return;
+      }
+      if (v === "5") {
+        sec.classList.add("mq--swipe"); list.classList.add("is-src");
+        var rail = document.createElement("div"); rail.className = "mq__rail";
+        rail.innerHTML = data.map(function (d, k) {
+          return '<a class="mq__card" href="#flats"><span class="mq__card-t">' + full[k] + '<i>0' + (k + 1) + ' / 06</i></span>' +
+                 '<span class="mq__card-p"><small>от</small>' + d.n + '<small>млн</small></span></a>';
+        }).join("");
+        var bar = document.createElement("div"); bar.className = "mq__bar"; bar.innerHTML = "<i></i>";
+        foot.insertBefore(bar, list); foot.insertBefore(rail, bar);
+        rail.addEventListener("scroll", function () {
+          var m = rail.scrollWidth - rail.clientWidth; bar.style.setProperty("--s", m > 0 ? rail.scrollLeft / m : 0);
+        }, { passive: true });
+        return;
+      }
+      /* 3 — выбор комнатности */
+      sec.classList.add("mq--pick");
+      var w = document.createElement("div"); w.className = "mq__pick";
+      w.innerHTML = '<p class="mq__cap" aria-live="polite"></p><div class="mq__big"><span class="mq__from">от</span><span class="mq__num"></span><span class="mq__unit">млн</span></div>' +
+        '<div class="mq__seg" role="tablist" aria-label="Комнатность"><i class="mq__thumb"></i>' +
+        short.map(function (s, k) { return '<button type="button" role="tab" aria-label="' + full[k] + '">' + s + "</button>"; }).join("") + "</div>";
+      foot.insertBefore(w, list);
+      var num = w.querySelector(".mq__num"), cap = w.querySelector(".mq__cap"), seg = w.querySelector(".mq__seg"), btns = [].slice.call(seg.querySelectorAll("button"));
+      var cur = -1, auto = true, timer, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function show(k) {
+        if (k === cur) return;
+        var old = num.querySelector(".mq__n:not(.is-out)"), n = document.createElement("span");
+        n.className = "mq__n" + (old && !still ? " is-from" : ""); n.textContent = data[k].n; num.appendChild(n);
+        num.style.width = n.offsetWidth + "px";
+        if (old) { old.classList.add("is-out"); setTimeout(function () { old.remove(); }, 800); }
+        requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.remove("is-from"); }); });
+        cur = k; cap.textContent = full[k]; seg.style.setProperty("--i", k);
+        btns.forEach(function (b, j) { b.setAttribute("aria-selected", j === k); });
+      }
+      btns.forEach(function (b, k) { b.addEventListener("click", function () { auto = false; clearInterval(timer); show(k); }); });
+      show(0);
+      if (!still)
+        new IntersectionObserver(function (es) {
+          clearInterval(timer);
+          if (es[0].isIntersecting && auto) timer = setInterval(function () { show((cur + 1) % 6); }, 2400);
+        }, { threshold: .5 }).observe(w);
+    })();
+    </script>
 
 
 

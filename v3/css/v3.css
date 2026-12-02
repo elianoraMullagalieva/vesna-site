@@ -968,3 +968,70 @@ html.msg-real .msg.msg--tone:not(.msg--light) { background: linear-gradient(160d
   .v3 .hero__photo { background: url("data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoSACAAPu1qrE8ppiQiMBgIATAdiWUAwrlAAWK7iuyCeTYcmVmoAHxDhvrkAPxS9ZMln4uWKwsIs7J3lFQQIRcpQK+BupVXBmmDlafP6SalVTbeh/QbL2GA67MMEh779kxAtYYX5qTU6/UWEANqAxY2aYAAAA==") 0 0 / 100% 100% no-repeat; }
   .v3 .mq__bg { background: url("data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoOABkAPu1iqk2ppaQiMAgBMB2JZwAAXJoj+6kKGYAA/s3btZb2+YDJJSKbuuIyPzGPDH4VwDugwuuJdFO67IAA") 0 0 / 100% 100% no-repeat; }
 }
+
+/* ==========================================================================
+   БЛОК ЦЕН НА МОБИЛКЕ · «интереснее» (Эли, 02.12): три живых варианта в языке первого экрана —
+   крупная светлая цифра как у «Весны» (Onest 300, −0.06em), стекло пилюль, движение. Новых тонов нет.
+   ?p=3 — выбор комнатности: сегмент-пилюля + цифра-одометр (сама листает, пока не тронули)
+   ?p=4 — «этажи»: цены лесенкой снизу вверх по вертикальной линии, проявляются по одной
+   ?p=5 — лента: стеклянные карточки свайпом, крупная цифра, полоска прогресса
+   ========================================================================== */
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .mq--pick .mq__list, .mq--swipe .mq__list.is-src { display: none; }
+
+  /* ---------- 3 · выбор ---------- */
+  .mq__pick { display: flex; flex-direction: column; }
+  .mq__cap { margin: 0 0 4px 4px; font-family: var(--font-display); font-size: 15px; font-weight: 300; opacity: .85; }
+  .mq__big { display: flex; align-items: flex-start; margin: 0 0 22px; font-family: var(--font); font-weight: 300; line-height: .9; }
+  .mq__from { align-self: flex-end; margin: 0 8px 14px 4px; font-size: 18px; letter-spacing: 0; }
+  .mq__num { position: relative; display: inline-block; height: 1.04em; overflow: hidden; font-size: min(calc(132 * var(--m)), 200px); letter-spacing: -0.06em; line-height: 1.04;
+    transition: width .6s cubic-bezier(.3, .9, .2, 1); }
+  .mq__n { display: block; white-space: nowrap; transition: transform .75s cubic-bezier(.2, .8, .15, 1), opacity .5s; }
+  .mq__n.is-from { transform: translateY(70%); opacity: 0; }
+  .mq__n.is-out { position: absolute; left: 0; top: 0; transform: translateY(-70%); opacity: 0; }
+  .mq__unit { align-self: flex-end; margin: 0 0 14px 10px; font-size: 18px; letter-spacing: 0; }
+  .mq__seg { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); height: 52px; padding: 4px; border-radius: 999px;
+    background: var(--glass-tint, rgba(107, 91, 81, .2)); border: 1px solid var(--glass-border, rgba(255, 255, 255, .3));
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .mq__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 6); border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .7); background: var(--glass-tint, rgba(107, 91, 81, .2));
+    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .55s cubic-bezier(.3, .9, .2, 1); }
+  .mq__seg button { position: relative; z-index: 1; border: 0; background: none; color: #fff; font-family: var(--font-display); font-size: 15px;
+    font-weight: 300; opacity: .7; transition: opacity .3s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mq__seg button[aria-selected="true"] { opacity: 1; font-weight: 400; }
+
+  /* ---------- 4 · этажи ---------- */
+  .mq--floors .mq__list { display: flex; flex-direction: column-reverse; gap: 0; padding-left: 22px; position: relative; }
+  .mq--floors .mq__list::before { content: ""; position: absolute; left: 4px; top: 14px; bottom: 14px; width: 1px;
+    background: linear-gradient(to top, rgba(255, 255, 255, .7), rgba(255, 255, 255, .15));
+    transform-origin: bottom; transform: scaleY(0); transition: transform 1.2s cubic-bezier(.3, .8, .2, 1); }
+  .mq--floors.is-in .mq__list::before { transform: none; }
+  .mq--floors .mq__item { position: relative; display: flex; align-items: baseline; justify-content: space-between; height: auto; padding: 7px 0;
+    background: none; border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+    opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--k) * .12s + .2s); }
+  .mq--floors.is-in .mq__item { opacity: 1; transform: none; }
+  .mq--floors .mq__item::before { content: ""; position: absolute; left: -21px; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .18); }
+  .mq--floors .mq__type { font-size: 15px; }
+  .mq--floors .mq__price { font-family: var(--font); font-weight: 300; font-size: 36px; letter-spacing: -0.04em; line-height: 1; }
+  .mq--floors .mq__price small { font-size: 15px; letter-spacing: 0; margin: 0 4px; }
+
+  /* ---------- 5 · лента ---------- */
+  .mq__rail { display: flex; gap: 10px; margin: 0 -20px; padding: 0 20px 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mq__rail::-webkit-scrollbar { display: none; }
+  .mq__card { flex: 0 0 72%; scroll-snap-align: start; scroll-margin-left: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    height: 212px; padding: 18px 20px 16px; border-radius: 24px; color: #fff; text-decoration: none;
+    background: var(--glass-tint, rgba(107, 91, 81, .2)); border: 1px solid var(--glass-border, rgba(255, 255, 255, .3));
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .mq__card-t { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 15px; font-weight: 300; }
+  .mq__card-t i { font-style: normal; font-size: 12px; opacity: .6; letter-spacing: .04em; }
+  .mq__card-p { font-family: var(--font); font-weight: 300; font-size: 84px; line-height: .9; letter-spacing: -0.06em; }
+  .mq__card-p small { font-size: 18px; letter-spacing: 0; margin-right: 6px; }
+  .mq__card-p small:last-child { margin: 0 0 0 8px; }
+  .mq__bar { position: relative; height: 1px; margin: 18px 0 0; background: rgba(255, 255, 255, .25); }
+  .mq__bar i { position: absolute; left: 0; top: -1px; height: 3px; width: calc(100% / 6); border-radius: 2px; background: #fff;
+    transform: translateX(calc(var(--s, 0) * 500%)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mq__n, .mq__num, .mq__thumb, .mq--floors .mq__item, .mq--floors .mq__list::before { transition: none !important; }
+}

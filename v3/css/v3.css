@@ -851,3 +851,92 @@ html.msg-real .msg.msg--tone { transition: background-color .4s ease, color .4s 
 /* стекло сообщения — вариант A, «капельку мягче» — 15px (Эли, 02.12): «чуть-чуть заблюрено» — фон мягко просвечивает, лёгкий световой блик сверху слева */
 html.msg-real .msg { -webkit-backdrop-filter: blur(15px) saturate(1.25) brightness(1.06); backdrop-filter: blur(15px) saturate(1.25) brightness(1.06); }
 html.msg-real .msg.msg--tone:not(.msg--light) { background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(12, 12, 12, .07) 45%); }
+
+/* ==========================================================================
+   МОБИЛКА · первый экран, 5 вариаций под правки Эли (02.12): ?m=1 … ?m=5, по умолчанию 1.
+   Общее: небо чуть темнее естественным синим (наложение, не замена кадра), кадр меньше — дом «издалека»,
+   «Весна» плотнее, подзаголовок читается, ВДНХ — мягкое голубоватое стекло без жёсткой тени,
+   сообщение выше, цены ниже, лёгкие пилюли.
+   Числа кадра: --mw ширина фото, --mx сдвиг (башня ~ на половине экрана), --mt верх фото (всё в vw — от ширины телефона)
+   ========================================================================== */
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .v3 { --mw: 220vw; --mx: -70vw; --mt: 61vw; --sky-a: #6c8aa8; --sky-b: #93adc2; --tint: .30; --forest: #17221a; }
+  html.mv-2 .v3, html.mv-2.v3 { --mw: 190vw; --mx: -60vw; --mt: 74vw; }
+  html.mv-3.v3 { --mw: 260vw; --mx: -89vw; --mt: 48vw; }
+  html.mv-4.v3 { --mw: 250vw; --mx: -85vw; }
+  html.mv-5.v3 { --mw: 235vw; --mx: -81vw; --mt: 60vw; --sky-a: #5b7697; --tint: .42; --forest: #141c17; }
+
+  /* небо над кадром: продолжает верх фото; ниже кадра — глубокий лес, на нём кнопка и цены */
+  .v3 .hero__bg {
+    background: linear-gradient(to bottom, var(--sky-a) 0, var(--sky-b) calc(var(--mt) + 6vw),
+      var(--sky-b) calc(var(--mt) + 10vw), var(--forest) calc(var(--mt) + var(--mw) * .5), var(--forest) 100%);
+  }
+  .v3 .hero__photo {
+    inset: auto; left: var(--mx); top: var(--mt); width: var(--mw); height: auto; max-width: none;
+    aspect-ratio: 2048 / 1152; object-fit: fill;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%);
+  }
+  /* вариант 4 — кадр до самого низа, без тёмного леса */
+  html.mv-4 .v3 .hero__photo, html.mv-4.v3 .hero__photo { top: auto; bottom: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }
+  /* естественное затемнение неба: синий multiply сверху, к середине сходит на нет; снизу лёгкая тень под текст */
+  .v3 .hero__bg::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+    background:
+      linear-gradient(to bottom, rgba(38, 66, 104, var(--tint)) 0%, rgba(38, 66, 104, calc(var(--tint) * .45)) 38%, rgba(38, 66, 104, 0) 62%),
+      linear-gradient(to top, rgba(10, 16, 12, .45) 0%, rgba(10, 16, 12, 0) 38%);
+  }
+
+  /* «Весна» — плотнее; подзаголовок — крупнее и спокойнее, точка заметнее */
+  .v3 .hero__title { letter-spacing: -0.055em; }
+  .v3 .hero__terms { font-size: 12px; font-weight: 400; letter-spacing: .02em; gap: 8px; opacity: .95; text-shadow: 0 1px 6px rgba(20, 40, 70, .25); }
+  .v3 .hero__dot { width: 4px; height: 4px; }
+  /* вариант 2 — подзаголовок под «Весной», слева */
+  html.mv-2 .v3 .hero__terms, html.mv-2.v3 .hero__terms { top: auto; bottom: 0; right: auto; left: 4px; transform: translateY(110%); }
+
+  /* ВДНХ — мягкое стекло с лёгкой синевой, без жёсткой тени */
+  .v3 .hero .location {
+    background: rgba(52, 84, 124, .16) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .34), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+    color: #fff;
+  }
+  .v3 .hero .location::before { opacity: 0; }
+
+  /* порядок низа: сообщение выше, кнопка, цены в самом низу */
+  .v3 .hero__note { order: 1; margin-top: 0; margin-bottom: 18px; padding-left: 0; }
+  .v3 .hero__cta { order: 2; }
+  .v3 .hero__prices { order: 3; margin-top: 16px; }
+  /* вариант 3 — сообщение уходит наверх, под «Весну» (на небе — светлое стекло само) */
+  html.mv-3.v3 .hero__note { position: absolute; left: 24px; right: 24px; bottom: calc(100% + 28px); margin: 0; }
+
+  /* лёгкие пилюли цен: одна высота, тонкая кромка, без тяжёлой заливки */
+  .v3 .hero__prices .price {
+    height: 50px; background: rgba(255, 255, 255, .08) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1);
+    box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .32), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+  }
+  .v3 .hero__prices .price::before { opacity: 0; }
+  .v3 .price__type { font-size: 11px; color: rgba(255, 255, 255, .78); }
+  .v3 .price__value { font-size: 15px; }
+
+  /* «Выбрать квартиру» — по вариантам */
+  .v3 .hero__cta { border-bottom: 0; align-items: center; height: 54px; padding: 0 6px 0 22px; border-radius: 999px; font-size: 15px; letter-spacing: .02em; }
+  .v3 .hero__cta-icon { width: 42px; height: 42px; }
+  /* 1, 5 — стеклянная капсула во всю ширину, стрелка в белом круге */
+  .v3 .hero__cta { background: rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+    box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .4), inset 0 1px 0 rgba(255, 255, 255, .22); }
+  html.mv-5 .v3 .hero__cta, html.mv-5.v3 .hero__cta { background: linear-gradient(160deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08) 55%); }
+  /* 2 — белая капсула, тёмный текст и тёмная стрелка */
+  html.mv-2.v3 .hero__cta { background: #fff; color: #111; box-shadow: 0 8px 24px -14px rgba(0, 0, 0, .35); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.mv-2.v3 .hero__cta-icon { background: #111; color: #fff; }
+  /* 3 — классика: линия под текстом, стрелка в стеклянном круге */
+  html.mv-3.v3 .hero__cta { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .7); height: 58px; }
+  html.mv-3.v3 .hero__cta-icon { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .45);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  /* 4 — компактная стеклянная капсула по тексту, слева */
+  html.mv-4.v3 .hero__cta { align-self: flex-start; gap: 14px; }
+}

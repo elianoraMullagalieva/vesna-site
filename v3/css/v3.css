@@ -962,3 +962,9 @@ html.msg-real .msg.msg--tone:not(.msg--light) { background: linear-gradient(160d
   .v3 .contacts__phone { font-size: round(nearest, calc(28 * var(--ds)), 1px); }
   .v3.header-on-light .site-header, .v3.header-on-dark .site-header { height: calc(72 * var(--ds)); --header-y: calc(36 * var(--ds)); }
 }
+
+/* Мобилка: пока грузится фото — под ним его крошечное размытое превью (LQIP, ~0.3 КБ), без серой вспышки */
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .v3 .hero__photo { background: url("data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoSACAAPu1qrE8ppiQiMBgIATAdiWUAwrlAAWK7iuyCeTYcmVmoAHxDhvrkAPxS9ZMln4uWKwsIs7J3lFQQIRcpQK+BupVXBmmDlafP6SalVTbeh/QbL2GA67MMEh779kxAtYYX5qTU6/UWEANqAxY2aYAAAA==") 0 0 / 100% 100% no-repeat; }
+  .v3 .mq__bg { background: url("data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoOABkAPu1iqk2ppaQiMAgBMB2JZwAAXJoj+6kKGYAA/s3btZb2+YDJJSKbuuIyPzGPDH4VwDugwuuJdFO67IAA") 0 0 / 100% 100% no-repeat; }
+}

@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..400&family=Onest:wght@200..500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..400&family=Onest:wght@200..500&display=swap"></noscript>
   <!-- v3: первый кадр — башня с бассейном на крыше -->
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/v3/hero-1280.webp 1280w, assets/img/v3/hero.webp 2048w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/v3/hero3-1280.webp 1280w, assets/img/v3/hero3.webp 2048w" imagesizes="100vw" fetchpriority="high">
 
   <!-- Прелоадер: критичные стили прямо здесь, чтобы он показался раньше всего остального -->
   <style>
@@ -71,7 +71,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=1">
+  <link rel="stylesheet" href="v3/css/v3.css?v=6">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli)/)||[])[1]||"eli";d.classList.add("msg-"+m)})(document.documentElement)</script>
   <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
@@ -133,11 +133,9 @@
       <div class="hero__stage">
         <div class="hero__bg">
           <div class="hero__media" data-hero-media>
-            <!-- Этап 01: башня с бассейном на крыше. Фото — стоп-кадр будущего видео-залёта (Ряд Б, Blender v10) -->
-            <img class="hero__photo" src="assets/img/v3/hero.webp" srcset="assets/img/v3/hero-1280.webp 1280w, assets/img/v3/hero.webp 2048w" sizes="100vw"
+            <!-- Этап 01 по «ИТОГ 3» (Figma 430:1079): дрон ниже, башня на фоне неба. Фон чуть размыт — резкая только башня (слой .hero__front) -->
+            <img class="hero__photo" src="assets/img/v3/hero3.webp" srcset="assets/img/v3/hero3-1280.webp 1280w, assets/img/v3/hero3.webp 2048w" sizes="100vw"
                  alt="Башня «Весны» с бассейном на крыше над лесом и рекой" fetchpriority="high" decoding="async">
-            <!-- сравнение кадров: ?photo=new — башня справа, река слева (Figma «Сравнение · первый экран v3») -->
-            <script>if(/[?&]photo=new/.test(location.search)){var i=document.currentScript.previousElementSibling;i.srcset='assets/img/v3/hero-alt-1280.webp 1280w, assets/img/v3/hero-alt.webp 2048w';i.src='assets/img/v3/hero-alt.webp'}</script>
             <!-- Видео-залёт: положить файл в assets/video/hero-zalet.mp4 и раскомментировать — проигрывается скроллом (scrub) -->
             <!-- <video class="hero__film" muted playsinline preload="auto" data-scrub src="assets/video/hero-zalet.mp4"></video> -->
           </div>
@@ -178,6 +176,11 @@
               <i class="hero__dot" aria-hidden="true"></i>
               <span>Ключи —&nbsp;III <span class="only-d">квартал</span><span class="only-m">кв</span>&nbsp;2028</span>
             </p>
+          </div>
+
+          <!-- Резкая копия башни поверх «Весны»: буква «а» уходит за дом. Двигается вместе с фото (тот же кадр и наезд) -->
+          <div class="hero__front" aria-hidden="true">
+            <div class="hero__front-media"><img class="hero__front-photo" src="assets/img/v3/hero3.webp" srcset="assets/img/v3/hero3-1280.webp 1280w, assets/img/v3/hero3.webp 2048w" sizes="100vw" alt="" decoding="async"></div>
           </div>
 
           <div class="hero__bottom">
@@ -1007,6 +1010,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
-  <script src="v3/js/score.js?v=1" defer></script>
+  <script src="v3/js/score.js?v=2" defer></script>
 </body>
 </html>

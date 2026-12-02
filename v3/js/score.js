@@ -86,6 +86,9 @@
   function hero() {
     var sec = $('.hero'); if (!sec) return;
     var media = $('.hero__media', sec), photo = $('.hero__photo', sec), film = $('.hero__film', sec);
+    // резкая башня (слой над «Весной») повторяет все движения фото
+    var fMedia = $('.hero__front-media', sec), fPhoto = $('.hero__front-photo', sec);
+    var photos = fPhoto ? [photo, fPhoto] : photo, medias = fMedia ? [media, fMedia] : media;
     var headerParts = $$('.site-header .menu-btn, .site-header .logo, .site-header .contacts, .site-header .callback, .hero .location');
     var title = $('.hero__title-i', sec), terms = $('.hero__terms', sec);
     var cta = $$('.hero__cta > span', sec), prices = $$('.hero__prices .price', sec), msgs = $$('.hero__note .msg', sec);
@@ -93,7 +96,7 @@
     var tl = gsap.timeline({ delay: 0.1 });
     // 01 · 0 мс — пусто: тёплый белый фон
     // 02 · 0–1600 мс — фото проявляется (слой 1), навигация (слой 2) с 200 мс
-    tl.from(photo, { autoAlpha: 0, scale: 1.06, duration: 1.6, ease: EASE.photo }, 0);
+    tl.from(photos, { autoAlpha: 0, scale: 1.06, duration: 1.6, ease: EASE.photo }, 0);
     rise(tl, headerParts, 0.2, { y: 8, d: 0.5, step: 0.05 });
     // 03 · 350–1250 мс — «Весна» из тумана (слой 3); подзаголовок и кнопка — слой 4 с 600 мс
     fog(tl, title, 0.35, { blur: 18, y: 24, d: 0.9 });
@@ -106,7 +109,7 @@
       tl.from(m, { autoAlpha: 0, y: -20, scale: 0.96, duration: 0.45, ease: 'back.out(1.1)' }, 1.9 + i * 0.9);
     });
     // 1600 мс — слой 6: фото начинает жить (позже здесь стартует видео-залёт)
-    tl.call(function () { idle(photo); }, null, 1.7);
+    tl.call(function () { idle(photos); }, null, 1.7);
     release();
 
     // 05 · скролл: камера наезжает к стеклу бассейна (scrub), заголовок уходит с параллаксом 0.6, без затемнения
@@ -115,7 +118,7 @@
     var scroll = gsap.timeline({
       scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.6 }
     });
-    scroll.to(media, { scale: 1.32, ease: 'none', duration: 1 }, 0);
+    scroll.to(medias, { scale: 1.32, ease: 'none', duration: 1 }, 0);
     scroll.to(heading, { yPercent: -60, autoAlpha: 0, ease: 'none', duration: 0.7 }, 0);
     scroll.to(fades, { autoAlpha: 0, y: -14, ease: 'none', duration: 0.18 }, 0);
     if (film && film.readyState !== undefined) {

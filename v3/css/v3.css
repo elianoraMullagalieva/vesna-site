@@ -576,3 +576,42 @@ html.msg-ios .msg__text { font-size: max(14px, calc(16 * var(--mu))); color: rgb
 .hero__mark { display: none; }
 @media (min-width: 1024px) { .hero__mark { display: block; } }
 @media (min-width: 1024px) { .v3.on-hero .location { color: #111; } }
+
+/* ==========================================================================
+   Первый экран по «ИТОГ 3» (Figma 430:1079): дрон ниже, башня на фоне неба.
+   Фото в координатах макета 1920×1141, привязка к низу экрана (как вся типографика героя).
+   Фон размыт 4,5 px, башня резкая — её копия (.hero__front) лежит над «Весной», и «а» уходит за дом.
+   ========================================================================== */
+.hero__front { display: none; }
+@media (min-width: 1024px) {
+  .v3 .hero__bg { background: #b0bfcd; }                         /* цвет неба: если экран выше кадра */
+  .v3 .hero__photo, .v3 .hero__front-photo {
+    position: absolute; inset: auto; max-width: none;
+    left: calc(-85 * var(--d)); top: calc(100% - 1267 * var(--d));
+    width: calc(2100 * var(--d)); height: calc(1277 * var(--d));
+    object-fit: fill;
+  }
+  .v3 .hero__photo { filter: blur(calc(2.25 * var(--d))); }
+  /* экран выше кадра (4:3): верх фото мягко растворяется в цвет неба — без полосы */
+  .v3 .hero__photo { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }       /* «размытие слоя 4,5» в Figma ≈ blur(2,25px) в CSS */
+  .v3 .hero__cta-icon { color: #111; }
+  .v3 .hero__front { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100lvh; overflow: hidden; pointer-events: none; }
+  .v3 .hero__front-media { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 63% 50%; will-change: transform; }
+  /* контур башни в долях кадра 2048×1245: плита крыши, стеклянный этаж с ограждением, фасад */
+  .v3 .hero__front-photo {
+    clip-path: polygon(40.77% 33.01%, 82.76% 22.41%, 101% 26.27%, 101% 101%, 40.92% 101%, 40.92% 52.69%,
+                       41.16% 52.69%, 41.16% 48.76%, 42.04% 48.76%, 42.04% 35.18%, 40.58% 35.10%);
+  }
+  /* раскладка «ИТОГ 3»: подзаголовок левее и ниже, кнопка левее */
+  .v3 .hero__terms { left: calc(239 * var(--d)); top: calc(100% - 534 * var(--d)); }
+  .v3 .hero__cta { left: calc(472 * var(--d)); top: calc(100% - 269 * var(--d)); }
+}
+/* «ИТОГ 3»: над первым экраном «ВДНХ» и «Заказать звонок» — без подложки, просто текст (подложка возвращается, когда шапка уходит на блоки) */
+@media (min-width: 1024px) {
+  .v3.on-hero .site-header .callback, .v3.on-hero .hero .location {
+    background: transparent !important; border-color: transparent; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .v3.on-hero .site-header .callback::before, .v3.on-hero .hero .location::before { opacity: 0; }
+  .v3.on-hero .hero .location { color: #111; }
+}

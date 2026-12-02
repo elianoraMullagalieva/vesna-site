@@ -1124,3 +1124,9 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
 /* светлая шапка — тон того блока, что под ней (data-bg), а не белая полоса: над бежевым манифестом бежевая, над белым — белая */
 .v3.header-on-light .site-header::before { background: color-mix(in srgb, var(--hdr-bg, #fff) 86%, transparent); border-bottom-color: transparent; }
 .v3.header-on-dark .site-header .callback::before, .v3.header-on-light .site-header .callback::before { display: none; }
+/* низкие телефоны: сообщение прижато к кнопке (зазор 24 px) — ложится на фасад и лес под бассейном, этаж с бассейном открыт */
+@media (max-width: 767.98px) and (max-height: 720px) {
+  .v3 .hero__note { margin-bottom: 24px; }
+  /* кадр на ~22 px выше, чем на обычном телефоне: парапет с лежаками выходит над сообщением, крыша всё ещё ниже «Цены котлована» */
+  .v3 .hero__photo { top: max(calc(50% - 118.4vw), calc(100% - 220.4vw), -10vw); }
+}

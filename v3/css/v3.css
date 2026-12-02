@@ -847,3 +847,7 @@ html.msg-real .msg.msg--tone { transition: background-color .4s ease, color .4s 
 @media (max-width: 1023px) { .v3 .hero__soft { display: none !important; } }
 /* ПК: размытие под текстом чуть заметнее, но так же плавно */
 @media (min-width: 1024px) { .v3 .hero__soft { filter: blur(calc(3 * var(--d))); } }
+
+/* стекло сообщения — вариант A, «капельку мягче» — 15px (Эли, 02.12): «чуть-чуть заблюрено» — фон мягко просвечивает, лёгкий световой блик сверху слева */
+html.msg-real .msg { -webkit-backdrop-filter: blur(15px) saturate(1.25) brightness(1.06); backdrop-filter: blur(15px) saturate(1.25) brightness(1.06); }
+html.msg-real .msg.msg--tone:not(.msg--light) { background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(12, 12, 12, .07) 45%); }

@@ -71,9 +71,9 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=31">
+  <link rel="stylesheet" href="v3/css/v3.css?v=36">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
-  <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane");d.classList.add("mv-"+((location.search.match(/[?&]m=([1-5])/)||[])[1]||"1"))})(document.documentElement)</script>
+  <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
   <!-- старый Safari: без clamp()/svh — стили переписываются на понятные ему (современным браузерам скрипт не нужен, выходит сразу) -->
   <script src="v3/js/legacy.js?v=1"></script>
@@ -134,8 +134,12 @@
         <div class="hero__bg">
           <div class="hero__media" data-hero-media>
             <!-- Этап 01 по «ИТОГ 3» (Figma 430:1079): дрон ниже, башня на фоне неба. Фон резкий, размытие объектива — только под текстом (.hero__soft); башня поверх «Весны» (.hero__front) -->
-            <img class="hero__photo" src="assets/img/v3/hero11.webp" srcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" sizes="100vw"
-                 alt="Башня «Весны» с бассейном на крыше над лесом и рекой" fetchpriority="high" decoding="async">
+            <!-- телефон и планшет в вертикали — свой вертикальный кадр 9:16 (ИТОГ 11 · мобилка): башня целиком, небо под «Весну» -->
+            <picture>
+              <source media="(max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait)" srcset="assets/img/v3/hero11m-828.webp 828w, assets/img/v3/hero11m.webp 1152w" sizes="124vw">
+              <img class="hero__photo" src="assets/img/v3/hero11.webp" srcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" sizes="100vw"
+                   alt="Башня «Весны» с бассейном на крыше над лесом и рекой" fetchpriority="high" decoding="async">
+            </picture>
             <!-- Мягкая копия кадра: размыта только под «Весной», подзаголовком и кнопкой — как естественное размытие объектива (маска в CSS) -->
             <img class="hero__soft" src="assets/img/v3/hero11.webp" srcset="assets/img/v3/hero11-1280.webp 1280w, assets/img/v3/hero11.webp 2048w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
             <!-- Видео-залёт: положить файл в assets/video/hero-zalet.mp4 и раскомментировать — проигрывается скроллом (scrub) -->
@@ -173,8 +177,9 @@
           <div class="hero__heading hero__fade m-keep">
             <svg class="hero__mark" aria-hidden="true"><use href="#i-mark"/></svg>
             <h1 class="hero__title" data-hero-title><span class="hero__title-i">Весна</span></h1>
+            <p class="hero__badge" aria-hidden="true">Цена котлована</p>
             <p class="hero__terms">
-              <span>Цена котлована</span>
+              <span class="hero__terms-p">Цена котлована</span>
               <i class="hero__dot" aria-hidden="true"></i>
               <span>Ключи —&nbsp;III <span class="only-d">квартал</span><span class="only-m">кв</span>&nbsp;2028</span>
             </p>
@@ -205,6 +210,33 @@
         </div>
       </div>
     </section>
+
+    <!-- Телефон: цены отдельным блоком под первым экраном — продолжение того же вертикального кадра (лес и фасад ниже бассейна),
+         стекло 1:1 с ПК. Макет «Дизайн недвижка» 495:1041 (A, пилюли) и 495:1064 (B, карточка: ?p=2).
+         Цены 2-, 4- и 5-комнатных — ЗАГЛУШКИ, реальных пока нет -->
+    <section class="mq" id="prices-m" aria-labelledby="mq-title">
+      <img class="mq__bg" src="assets/img/v3/prices-m.webp" alt="" width="484" height="868" loading="lazy" decoding="async">
+      <div class="mq__head">
+        <p class="mq__kicker">Цена котлована</p>
+        <h2 class="mq__title" id="mq-title">Квартиры в&nbsp;«Весне»</h2>
+        <p class="mq__keys">Ключи&nbsp;— III&nbsp;квартал 2028</p>
+      </div>
+      <div class="mq__foot">
+        <ul class="mq__list">
+        <li class="mq__item"><span class="mq__type">Студии</span><span class="mq__price">от&nbsp;40&nbsp;млн</span></li>
+        <li class="mq__item"><span class="mq__type">1-ком</span><span class="mq__price">от&nbsp;52&nbsp;млн</span></li>
+        <li class="mq__item"><span class="mq__type">2-ком</span><span class="mq__price">от&nbsp;61&nbsp;млн</span></li>
+        <li class="mq__item"><span class="mq__type">3-ком</span><span class="mq__price">от&nbsp;70&nbsp;млн</span></li>
+        <li class="mq__item"><span class="mq__type">4-ком</span><span class="mq__price">от&nbsp;89&nbsp;млн</span></li>
+        <li class="mq__item"><span class="mq__type">5-ком</span><span class="mq__price">от&nbsp;115&nbsp;млн</span></li>
+        </ul>
+        <a class="mq__link" href="#flats">Смотреть планировки</a>
+      </div>
+    </section>
+    <script>if(/[?&]p=2/.test(location.search))document.getElementById("prices-m").classList.add("mq--card")</script>
+
+
+
 
     <!-- Этап 02 · Квартира · манифест: живая гостиная, манифест построчно из тумана. Сообщений здесь нет — говорит манифест -->
     <section class="mf" id="manifest" data-bg="#efe9e1" data-light aria-labelledby="mf-title">

@@ -109,7 +109,8 @@
     rise(tl, headerParts, 0.2, { y: 8, d: 0.5, step: 0.05 });
     // 03 · 350–1250 мс — «Весна» из тумана (слой 3); подзаголовок и кнопка — слой 4 с 600 мс
     fog(tl, title, 0.35, { blur: 18, y: 24, d: 0.9 });
-    fog(tl, [terms, $('.hero__badge', sec)].concat(cta), 0.6, { blur: 10, y: 16, d: 0.8, step: 0.08 });
+    fog(tl, $('.hero__mark', sec), 0.5, { blur: 10, y: 0, d: 0.8 });   // знак над «Весной» — вместе с ней, а не раньше фото
+    fog(tl, [terms, $('.hero__badge', sec), $('.hero__cta', sec)].filter(Boolean), 0.6, { blur: 10, y: 16, d: 0.8, step: 0.08 });
     // 04 · 900–1600 мс — цены (слой 5): стаггер 80 мс, y 12; back.out — только у стрелки
     rise(tl, prices, 0.9, { y: 12, d: 0.6, step: 0.08 });
     tl.from($('.hero__cta-icon', sec), { scale: 0.6, duration: 0.6, ease: EASE.accent }, 1.0);

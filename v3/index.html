@@ -74,7 +74,9 @@
   <link rel="stylesheet" href="v3/css/v3.css?v=52">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
-  <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
+  <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
+       Страховка не по часам, а по загрузке: если GSAP не пришёл — показать сразу после load, если пришёл — через 4 с после load. Без JS класс не ставится -->
+  <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');addEventListener('load',function(){setTimeout(function(){d.classList.remove('gs-pre')},window.gsap?4000:0)})})(document.documentElement)</script>
   <!-- старый Safari: без clamp()/svh — стили переписываются на понятные ему (современным браузерам скрипт не нужен, выходит сразу) -->
   <script src="v3/js/legacy.js?v=1"></script>
 </head>
@@ -1110,6 +1112,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
-  <script src="v3/js/score.js?v=17" defer></script>
+  <script src="v3/js/score.js?v=19" defer></script>
 </body>
 </html>

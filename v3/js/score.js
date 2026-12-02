@@ -687,7 +687,32 @@
     shows();
     headerTone();
     ScrollTrigger.refresh();
+    toHash();
   }
+
+  /* ---------- якорь в адресе (#built, #final…): браузер прокручивает к нему до того, как сцена квартала
+     вставит свою распорку (+5 экранов), и блоки ниже квартала оказываются далеко внизу.
+     После пересчёта сцен доводим ещё раз — и ещё раз после load, если человек сам не начал листать ---------- */
+  var touched = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, function () { touched = true; }, { passive: true, once: true }); });
+  function hashY() {
+    var h = location.hash, el = null;
+    if (!h || h.length < 2) return null;
+    try { el = document.querySelector(decodeURIComponent(h)); } catch (e) { return null; }
+    if (!el) return null;
+    if (el.closest('.pin-spacer') && hsApi) {                 // внутри сцены квартала: карта — начало сцены, помещения — свои кадры
+      var st = hsApi.st, tl = hsApi.tl, sl = el.closest('.hs__slide');
+      var t = sl ? tl.labels['s' + sl.dataset.i] : 0;
+      return st.start + (st.end - st.start) * (t || 0) / tl.duration();
+    }
+    return el.getBoundingClientRect().top + scrollY;
+  }
+  function toHash() {
+    if (touched) return;
+    var y = hashY();
+    if (y != null && Math.abs(y - scrollY) > 2) window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
+  }
+  addEventListener('load', function () { setTimeout(function () { ScrollTrigger.refresh(); toHash(); }, 60); });
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
     requestAnimationFrame(function () { requestAnimationFrame(start); });

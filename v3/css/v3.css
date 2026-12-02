@@ -943,11 +943,11 @@ html.msg-real .msg.msg--tone:not(.msg--light) { background: linear-gradient(160d
 /* ==========================================================================
    ШАПКА НИГДЕ НЕ ЛОЖИТСЯ НА КОНТЕНТ (Эли, 02.12, проверено на 3840 / 2560 / 1920 / 1440 / 390):
    после первого экрана шапка всегда компактная (72 px) и на подложке — над светлыми блоками светлое стекло (как было),
-   над тёмными блоками и фото — тёмное стекло тоном блока, текст белый
+   над тёмными блоками и фото — то же стекло, что у пилюль (rgba(107,91,81,.2)), текст белый
    ========================================================================== */
 .v3.header-on-dark .site-header { color: #fff; height: 72px; --header-y: 36px; }
 .v3.header-on-dark .site-header::before {
-  opacity: 1; background: rgba(13, 13, 12, .58); border-bottom-color: rgba(255, 255, 255, .08);
+  opacity: 1; background: var(--glass-tint, rgba(107, 91, 81, .2)); border-bottom-color: rgba(255, 255, 255, .08); /* то же стекло, что у пилюль: новых тонов нет */
   -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
 }
 .v3.header-on-dark .callback { background-color: transparent; }

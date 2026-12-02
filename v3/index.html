@@ -71,9 +71,9 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=17">
+  <link rel="stylesheet" href="v3/css/v3.css?v=19">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
-  <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m)})(document.documentElement)</script>
+  <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('gs-pre');setTimeout(function(){d.classList.remove('gs-pre')},2500)})(document.documentElement)</script>
   <!-- старый Safari: без clamp()/svh — стили переписываются на понятные ему (современным браузерам скрипт не нужен, выходит сразу) -->
   <script src="v3/js/legacy.js?v=1"></script>
@@ -369,12 +369,12 @@
       </div>
       <ul class="ivb-list">
         <li class="ivb-item" style="--dl:60ms">
-          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/kindergarten.webp?v=3" srcset="assets/img/blocks/kindergarten-1000.webp?v=1 1000w, assets/img/blocks/kindergarten.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Детский сад во дворе: деревянный фасад, дети на беговеле и самокате" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="chip-glass chip-line t-cap" data-a="pop">во дворе</span><span class="chip-glass chip-line t-cap ivb-more">работает до&nbsp;21:00</span></div>
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/kindergarten.webp?v=3" srcset="assets/img/blocks/kindergarten-1000.webp?v=1 1000w, assets/img/blocks/kindergarten.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Детский сад во дворе: деревянный фасад, дети на беговеле и самокате" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="ivb-chips"><span class="chip-glass chip-line t-cap" data-a="pop">во дворе</span><span class="chip-glass t-cap ivb-more">работает до&nbsp;21:00</span></span></div>
           <h3 class="t-h4" data-lines>Садик во дворе</h3>
           <p class="t-s" data-a="fade">Встроенный садик на&nbsp;120 мест в&nbsp;первом корпусе. Не&nbsp;выходя за&nbsp;территорию.</p>
         </li>
         <li class="ivb-item" style="--dl:140ms">
-          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/school.webp?v=3" srcset="assets/img/blocks/school-1000.webp?v=1 1000w, assets/img/blocks/school.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Здание школы с деревянным фасадом" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="chip-glass chip-line t-cap" data-a="pop">5 минут пешком</span><span class="chip-glass chip-line t-cap ivb-more">есть продлёнка</span></div>
+          <div class="ivb-photo" data-a="curtain"><img src="assets/img/blocks/school.webp?v=3" srcset="assets/img/blocks/school-1000.webp?v=1 1000w, assets/img/blocks/school.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Здание школы с деревянным фасадом" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="ivb-chips"><span class="chip-glass chip-line t-cap" data-a="pop">5 минут пешком</span><span class="chip-glass t-cap ivb-more">есть продлёнка</span></span></div>
           <h3 class="t-h4" data-lines>Школа</h3>
           <p class="t-s" data-a="fade">Ребёнок доходит сам. Без&nbsp;машины, без&nbsp;переходов через&nbsp;шоссе.</p>
         </li>
@@ -386,7 +386,7 @@
         <li class="ivb-item" style="--dl:300ms">
           <!-- Слайдшоу: каждый кадр стоит 4 с, смена — бесшовное растворение, камера всё время медленно едет (без окон и рамок).
                Кадр может быть <img> или <video class="ivb-shot" muted playsinline preload="none" src="…mp4"> — видео играет свою длину, потом следующий -->
-          <div class="ivb-photo ivb-show" data-a="curtain" data-show="4000"><img class="ivb-shot" src="assets/img/blocks/kids-center.webp?v=3" srcset="assets/img/blocks/kids-center-1000.webp?v=1 1000w, assets/img/blocks/kids-center.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Класс детского центра: стол для рисования и мольберты" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="chip-glass chip-line t-cap" data-a="pop">7 минут пешком</span><span class="chip-glass chip-line t-cap ivb-more">14 направлений</span></div>
+          <div class="ivb-photo ivb-show" data-a="curtain" data-show="4000"><img class="ivb-shot" src="assets/img/blocks/kids-center.webp?v=3" srcset="assets/img/blocks/kids-center-1000.webp?v=1 1000w, assets/img/blocks/kids-center.webp?v=3 1536w" sizes="(min-width: 1024px) 24vw, 72vw" width="1536" height="2048" alt="Класс детского центра: стол для рисования и мольберты" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="ivb-chips"><span class="chip-glass chip-line t-cap" data-a="pop">7 минут пешком</span><span class="chip-glass t-cap ivb-more">14 направлений</span></span></div>
           <h3 class="t-h4" data-lines>Детский центр</h3>
           <p class="t-s" data-a="fade">Кружки, рисование и&nbsp;подготовка к&nbsp;школе — рядом с&nbsp;домом.</p>
         </li>
@@ -1014,13 +1014,13 @@
   <script src="v3/planirovki/draw.js?v=17" defer></script>
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
-  <script src="v3/js/blocks.js?v=26" defer></script>
+  <script src="v3/js/blocks.js?v=27" defer></script>
   <script src="v3/js/ui.js?v=8" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger + Flip (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
-  <script src="v3/js/score.js?v=9" defer></script>
+  <script src="v3/js/score.js?v=12" defer></script>
 </body>
 </html>

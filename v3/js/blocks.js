@@ -193,7 +193,9 @@
   var bgSecs = [].slice.call(document.querySelectorAll('[data-bg]')).map(function (el) { return { el: el, c: hex(el.dataset.bg) }; });
   var secMap = document.querySelector('.map'), secPark = document.querySelector('.park'), secPool = document.querySelector('.pool');
   var infraHero = document.querySelector('.infra__hero');
+  // карта внутри закреплённой сцены квартала: эффект «окно раскрывается» из v2 не нужен — карта сразу во весь кадр
   var mapView = document.querySelector('.map__viewport');
+  if (mapView && mapView.closest('.hs')) mapView = null;
   var vh = innerHeight;
 
   // прилипающие блоки: прилипают, когда их низ доходит до низа экрана

@@ -656,7 +656,7 @@ html.msg-real [data-light] .msg__text { color: rgba(17, 17, 17, .86); }
 
 /* ==========================================================================
    Сцена-пролёт (карта → парк → бассейн → спортзал → коворкинг): кадры лежат стопкой,
-   экран закреплён, кадры сменяются на месте «пролётом» камеры (без окон и смены формы). Логика — score.js hscroll()
+   экран закреплён, скролл — перемотка: следующий кадр открывается мягкой маской снизу, сцена доводится до кадра. Логика — score.js hscroll()
    ========================================================================== */
 .hs--fly .hs__track { position: absolute; inset: 0; z-index: 2; display: block; width: auto; height: auto; transform: none !important; will-change: auto; pointer-events: none; }
 .hs--fly .hs__slide { pointer-events: none; }
@@ -669,13 +669,11 @@ html.msg-real [data-light] .msg__text { color: rgba(17, 17, 17, .86); }
 .hs--fly .hs__count { z-index: 20; }
 .hs--fly .hs__panel { z-index: 30; }
 .hs--fly .map-card { z-index: 25; }
-/* «тоннель»: тонкие лучи скорости от центра + мягкая засветка — видны только на разгоне */
-.hs__rush { position: absolute; inset: -10%; z-index: 15; pointer-events: none; opacity: 0; visibility: hidden;
-  background:
-    radial-gradient(closest-side, rgba(255, 250, 240, .38), rgba(255, 250, 240, 0) 70%),
-    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0) 0deg 3.1deg, rgba(255, 255, 255, .16) 3.4deg, rgba(255, 255, 255, 0) 3.8deg 7.3deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 22%, #000 78%); mask: radial-gradient(closest-side, transparent 22%, #000 78%);
-  mix-blend-mode: screen; }
+/* следующий кадр открывается мягкой маской снизу вверх (--m 0→1 ведёт скролл), как в v2 — без окон и рамок */
+.hs--fly .hs__slide {
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--m, 1) * 130% - 30%), transparent calc(var(--m, 1) * 130%));
+  mask-image: linear-gradient(to top, #000 calc(var(--m, 1) * 130% - 30%), transparent calc(var(--m, 1) * 130%));
+}
 .hs--fly .hs__word { will-change: transform; }
 
 /* Слайдшоу в карточке «Детский центр»: кадры стопкой, смена — пролёт сквозь кадр (как в сцене квартала) */
@@ -754,3 +752,27 @@ html.msg-real [data-light] .msg__text { color: rgba(17, 17, 17, .86); }
   .hs--fly .hs__count { top: calc(84px + var(--safe-t, 0px)); }
   .hs__chip--b { top: 50%; right: 20px; }
 }
+
+/* «Детям есть чем заняться»: основная плашка и доп — в одну строку. Основная — обводка, доп — тёмное стекло с белым текстом,
+   выезжает справа от основной при наведении */
+.ivb-photo .ivb-chips { position: absolute; z-index: 10; top: 12px; left: 12px; right: 12px; display: flex; gap: 6px; pointer-events: none; }
+@media (min-width: 1024px) { .ivb-photo .ivb-chips { top: calc(12 * var(--d)); left: calc(12 * var(--d)); right: calc(12 * var(--d)); } }
+.ivb-photo .ivb-chips .chip-glass { position: static; }
+.ivb-photo .ivb-chips .ivb-more {
+  border-color: transparent; background: rgba(17, 17, 17, .7); color: #fff;
+  -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
+  opacity: 0; translate: -10px 0; filter: blur(4px);
+}
+@media (hover: hover) { .ivb-item:hover .ivb-chips .ivb-more { opacity: 1; translate: 0 0; filter: blur(0); } }
+@media (hover: none) { .ivb-photo .ivb-chips .ivb-more { opacity: 1; translate: 0 0; filter: none; } }
+
+/* вариант выхода B (?exit=plane): первый экран короче и лежит над манифестом — уезжает вверх целиком, под ним уже гостиная */
+@media (min-width: 1024px) {
+  html.exit-plane .hero { height: 130svh; z-index: 3; }
+  html.exit-plane .v3 .mf, html.exit-plane.v3 .mf { margin-top: -100svh; z-index: 1; }
+}
+
+/* «Платите как удобно»: мелкие подписи в билетах были 11 px на ноутбуке — теперь не меньше 13 px, описание — не меньше 14 px */
+.by-key__l, .by-key__n { font-size: max(13px, calc(14 * var(--u))); }
+.by-num { font-size: max(12px, var(--fs-chip)); }
+.by-desc { font-size: max(14px, var(--fs-s)); }

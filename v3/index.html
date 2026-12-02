@@ -71,7 +71,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=52">
+  <link rel="stylesheet" href="v3/css/v3.css?v=55">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -486,11 +486,11 @@
 
     <!-- ===================== Блоки 4–8: закреплённая сцена =====================
          Сцена прилипает к экрану, колесо не двигает страницу, а переключает кадры:
-         карта → парк → бассейн → спортзал → коворкинг. Логика — js/reel.js. -->
+         карта → парк → бассейн → спортзал → коворкинг. Логика — js/score.js (hscroll). -->
     <!-- Этап 04b–05 · Карта и «Обычный вторник» — одна закреплённая сцена-пролёт: карта → парк → бассейн → спортзал → коворкинг.
          Переход — камера пролетает сквозь кадр в следующее помещение (под будущий видеоряд: ролик заканчивается движением вперёд, следующий начинается с приближения).
          Клик по слайду — снизу выезжает панель: подробнее · отзывы жителей; видео и 3D-прогулка — когда будут ролики (Ряд Б) -->
-    <section class="hs hs--fly" id="kvartal" data-bg="#0d0d0c" aria-label="Обычный вторник в квартале">
+    <section class="hs hs--fly" id="kvartal" data-bg="#0d0d0c" data-bleed aria-label="Обычный вторник в квартале">
       <div class="hs__pin">
         <!-- кадр 0 · карта квартала: закреплена, точки кликаются; со скроллом камера «ныряет» в лес — к парку -->
         <section class="map map--v3 hs__map" id="map" data-bg="#151514" aria-labelledby="map-title" data-map>
@@ -500,7 +500,7 @@
 
         <div class="map__viewport" data-map-viewport>
           <div class="map__canvas" data-map-canvas>
-            <img class="map__img" src="assets/img/blocks/map-aerial.webp?v=1" width="2048" height="1152" alt="Квартал с высоты: три корпуса среди леса, двор с детской площадкой, садик, школа и поликлиника" loading="lazy" decoding="async">
+            <img class="map__img" src="assets/img/blocks/map-aerial.webp?v=1" srcset="assets/img/blocks/map-aerial-1280.webp 1280w, assets/img/blocks/map-aerial-1600.webp 1600w, assets/img/blocks/map-aerial.webp?v=1 2048w" sizes="max(100vw, 178vh)" width="2048" height="1152" alt="Квартал с высоты: три корпуса среди леса, двор с детской площадкой, садик, школа и поликлиника" loading="lazy" decoding="async">
             <!-- точки: координаты в % от картинки; порядок = порядок листания стрелками -->
             <button class="map__pin" type="button" style="--x:44.7%;--y:78.5%" data-i="0" aria-label="Детский сад"></button>
             <button class="map__pin" type="button" style="--x:55.3%;--y:67.5%" data-i="1" aria-label="Детская площадка"></button>
@@ -540,7 +540,7 @@
         <p class="hs__count" aria-live="polite"><b data-hs-cur>01</b> / 04 · <span data-hs-name>Парк</span></p>
         <div class="hs__track">
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="park" data-slide="Парк" data-i="0">
-          <figure class="hs__media"><img src="assets/img/v3/park.webp" srcset="assets/img/v3/park-1280.webp 1280w, assets/img/v3/park.webp 2048w" sizes="100vw" alt="Вечерний Лосиный остров: дорожка вдоль реки, девушка читает на траве" decoding="async"></figure>
+          <figure class="hs__media"><img src="assets/img/v3/park.webp" srcset="assets/img/v3/park-1280.webp 1280w, assets/img/v3/park.webp 2048w" sizes="100vw" alt="Вечерний Лосиный остров: дорожка вдоль реки, девушка читает на траве" loading="lazy" decoding="async"></figure>
           <div class="hs__text">
             <h2 class="hs__title t-h2" id="park-title"><span class="hs__ln">Лосиный остров</span><span class="hs__ln">начинается за&nbsp;двором</span></h2>
             <ul class="hs__stats">
@@ -552,7 +552,7 @@
           <p class="hs__word" aria-hidden="true">Парк</p>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-i="1">
-          <figure class="hs__media"><img src="assets/img/v3/pool.webp" srcset="assets/img/v3/pool-1280.webp 1280w, assets/img/v3/pool.webp 2048w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" decoding="async"></figure>
+          <figure class="hs__media"><img src="assets/img/v3/pool.webp" srcset="assets/img/v3/pool-1280.webp 1280w, assets/img/v3/pool.webp 2048w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" loading="lazy" decoding="async"></figure>
           <div class="hs__text">
             <h2 class="hs__title t-h2"><span class="hs__ln">Бассейн 25&nbsp;метров</span><span class="hs__ln">на&nbsp;30&nbsp;этаже</span></h2>
             <ul class="hs__stats">
@@ -564,7 +564,7 @@
           <p class="hs__word" aria-hidden="true">Бассейн</p>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
-          <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" decoding="async"></figure>
+          <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" loading="lazy" decoding="async"></figure>
           <div class="hs__text">
             <h2 class="hs__title t-h2"><span class="hs__ln">Спортзал</span><span class="hs__ln">с&nbsp;видом на&nbsp;квартал</span></h2>
             <ul class="hs__stats">
@@ -575,7 +575,7 @@
           <p class="hs__word" aria-hidden="true">Спортзал</p>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="cowork" data-slide="Коворкинг" data-i="3">
-          <figure class="hs__media"><img src="assets/img/v3/cowork.webp" srcset="assets/img/v3/cowork-1280.webp 1280w, assets/img/v3/cowork.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" decoding="async"></figure>
+          <figure class="hs__media"><img src="assets/img/v3/cowork.webp" srcset="assets/img/v3/cowork-1280.webp 1280w, assets/img/v3/cowork.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" loading="lazy" decoding="async"></figure>
           <div class="hs__text">
             <h2 class="hs__title t-h2"><span class="hs__ln">Коворкинг</span><span class="hs__ln">в&nbsp;своём доме</span></h2>
             <ul class="hs__stats">
@@ -1105,13 +1105,12 @@
   <script src="v3/planirovki/draw.js?v=17" defer></script>
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
-  <script src="v3/js/blocks.js?v=30" defer></script>
+  <script src="v3/js/blocks.js?v=32" defer></script>
   <script src="v3/js/ui.js?v=8" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
-  <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger + Flip (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
+  <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
-  <script src="v3/js/score.js?v=19" defer></script>
+  <script src="v3/js/score.js?v=23" defer></script>
 </body>
 </html>

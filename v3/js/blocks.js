@@ -1,4 +1,39 @@
 /* ==========================================================================
+   Геометрия блоков без замеров на скролле: верх/низ секций в координатах документа
+   замеряются, только когда меняется раскладка (ResizeObserver, load, resize, ScrollTrigger.refresh).
+   На скролле позиция = кэш − scrollY: ни одного принудительного пересчёта раскладки за кадр.
+   Элементы внутри закреплённой сцены считаются от её распорки (.pin-spacer), липкие кадры — от своей секции.
+   ========================================================================== */
+(function () {
+  var list = [], q = 0;
+  function docTop(el) {
+    var sp = el.closest('.pin-spacer');
+    if (sp) { var pin = sp.firstElementChild; return sp.getBoundingClientRect().top + scrollY + (pin ? el.getBoundingClientRect().top - pin.getBoundingClientRect().top : 0); }
+    return el.getBoundingClientRect().top + scrollY;
+  }
+  function measure() {
+    q = 0;
+    G.y = scrollY;
+    list.forEach(function (el) { el._gt = docTop(el); el._gb = el._gt + el.offsetHeight; });
+    G.v++;
+  }
+  function later() { if (!q) q = requestAnimationFrame(measure); }
+  var G = window.VesnaGeo = {
+    v: 0,
+    add: function (els) { [].concat(els).forEach(function (el) { if (el && list.indexOf(el) < 0) list.push(el); }); later(); },
+    y: scrollY,
+    top: function (el) { return el._gt == null ? el.getBoundingClientRect().top : el._gt - G.y; },
+    bottom: function (el) { return el._gb == null ? el.getBoundingClientRect().bottom : el._gb - G.y; },
+    measure: measure, later: later
+  };
+  // scrollY читаем в событии скролла (раскладка в этот момент чистая), а не в кадре после записей GSAP — там чтение scrollY пересчитывает раскладку
+  addEventListener('scroll', function () { G.y = scrollY; }, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(later).observe(document.body);
+  addEventListener('load', later);
+  addEventListener('resize', later);
+})();
+
+/* ==========================================================================
    Блоки 3–6: появления, печать текста, счётчики, интерактивная карта
    ========================================================================== */
 (function () {
@@ -214,13 +249,15 @@
   }
 
   var heroSec = document.querySelector('.hero'), heroStage = document.querySelector('.hero__stage');
+  window.VesnaGeo.add([heroSec].concat(bgSecs.map(function (s) { return s.el; })));
   var ticking = false;
   // сначала все замеры, потом все записи — иначе браузер пересчитывает раскладку несколько раз за кадр
   var lastBg = '', lastW = '', lastGone = null;
   function tick() {
     ticking = false;
-    var heroBottom = heroSec ? heroSec.getBoundingClientRect().bottom : 1;
-    var tops = bgSecs.map(function (s) { return s.el.getBoundingClientRect().top; });
+    var Geo = window.VesnaGeo;
+    var heroBottom = heroSec ? Geo.bottom(heroSec) : 1;
+    var tops = bgSecs.map(function (s) { return Geo.top(s.el); });
     var mapEnter = secMap && mapView ? enterOf(secMap) : 0;
 
     var gone = heroBottom < -40;
@@ -531,17 +568,19 @@
       if (im.decode) im.decode().catch(function () {});
     });
   };
-  if (document.readyState === 'complete') setTimeout(preload, 300);
-  else window.addEventListener('load', function () { setTimeout(preload, 300); });
-  setTimeout(preload, 2500);   // страховка: событие load может ждать кадры ролика
+  // только после загрузки первого экрана и в свободное время — не отнимаем канал у фото первого экрана
+  var idleRun = function () { (window.requestIdleCallback || setTimeout)(preload, { timeout: 1500 }); };
+  if (document.readyState === 'complete') idleRun(); else window.addEventListener('load', idleRun);
   var imgs = photos.map(function (ph) { return ph.querySelector('img'); });
+  window.VesnaGeo.add(photos);
+  addEventListener('load', function () { setTimeout(tick, 50); });
   var ticking = false;
   function tick() {
     ticking = false;
     var vh = innerHeight;
-    var rects = photos.map(function (ph) { return ph.getBoundingClientRect(); });
+    var Geo = window.VesnaGeo;
     photos.forEach(function (ph, i) {
-      var r = rects[i];
+      var r = { top: Geo.top(ph), bottom: Geo.bottom(ph) }; r.height = r.bottom - r.top;
       if (r.bottom < -100 || r.top > vh + 100) return;
       // -1 … 1: кадр внизу экрана → вверху; соседние кадры плывут с разной скоростью
       var p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);

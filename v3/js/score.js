@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Весна · версия 3 — партитура анимации (GSAP 3 + ScrollTrigger + Flip).
+   Весна · версия 3 — партитура анимации (GSAP 3 + ScrollTrigger).
    Тайминги, кривые и амплитуды — из подписей под кадрами Figma «4 · На верстку».
 
    Инструменты оркестра (одни на весь сайт):
@@ -18,7 +18,6 @@
   function release() { root.classList.remove('gs-pre'); }
   if (reduce || !window.gsap || !window.ScrollTrigger) { release(); return; }
   gsap.registerPlugin(ScrollTrigger);
-  if (window.Flip) gsap.registerPlugin(Flip);
 
   var EASE = { text: 'expo.out', photo: 'quart.out', num: 'power2.out', idle: 'sine.inOut', accent: 'back.out(1.2)' };
   function $(s, c) { return (c || document).querySelector(s); }
@@ -69,9 +68,12 @@
     el.textContent = fmt(from);
     tl.to(st, { v: to, duration: o.d || 1.4, ease: EASE.num, onUpdate: function () { el.textContent = fmt(st.v); } }, at);
   }
+  // медленное «дыхание» кадра — только пока кадр на экране: вне экрана бесконечная анимация не тратит кадры
   function idle(el) {
-    if (!el) return;
-    gsap.to(el, { scale: 1.03, duration: 8, ease: EASE.idle, yoyo: true, repeat: -1 });
+    var els = [].concat(el).filter(Boolean); if (!els.length) return;
+    var tw = gsap.to(els, { scale: 1.03, duration: 8, ease: EASE.idle, yoyo: true, repeat: -1, paused: true });
+    if (!('IntersectionObserver' in window)) { tw.play(); return; }
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) tw.play(); else tw.pause(); }).observe(els[0]);
   }
   // запуск партитуры, когда блок вошёл в кадр
   function onEnter(sec, tl, start) {
@@ -93,10 +95,12 @@
     var PLANE = root.classList.contains('exit-plane');    // ?exit=plane — кадр целиком уезжает вверх одной плоскостью
     // резкая башня — копия кадра: каждый кадр берёт ровно те же transform и прозрачность, что у фона, — разъехаться не может
     if (fMedia && fPhoto) gsap.ticker.add(function () {
-      fMedia.style.transform = media.style.transform;
-      fPhoto.style.transform = photo.style.transform;
-      fPhoto.style.opacity = photo.style.opacity;
-      fPhoto.style.visibility = photo.style.visibility;
+      if (root.classList.contains('hero-gone')) return;   // первый экран ушёл — копировать нечего
+      var a = media.style.transform, b = photo.style.transform, o = photo.style.opacity, v = photo.style.visibility;
+      if (fMedia.style.transform !== a) fMedia.style.transform = a;
+      if (fPhoto.style.transform !== b) fPhoto.style.transform = b;
+      if (fPhoto.style.opacity !== o) fPhoto.style.opacity = o;
+      if (fPhoto.style.visibility !== v) fPhoto.style.visibility = v;
     });
     var headerParts = $$('.site-header .menu-btn, .site-header .logo, .site-header .contacts, .site-header .callback, .hero .location');
     var title = $('.hero__title-i', sec), terms = $('.hero__terms', sec);
@@ -118,8 +122,7 @@
     msgs.forEach(function (m, i) {
       tl.from(m, { autoAlpha: 0, y: -20, scale: 0.96, duration: 0.45, ease: 'back.out(1.1)' }, 1.9 + i * 0.9);
     });
-    // 1600 мс — слой 6: фото начинает жить (позже здесь стартует видео-залёт)
-    tl.call(function () { idle(photos); }, null, 1.7);
+    // «дыхание» фото на первом экране убрано: три полноэкранных слоя (фото, размытая копия, башня) перерисовывались каждый кадр — первый экран шёл рывками
     release();
 
     // 05 · скролл: камера наезжает к стеклу бассейна (scrub), заголовок уходит с параллаксом 0.6, без затемнения
@@ -265,14 +268,17 @@
   function quarterMap() {
     var sec = $('#map'); if (!sec) return;
     var tl = gsap.timeline({ paused: true });
-    var c = desktop() ? { xPercent: -50, yPercent: -50 } : {};   // на ПК холст отцентрован translate(-50%,-50%)
-    tl.fromTo($('.map__canvas', sec), Object.assign({ autoAlpha: 0, scale: 1.04 }, c),
-      Object.assign({ autoAlpha: 1, scale: 1, duration: 1.2, ease: EASE.photo }, c), 0);
+    var c = desktop() ? { xPercent: -50, yPercent: -50, x: 0, y: 0 } : { x: 0, y: 0 };   // на ПК холст отцентрован translate(-50%,-50%); x/y = 0 — иначе GSAP добавлял сдвиг из CSS второй раз и карта уезжала на полширины
+    var scene = $('#kvartal') || sec;
+    // карта видна сразу, как только край блока вошёл в экран (без чёрного кадра до проявления), и садится вместе со скроллом:
+    // к моменту, когда блок встал во весь экран, — ровно на месте
+    gsap.fromTo($('.map__canvas', sec), Object.assign({ scale: 1.08 }, c), Object.assign({ scale: 1, ease: 'none', immediateRender: true,
+      scrollTrigger: { trigger: scene, start: 'top bottom', end: 'top top', scrub: 0.6 } }, c));
     tl.fromTo($$('.map__pin', sec), { autoAlpha: 0, y: -12, scale: 0.6 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: EASE.accent, stagger: 0.08, clearProps: 'transform' }, 0.8);
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: EASE.accent, stagger: 0.07, clearProps: 'transform' }, 0.15);
     var h = $('.map__head h2', sec);
-    fog(tl, $$('.ln__i', h).length ? $$('.ln__i', h) : h, 0.9, { step: 0.15 });
-    onEnter(sec, tl, 'top 60%');
+    fog(tl, $$('.ln__i', h).length ? $$('.ln__i', h) : h, 0, { step: 0.15 });
+    onEnter(scene, tl, 'top 35%');
 
     // телефон и планшет: быстрые кнопки мест открывают точку; подсказка гаснет после первого касания
     var pins = $$('.map__pin', sec), places = $$('.map__place', sec), vp = $('.map__viewport', sec);
@@ -317,6 +323,7 @@
     // Вперёд — следующий кадр открывается мягкой маской снизу, назад — отматывается. Первые 18% отрезка кадр стоит
     // (карту можно кликать), после жеста сцена доводится до ближайшего кадра. Скролл сглажен — без рывков колеса.
     var HOLD = 0.18;
+    var MH = map ? 0.8 : 0;          // карта стоит дольше остальных кадров: её разглядывают и нажимают точки
     function parts(s) {
       if (s === map) return { out: [mHead].concat($$('.map__pin, .map__hint, .map__places', map)).filter(Boolean) };
       return {
@@ -332,13 +339,13 @@
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: sec, pin: pin, start: 'top top', scrub: 0.9, anticipatePin: 1, invalidateOnRefresh: true,
-        end: function () { return '+=' + innerHeight * (n * 1.1 + 0.4); }
+        end: function () { return '+=' + innerHeight * ((n + MH) * 1.1 + 0.4); }
       },
       onUpdate: tick
     });
     tl.addLabel('map', 0);
     slides.forEach(function (sl, k) {
-      var at = k, prev = k ? slides[k - 1] : map, p = parts(sl), q = prev ? parts(prev) : null;
+      var at = k + MH, prev = k ? slides[k - 1] : map, p = parts(sl), q = prev ? parts(prev) : null;
       // уходит текущий: текст гаснет на месте, кадр чуть приближается
       if (q) tl.to(q.out, { autoAlpha: 0, duration: 0.25, ease: 'power1.in' }, at + HOLD);
       if (q && q.media) tl.to(q.media, { scale: 1.06, duration: 0.8, ease: 'power1.in' }, at + HOLD);
@@ -356,18 +363,30 @@
     var marks = Object.keys(tl.labels).map(function (k) { return tl.labels[k]; }).sort(function (a, b) { return a - b; });
     var settled = 0, snapT = 0, snapping = false;
     function posOf(t) { var st = tl.scrollTrigger; return st.start + (st.end - st.start) * t / tl.duration(); }
+    var lastY = scrollY, dir = 1;
     function snapNow() {
-      var st = tl.scrollTrigger; if (!st.isActive) { settled = st.progress >= 1 ? marks[marks.length - 1] : 0; return; }
+      var st = tl.scrollTrigger;
+      if (!st.isActive) {
+        settled = st.progress >= 1 ? marks[marks.length - 1] : 0;
+        // подъезд к сцене сверху: верх блока в верхней половине экрана — доводим, чтобы карта встала ровно во весь экран
+        var gap = st.start - scrollY;
+        if (dir > 0 && gap > 2 && gap < innerHeight * 0.5) { snapping = true; window.scrollTo({ top: st.start, behavior: 'smooth' }); }
+        return;
+      }
       var t = st.progress * tl.duration(), target = settled;
-      if (Math.abs(t - settled) > 0.03) {
-        if (t > settled) target = marks.filter(function (m) { return m >= t - 0.03; })[0];
-        else target = marks.filter(function (m) { return m <= t + 0.03; }).pop();
+      // сопротивление: короткий жест возвращает на текущий кадр, следующий открывается, только если пройдено ≥ 28% пути к нему
+      var nx = marks.filter(function (m) { return m > settled + 0.001; })[0], pv = marks.filter(function (m) { return m < settled - 0.001; }).pop();
+      if (t > settled + 0.03 && nx != null) {
+        target = (t - settled) / (nx - settled) >= 0.28 ? marks.filter(function (m) { return m >= t - 0.03; })[0] : settled;
+      } else if (t < settled - 0.03 && pv != null) {
+        target = (settled - t) / (settled - pv) >= 0.28 ? marks.filter(function (m) { return m <= t + 0.03; }).pop() : settled;
       }
       if (target == null) return;
       settled = target;
       if (Math.abs(posOf(target) - scrollY) > 2) { snapping = true; window.scrollTo({ top: posOf(target), behavior: 'smooth' }); }
     }
     addEventListener('scroll', function () {
+      var y = scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; }
       clearTimeout(snapT);
       snapT = setTimeout(function () { if (snapping) { snapping = false; return; } snapNow(); }, 140);
     }, { passive: true });
@@ -382,7 +401,7 @@
     var last = -2;
     function tick() {
       var t = tl.time(), idx = -1;
-      for (var k = 0; k < n; k++) if (t >= k + 0.6) idx = k;
+      for (var k = 0; k < n; k++) if (t >= k + MH + 0.6) idx = k;
       if (idx !== last) {
         last = idx;
         gsap.to(counter, { autoAlpha: idx < 0 ? 0 : 1, duration: 0.3, overwrite: true });
@@ -391,11 +410,11 @@
         if (map) map.classList.toggle('is-on', idx < 0);
       }
       for (var j = 0; j < n; j++) {
-        if (t >= j + 0.9 && !lives[j].played) { lives[j].played = true; lives[j].play(0); }
-        if (t < j + 0.3 && lives[j].played) lives[j].played = false;
+        if (t >= j + MH + 0.9 && !lives[j].played) { lives[j].played = true; lives[j].play(0); }
+        if (t < j + MH + 0.3 && lives[j].played) lives[j].played = false;
       }
       if (openSlide && Math.abs(t - tl.labels['s' + (+openSlide.dataset.i)]) > 0.15) close();
-      if (map && t > HOLD && map.classList.contains('has-open')) { var x = $('[data-mc-close]', map); if (x) x.click(); }
+      if (map && t > MH + HOLD && map.classList.contains('has-open')) { var x = $('[data-mc-close]', map); if (x) x.click(); }
     }
     if (map) map.classList.add('is-on');
     hsApi = { st: tl.scrollTrigger, n: n + (map ? 1 : 0), tl: tl };
@@ -613,15 +632,22 @@
     // первый экран и манифест — одна сцена: шапка тёмная и не меняет цвет, пока не кончится манифест
     var mf = $('#manifest');
     var light = $$('[data-light]').filter(function (el) { return el !== mf; });
-    var raf = 0;
+    var raf = 0, G = window.VesnaGeo, hero = $('.hero'), hh = 0;
+    // позиции блоков — из кэша (замер только при смене раскладки), высота шапки — из ResizeObserver
+    var bleeds = $$('[data-bleed]');   // бесшовные кадры во весь экран (лес, небо до верхнего края) — шапка без плашки
+    G.add(light.concat([mf, hero], bleeds).filter(Boolean));
+    var hdrRO = 'ResizeObserver' in window ? new ResizeObserver(function (e) { hh = e[0].target.offsetHeight; }) : null;
+    if (hdrRO) hdrRO.observe(header);
+    function box(el) { return { top: G.top(el), bottom: G.bottom(el) }; }
     function upd() {
       raf = 0;
-      var line = header.getBoundingClientRect().height * 0.6;
-      var on = light.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
-      // манифест уезжает вверх (липкий кадр отпустило) — дальше шапка компактная на светлом стекле, а не поверх заголовка
-      var st = mf && mf.querySelector('.mf__stage');
-      if (!on && st) { var sr = st.getBoundingClientRect(); if (sr.top < -2 && sr.bottom > line) on = true; }
-      var hero = $('.hero'), m = mf ? mf.getBoundingClientRect() : null;
+      var line = (hh || header.offsetHeight) * 0.6;
+      var on = light.some(function (el) { var r = box(el); return r.top <= line && r.bottom > line; });
+      var m = mf ? box(mf) : null;
+      if (m) m.height = m.bottom - m.top;
+      // манифест уезжает вверх (липкий кадр отпустило) — дальше шапка компактная на светлом стекле, а не поверх заголовка.
+      // Липкий кадр высотой в экран отпускает, когда низ секции поднимается выше низа экрана
+      if (!on && m && m.bottom < innerHeight - 2 && m.bottom > line) on = true;
       // ПК, сцена манифеста: гостиная во весь экран — шапка компактная на стекле (тёмная шапка на тёмном кадре не видна);
       // кадр манифеста — компактная светлая (высокая шапка налезала на окно с фото). Пороги — по таймлайну manifest()
       var living = false;
@@ -631,15 +657,17 @@
       }
       root.classList.toggle('header-on-light', on);
       if (on) {   // подложка светлой шапки — цвет блока под ней
-        var under = light.concat(mf ? [mf] : []).filter(function (el) { var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; })[0];
+        var under = light.concat(mf ? [mf] : []).filter(function (el) { var r = box(el); return r.top <= line && r.bottom > line; })[0];
         root.style.setProperty('--hdr-bg', (under && under.getAttribute('data-bg')) || '#ffffff');
       }
-      var inScene = (!!hero && hero.getBoundingClientRect().bottom > line) || (!!m && m.top <= line && m.bottom > line);
+      var inScene = (!!hero && G.bottom(hero) > line) || (!!m && m.top <= line && m.bottom > line);
       root.classList.toggle('on-hero', !on && inScene && !living);
       // за пределами первого экрана над тёмными блоками — та же компактная шапка, но на тёмном стекле: ни логотип, ни телефон не ложатся на текст
       root.classList.toggle('header-on-dark', !on && (!inScene || living));
+      root.classList.toggle('header-bleed', !on && bleeds.some(function (el) { var r = box(el); return r.top <= line && r.bottom > line; }));
     }
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    ScrollTrigger.addEventListener('refresh', function () { G.measure(); upd(); });
     upd();
   }
 

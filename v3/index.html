@@ -72,7 +72,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=62">
+  <link rel="stylesheet" href="v3/css/v3.css?v=63">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -548,42 +548,23 @@
               <li><b class="t-h3"><span data-n="3000">3&nbsp;000</span> га</b><span class="t-cap">леса в&nbsp;черте Москвы</span></li>
             </ul>
             </div>
-          <div class="hs__chips"><span class="glass hs__chip hs__chip--a">Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip hs__chip--b">Зимой лыжи и&nbsp;каток</span></div>
+          <div class="hs__chips"><span class="glass hs__chip hs__chip--a"><i class="hs__dot" aria-hidden="true"></i>Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip hs__chip--b"><i class="hs__dot" aria-hidden="true"></i>Зимой лыжи и&nbsp;каток</span></div>
           <p class="hs__word" aria-hidden="true">Парк</p>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-i="1">
           <figure class="hs__media"><img src="assets/img/v3/pool.webp" srcset="assets/img/v3/pool-1280.webp 1280w, assets/img/v3/pool.webp 2048w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" loading="lazy" decoding="async"></figure>
-          <div class="hs__text">
-            <h2 class="hs__title t-h2"><span class="hs__ln">Бассейн 25&nbsp;метров</span><span class="hs__ln">на&nbsp;30&nbsp;этаже</span></h2>
-            <ul class="hs__stats">
-              <li><b class="t-h3"><span data-n="25">25</span> м</b><span class="t-cap">дорожка</span></li>
-              <li><b class="t-h3"><span data-n="30">30</span> этаж</b><span class="t-cap">вид на&nbsp;лес</span></li>
-            </ul>
-          </div>
-          <div class="msg hs__msg hs__msg--pool"><span class="msg__ava"><img src="assets/img/v2/ava/a9.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Марина, корпус 3</b><span class="msg__time">сейчас</span></span><span class="msg__text">А&nbsp;детская чаша точно отдельная? Мне это важнее вида 😅</span></span></div>
-          <p class="hs__word" aria-hidden="true">Бассейн</p>
+          <div class="hs__chips"><p class="hs__note">2&nbsp;бассейна&nbsp;— взрослый и&nbsp;детский</p><span class="glass hs__chip hs__chip--pool">25&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Пн&nbsp;· йога у&nbsp;воды</span></div>
+          <h2 class="hs__word hs__word--fit">Бассейн</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
           <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" loading="lazy" decoding="async"></figure>
-          <div class="hs__text">
-            <h2 class="hs__title t-h2"><span class="hs__ln">Спортзал</span><span class="hs__ln">с&nbsp;видом на&nbsp;квартал</span></h2>
-            <ul class="hs__stats">
-              <li><b class="t-h3"><span data-n="230">230</span> м²</b><span class="t-cap">площадь</span></li>
-              <li><b class="t-h3"><span data-n="3">3</span> зоны</b><span class="t-cap">кардио, веса, функционал</span></li>
-            </ul>
-          </div>
-          <p class="hs__word" aria-hidden="true">Спортзал</p>
+          <div class="hs__chips"><span class="glass hs__chip hs__chip--gym">230&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Ср&nbsp;· тренировки с&nbsp;соседями</span></div>
+          <h2 class="hs__word hs__word--fit">Спортзал</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="cowork" data-slide="Коворкинг" data-i="3">
           <figure class="hs__media"><img src="assets/img/v3/cowork.webp" srcset="assets/img/v3/cowork-1280.webp 1280w, assets/img/v3/cowork.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" loading="lazy" decoding="async"></figure>
-          <div class="hs__text">
-            <h2 class="hs__title t-h2"><span class="hs__ln">Коворкинг</span><span class="hs__ln">в&nbsp;своём доме</span></h2>
-            <ul class="hs__stats">
-              <li><b class="t-h3"><span data-n="120">120</span> м²</b><span class="t-cap">площадь</span></li>
-              <li><b class="t-h3"><span data-n="30">30</span> мест</b><span class="t-cap">и&nbsp;переговорная</span></li>
-            </ul>
-          </div>
-          <p class="hs__word" aria-hidden="true">Коворкинг</p>
+          <div class="hs__chips"><span class="glass hs__chip hs__chip--cowork">120&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Вт&nbsp;· мафия в&nbsp;20:00</span></div>
+          <h2 class="hs__word hs__word--fit">Коворкинг</h2>
         </article>
         </div>
         <div class="hs__panel" data-hs-panel role="dialog" aria-modal="false" aria-label="Подробнее" hidden>
@@ -1105,12 +1086,12 @@
   <script src="v3/planirovki/draw.js?v=17" defer></script>
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
-  <script src="v3/js/blocks.js?v=34" defer></script>
+  <script src="v3/js/blocks.js?v=35" defer></script>
   <script src="v3/js/ui.js?v=8" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=27" defer></script>
+  <script src="v3/js/score.js?v=28" defer></script>
 </body>
 </html>

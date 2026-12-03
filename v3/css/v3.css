@@ -1243,3 +1243,34 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
   }
   .v3.header-on-light .site-header .callback:hover { background: #2a2a2a !important; }
 }
+
+/* ==========================================================================
+   Кадры квартала по макету 382:1069 (Эли, 03.12)
+   Парк — заголовок с цифрами внизу слева, в 70 px макета от низа и от края.
+   Бассейн, спортзал, коворкинг — без заголовков: огромное слово во всю ширину внизу и маленькие стеклянные плашки.
+   Позиции — доли кадра 1920×1122; слово и плашка над ним — в vw, чтобы стоять вместе на любом экране.
+   ========================================================================== */
+.hs__text { bottom: var(--gutter); }
+.hs__chip { gap: 0.75em; }
+.hs__dot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.hs__word--fit { left: 0; right: 0; text-align: center; letter-spacing: -0.05em; }
+#pool .hs__word--fit { font-size: 23.25vw; }
+#gym .hs__word--fit { font-size: 22.4vw; }
+#cowork .hs__word--fit { font-size: 20.97vw; }
+.hs__note { position: absolute; left: var(--gutter); top: 25.4%; margin: 0; width: 12.5em; font-size: max(14px, calc(22 * var(--d))); font-weight: 400; line-height: 1.39; letter-spacing: -0.01em; text-transform: uppercase; color: #fff; }
+.hs__chip--pool { position: absolute; left: 50%; top: 41%; transform: translate(-50%, -50%); }
+.hs__chip--gym { position: absolute; left: 32.8%; bottom: 11.1vw; }
+.hs__chip--cowork { position: absolute; left: 21.5%; bottom: 11.2vw; }
+@media (max-width: 767.98px) { .hs__text { bottom: 120px; } }
+@media (max-width: 1023.98px) {
+  .hs__note { left: 20px; top: auto; bottom: calc(19vw + 76px); }
+  .hs__chip--pool { left: 20px; top: auto; bottom: calc(19vw + 24px); transform: none; }
+  .hs__chip--gym, .hs__chip--cowork { left: 20px; bottom: calc(19vw + 24px); }
+}
+
+/* телефон: заголовки не длиннее 3 строк (критик, 03.12) — «Рендеры…» течёт сплошной строкой без принудительного переноса,
+   «Займите место / среди своих» — кеглем H2 из той же шкалы, в 2 строки */
+@media (max-width: 767.98px) {
+  .v3 #cs-title br { display: none; }
+  .v3 #fn-title { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: -0.03em; }
+}

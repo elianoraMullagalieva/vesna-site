@@ -113,13 +113,15 @@
     var tokens = [];
     [].slice.call(el.childNodes).forEach(function (n) {
       if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(function (w) { if (w) tokens.push(w); });
-      else if (n.nodeName === 'BR') { if (getComputedStyle(n).display !== 'none') tokens.push('\n'); }
+      // скрытый <br> (на телефоне) — обычный пробел, иначе слова по обе стороны склеиваются
+      else if (n.nodeName === 'BR') tokens.push(getComputedStyle(n).display !== 'none' ? '\n' : ' ');
       else tokens.push(n.textContent);
     });
     el.textContent = '';
     var spans = [];
     tokens.forEach(function (t) {
-      if (t === '\n') { spans.push('\n'); return; }
+      // перенос ставим и в замер: без него последнее слово строки и первое следующей стоят вплотную и считаются одним словом
+      if (t === '\n') { el.appendChild(document.createElement('br')); spans.push('\n'); return; }
       var sp = document.createElement('span');
       sp.textContent = t.replace(/ /g, ' ');
       el.appendChild(sp); spans.push(sp);

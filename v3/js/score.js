@@ -329,7 +329,7 @@
       if (s === map) return { out: [mHead].concat($$('.map__hint, .map__places', map)).filter(Boolean) };   // точки — классом .pins-off в tick()
       return {
         word: $('.hs__word', s), lines: $$('.hs__ln', s), media: $('.hs__media', s),
-        soft: $$('.hs__stats li, .hs__chip, .hs__msg', s),
+        soft: $$('.hs__stats li, .hs__note, .hs__chip, .hs__msg', s),
         out: $$('.hs__text, .hs__chips, .hs__msg, .hs__word', s)
       };
     }
@@ -391,7 +391,7 @@
       clearTimeout(snapT);
       snapT = setTimeout(function () { if (snapping) { snapping = false; return; } snapNow(); }, 140);
     }, { passive: true });
-    gsap.set($$('.hs__word, .hs__ln, .hs__stats li, .hs__chip, .hs__msg', sec), { autoAlpha: 0 });
+    gsap.set($$('.hs__word, .hs__ln, .hs__stats li, .hs__note, .hs__chip, .hs__msg', sec), { autoAlpha: 0 });
 
     // цифры докручиваются, когда помещение «село»
     var lives = slides.map(function (sl) {

@@ -895,7 +895,7 @@ html.msg-real .msg.msg--tone:not(.msg--light) { background: linear-gradient(160d
 
   /* сообщение — компактное, тон фасада/леса на полшага глубже */
   html.msg-real .v3 .hero .msg, html.msg-real.v3 .hero .msg {
-    width: auto; max-width: 272px; column-gap: 10px; padding: 8px 14px 9px 8px; border-radius: 18px;
+    width: auto; max-width: 272px; column-gap: 10px; padding: 8px 14px 9px 8px; border-radius: 20px;
     background: rgba(38, 39, 35, .38) !important; box-shadow: none !important; text-shadow: none;
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   }
@@ -1311,3 +1311,47 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
   -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
 }
 .v3.header-on-dark .site-header::before { background: color-mix(in srgb, var(--hdr-bg, #0d0d0c) 52%, transparent); }
+
+/* ==========================================================================
+   СООБЩЕНИЯ ПО КИТУ 561:444 · стекло C (Эли, 03.12)
+   Тёмное стекло #111 18 %, радиус 20, blur 12 + saturate 1.2, без обводки и тени; фото людей 70;
+   подпись Onest 15 белый 60 %, текст Onest 22, межстрочный 124 %. Отступы 18/28/18/18, между фото и текстом 17.
+   Над светлым местом фото (blocks.js ставит .msg--light) — белое 40 % с тёмным текстом.
+   На однотонных светлых блоках ([data-light], не над фото) — прежнее светлое стекло, меняются только размеры.
+   ========================================================================== */
+html.msg-real.v3 .msg {
+  width: max(300px, calc(460 * var(--mu)));
+  padding: max(13px, calc(18 * var(--mu))) max(20px, calc(28 * var(--mu))) max(13px, calc(18 * var(--mu))) max(13px, calc(18 * var(--mu)));
+  column-gap: max(12px, calc(17 * var(--mu)));
+  border-radius: 20px;
+  font-family: var(--font); text-shadow: none;
+}
+html.msg-real.v3 .msg:not([data-light] .msg),
+html.msg-real.v3 .msg.msg--tone:not(.msg--light),
+html.msg-real.v3 .hero .msg {
+  background: rgba(17, 17, 17, .18) !important; border: 0; box-shadow: none !important; color: #fff;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+}
+html.msg-real.v3 .msg.msg--tone.msg--light { background: rgba(255, 255, 255, .4) !important; color: #111; }
+html.msg-real.v3 .msg__ava { width: max(44px, calc(70 * var(--mu))); height: max(44px, calc(70 * var(--mu))); }
+html.msg-real.v3 .msg__head { justify-content: flex-start; gap: .35em; margin-bottom: max(4px, calc(6 * var(--mu))); }
+html.msg-real.v3 .msg__name, html.msg-real.v3 .msg__time, html.msg-real.v3 .msg__cap {
+  font-size: max(12px, calc(15 * var(--mu))); font-weight: 400; line-height: 1.25; letter-spacing: 0; color: rgba(255, 255, 255, .6);
+}
+html.msg-real.v3 .msg__time::before { content: "· "; }
+html.msg-real.v3 .msg__text { font-size: max(15px, calc(22 * var(--mu))); line-height: 1.24; letter-spacing: -0.02em; color: #fff; }
+html.msg-real.v3 .msg.msg--light .msg__name, html.msg-real.v3 .msg.msg--light .msg__time, html.msg-real.v3 .msg.msg--light .msg__cap,
+html.msg-real.v3 [data-light] .msg__name, html.msg-real.v3 [data-light] .msg__time { color: rgba(17, 17, 17, .6); }
+html.msg-real.v3 .msg.msg--light .msg__text, html.msg-real.v3 [data-light] .msg__text { color: #111; }
+
+/* сообщения на кадрах удобств: без фото, подпись сверху и 1–2 строки; места — там, где стояли плашки */
+.msg__cap { display: block; margin-bottom: max(4px, calc(6 * var(--mu))); }
+html.msg-real.v3 .msg--say { grid-template-columns: 1fr; width: max(280px, calc(400 * var(--mu))); }
+.hs__say { position: absolute; z-index: 2; pointer-events: auto; }
+.hs__say--pool { left: 50%; top: 41%; transform: translate(-50%, -50%); }
+.hs__say--gym { left: 38.4%; bottom: 11.1vw; }
+.hs__say--cowork { left: 21.5%; bottom: 11.2vw; }
+@media (max-width: 1023.98px) {
+  .hs__say--pool, .hs__say--gym, .hs__say--cowork { left: 20px; right: auto; top: auto; bottom: calc(19vw + 24px); transform: none; max-width: calc(100% - 40px); }
+  #pool .hs__note { bottom: calc(19vw + 140px); }
+}

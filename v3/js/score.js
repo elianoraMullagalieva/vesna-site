@@ -318,7 +318,7 @@
   function hscroll() {
     var sec = $('#kvartal'); if (!sec) return;
     var pin = $('.hs__pin', sec), slides = $$('.hs__slide', sec), map = $('#map', sec);
-    var n = slides.length, cur = $('[data-hs-cur]', sec), name = $('[data-hs-name]', sec), counter = $('.hs__count', sec);
+    var n = slides.length;
     var mHead = map ? $('.map__head', map) : null;
     // Сцена квартала, закрепление как в v2: экран стоит, скролл — это перемотка.
     // Вперёд — следующий кадр открывается мягкой маской снизу, назад — отматывается. Первые 18% отрезка кадр стоит
@@ -329,12 +329,11 @@
       if (s === map) return { out: [mHead].concat($$('.map__hint, .map__places', map)).filter(Boolean) };   // точки — классом .pins-off в tick()
       return {
         word: $('.hs__word', s), lines: $$('.hs__ln', s), media: $('.hs__media', s),
-        soft: $$('.hs__stats li, .hs__note, .hs__chip, .hs__msg', s),
+        soft: $$('.hs__stats li, .hs__note, .hs__chip, .hs__say, .hs__msg', s),
         out: $$('.hs__text, .hs__chips, .hs__msg, .hs__word', s)
       };
     }
     slides.forEach(function (sl, i) { gsap.set(sl, { zIndex: i + 2, '--m': 0 }); });
-    gsap.set(counter, { autoAlpha: 0 });
 
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -391,7 +390,7 @@
       clearTimeout(snapT);
       snapT = setTimeout(function () { if (snapping) { snapping = false; return; } snapNow(); }, 140);
     }, { passive: true });
-    gsap.set($$('.hs__word, .hs__ln, .hs__stats li, .hs__note, .hs__chip, .hs__msg', sec), { autoAlpha: 0 });
+    gsap.set($$('.hs__word, .hs__ln, .hs__stats li, .hs__note, .hs__chip, .hs__say, .hs__msg', sec), { autoAlpha: 0 });
 
     // цифры докручиваются, когда помещение «село»
     var lives = slides.map(function (sl) {
@@ -405,8 +404,6 @@
       for (var k = 0; k < n; k++) if (t >= k + MH + 0.6) idx = k;
       if (idx !== last) {
         last = idx;
-        gsap.to(counter, { autoAlpha: idx < 0 ? 0 : 1, duration: 0.3, overwrite: true });
-        if (idx >= 0) { cur.textContent = '0' + (idx + 1); name.textContent = slides[idx].dataset.slide; }
         slides.forEach(function (s, j) { s.classList.toggle('is-on', j === idx); });
         if (map) map.classList.toggle('is-on', idx < 0);
       }

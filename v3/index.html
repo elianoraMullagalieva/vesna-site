@@ -72,7 +72,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=65">
+  <link rel="stylesheet" href="v3/css/v3.css?v=66">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -533,7 +533,6 @@
         </div>
 
       </section>
-        <p class="hs__count" aria-live="polite"><b data-hs-cur>01</b> / 04 · <span data-hs-name>Парк</span></p>
         <div class="hs__track">
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="park" data-slide="Парк" data-i="0">
           <figure class="hs__media"><img src="assets/img/v3/park.webp" srcset="assets/img/v3/park-1280.webp 1280w, assets/img/v3/park.webp 2048w" sizes="100vw" alt="Вечерний Лосиный остров: дорожка вдоль реки, девушка читает на траве" loading="lazy" decoding="async"></figure>
@@ -549,17 +548,17 @@
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-i="1">
           <figure class="hs__media"><img src="assets/img/v3/pool.webp?v=6" srcset="assets/img/v3/pool-1280.webp?v=6 1280w, assets/img/v3/pool.webp?v=6 1920w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" loading="lazy" decoding="async"></figure>
-          <div class="hs__chips"><p class="hs__note">2&nbsp;бассейна&nbsp;— взрослый и&nbsp;детский</p><span class="glass hs__chip hs__chip--pool">25&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Пн&nbsp;· йога у&nbsp;воды</span></div>
+          <div class="hs__chips"><p class="hs__note">2&nbsp;бассейна&nbsp;— взрослый и&nbsp;детский</p><div class="msg msg--say hs__say hs__say--pool"><span class="msg__main"><span class="msg__cap">Чат соседей · сейчас</span><span class="msg__text">Дорожки по&nbsp;25&nbsp;метров, а&nbsp;по&nbsp;понедельникам&nbsp;— йога у&nbsp;воды</span></span></div></div>
           <h2 class="hs__word hs__word--fit">Бассейн</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
           <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" loading="lazy" decoding="async"></figure>
-          <div class="hs__chips"><span class="glass hs__chip hs__chip--gym">230&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Групповые каждый день</span></div>
+          <div class="hs__chips"><div class="msg msg--say hs__say hs__say--gym"><span class="msg__main"><span class="msg__cap">Чат соседей · 12&nbsp;мин</span><span class="msg__text">Зал на&nbsp;230&nbsp;метров, групповые тренировки каждый день</span></span></div></div>
           <h2 class="hs__word hs__word--fit">Спортзал</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="cowork" data-slide="Коворкинг" data-i="3">
           <figure class="hs__media"><img src="assets/img/v3/cowork-b.webp" srcset="assets/img/v3/cowork-b-1280.webp 1280w, assets/img/v3/cowork-b.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" loading="lazy" decoding="async"></figure>
-          <div class="hs__chips"><span class="glass hs__chip hs__chip--cowork">120&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Вт&nbsp;· мафия в&nbsp;20:00</span></div>
+          <div class="hs__chips"><div class="msg msg--say hs__say hs__say--cowork"><span class="msg__main"><span class="msg__cap">Чат соседей · вчера</span><span class="msg__text">Во&nbsp;вторник в&nbsp;20:00 мафия, на&nbsp;120&nbsp;метрах места хватит всем</span></span></div></div>
           <h2 class="hs__word hs__word--fit">Коворкинг</h2>
         </article>
         </div>
@@ -1088,6 +1087,6 @@
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=29" defer></script>
+  <script src="v3/js/score.js?v=30" defer></script>
 </body>
 </html>

@@ -66,13 +66,14 @@
     @media (prefers-reduced-motion:reduce){.loader,.loader__in{transition-duration:.3s}}
   </style>
 
-  <link rel="stylesheet" href="v3/css/hero.css?v=44">
+  <link rel="stylesheet" href="v3/css/hero.css?v=45">
   <link rel="stylesheet" href="v3/css/type.css?v=3">
-  <link rel="stylesheet" href="v3/css/plans.css?v=29">
-  <link rel="stylesheet" href="v3/css/blocks.css?v=48">
-  <link rel="stylesheet" href="v3/css/ui.css?v=4">
-  <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=69">
+  <link rel="stylesheet" href="v3/css/plans.css?v=30">
+  <link rel="stylesheet" href="v3/css/blocks.css?v=49">
+  <link rel="stylesheet" href="v3/css/ui.css?v=5">
+  <link rel="stylesheet" href="v3/css/v2.css?v=18">
+  <link rel="stylesheet" href="v3/css/v3.css?v=70">
+  <link rel="stylesheet" href="v3/css/kit.css?v=5">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -294,7 +295,7 @@
 
 
     <!-- Этап 02 · Квартира · манифест: живая гостиная, манифест построчно из тумана. Сообщений здесь нет — говорит манифест -->
-    <section class="mf" id="manifest" data-bg="#efe9e1" data-light aria-labelledby="mf-title">
+    <section class="mf" id="manifest" data-bg="#efece9" data-light aria-labelledby="mf-title">
       <div class="mf__stage">
         <figure class="mf__photo"><img src="assets/img/v3/living.webp" srcset="assets/img/v3/living-1280.webp 1280w, assets/img/v3/living.webp 2048w" sizes="100vw" alt="Мама кружит дочку в гостиной, папа режет апельсины на кухне" loading="lazy" decoding="async"></figure>
         <!-- ПК: кадры сменяют друг друга на месте, как в ролике — первый экран → гостиная во весь экран (здесь будет видео) → кадр манифеста.
@@ -486,10 +487,10 @@
     <!-- Этап 04b–05 · Карта и «Обычный вторник» — одна закреплённая сцена-пролёт: карта → парк → бассейн → спортзал → коворкинг.
          Переход — камера пролетает сквозь кадр в следующее помещение (под будущий видеоряд: ролик заканчивается движением вперёд, следующий начинается с приближения).
          Клик по слайду — снизу выезжает панель: подробнее · отзывы жителей; видео и 3D-прогулка — когда будут ролики (Ряд Б) -->
-    <section class="hs hs--fly" id="kvartal" data-bg="#0d0d0c" data-bleed aria-label="Обычный вторник в квартале">
+    <section class="hs hs--fly" id="kvartal" data-bg="#111111" data-bleed aria-label="Обычный вторник в квартале">
       <div class="hs__pin">
         <!-- кадр 0 · карта квартала: закреплена, точки кликаются; со скроллом камера «ныряет» в лес — к парку -->
-        <section class="map map--v3 hs__map" id="map" data-bg="#151514" aria-labelledby="map-title" data-map>
+        <section class="map map--v3 hs__map" id="map" data-bg="#111111" aria-labelledby="map-title" data-map>
         <div class="map__head">
           <h2 class="t-h3" id="map-title" data-lines style="--dl:200ms">Посмотрите, что <br>внутри квартала</h2>
         </div>
@@ -851,7 +852,7 @@
     </section>
 
     <!-- 09 · Лучшее входит в стоимость (тёмный) -->
-    <section class="v2 v2--dark bs" id="best" data-seq data-bg="#0d0d0c" aria-labelledby="bs-title">
+    <section class="v2 v2--dark bs" id="best" data-seq data-bg="#111111" aria-labelledby="bs-title">
       <div class="v2-in">
         <p class="bs-lead v2-m" data-a="fade" style="--dl:0ms">Не&nbsp;опции за&nbsp;доплату&nbsp;—<br>то, что&nbsp;получает каждый житель.</p>
         <div class="bs-photo" data-a="curtain" style="--dl:120ms">
@@ -1043,7 +1044,7 @@
   </main>
 
     <!-- 13 · Футер -->
-    <footer class="v2 ft" data-seq data-light data-bg="#ededeb">
+    <footer class="v2 ft" data-seq data-light data-bg="#f5f5f5">
       <div class="v2-in">
         <div class="ft-cols">
           <nav class="ft-nav" aria-label="Разделы">
@@ -1087,6 +1088,6 @@
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=30" defer></script>
+  <script src="v3/js/score.js?v=31" defer></script>
 </body>
 </html>

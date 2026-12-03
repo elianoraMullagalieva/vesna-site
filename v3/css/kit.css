@@ -1,0 +1,147 @@
+/* ==========================================================================
+   КИТ «ВЕСНА» · токены (Figma 561:444, итог 03.12)
+   Подключается последним: задаёт 12 цветов, размеры по режимам ПК / телефон, кнопку, пилюлю и стекло C.
+   Старые цвета в CSS v3 уже сведены к этим 12 (black-10 и линии → ink-18, paper-3/4 → paper-2, манифест → paper-press …).
+   ========================================================================== */
+:root {
+  /* 12 цветов */
+  --k-ink: #111111;
+  --k-ink-hover: #2a2a2a;
+  --k-paper: #ffffff;
+  --k-paper-2: #f5f5f5;
+  --k-paper-press: #efece9;
+  --k-ink-60: rgba(17, 17, 17, .6);
+  --k-ink-35: rgba(17, 17, 17, .35);
+  --k-ink-18: rgba(17, 17, 17, .18);
+  --k-white-60: rgba(255, 255, 255, .6);
+  --k-white-40: rgba(255, 255, 255, .4);
+  --k-white-10: rgba(255, 255, 255, .1);
+  --k-glass-warm: rgba(107, 91, 81, .2);
+
+  /* радиусы */
+  --k-r-btn: 2px; --k-r-check: 5px; --k-r-card: 8px; --k-r-msg: 20px; --k-r-form: 20px; --k-r-pill: 999px;
+
+  /* шаг отступов (одинаков в обоих режимах) */
+  --k-4: 4px; --k-8: 8px; --k-12: 12px; --k-16: 16px; --k-24: 24px; --k-32: 32px; --k-48: 48px; --k-64: 64px; --k-96: 96px;
+
+  /* режим ПК */
+  --k-field: 70px;     /* поле экрана (на ПК — по --gutter, 70 на 1920) */
+  --k-block: 120px;    /* между блоками */
+  --k-gap: 24px;       /* между элементами */
+  --k-card: 40px;      /* поле карточки */
+
+  /* старые имена — на значения кита */
+  --glass-tint: var(--k-glass-warm);
+  --glass-border: var(--k-white-40);
+}
+/* режим телефон (и планшет-портрет до 1024): поле 16, между блоками 64, между элементами 16, поле карточки 24 */
+@media (max-width: 1023.98px) {
+  :root { --k-field: 16px; --k-block: 64px; --k-gap: 16px; --k-card: 24px; }
+}
+@media (max-width: 767.98px) {
+  html.v3 { --pad: 16px; --gutter: 16px; --gutter-t: 16px; }
+  .v3 { --gutter-t: 16px; }
+  .v3 .v2-in { margin-left: 16px !important; margin-right: 16px !important; }
+  .v3 .plans { --pl-gut: 16px; }
+  .v3 .infra { --g: 16px; padding-left: 16px; padding-right: 16px; }
+}
+
+/* переменные карточек планировок — на цвета кита */
+.v3 .plans { --ink: var(--k-ink); --ink-2: var(--k-ink-60); --ink-3: var(--k-ink-35); --paper-3: var(--k-ink-18); --line: var(--k-ink-18); --line-2: var(--k-ink-35); }
+
+/* ---------- КЕГЛИ (ПК / телефон) ----------
+   H2 69/32 · H3 38/24 · H4 25/20 · Text M 22/18 · Text S 16/16 · caption 14/13 · caption S 12/12 */
+:root {
+  --t-h3: round(nearest, clamp(1.5rem, 1.277rem + 0.915vw, 2.375rem), 1px);       /* 24 → 38 (1920) */
+  --t-m: round(nearest, clamp(1.125rem, 1.0613rem + 0.2614vw, 1.375rem), 1px);     /* 18 → 22 (1920) */
+  --t-s: 1rem;                                                                      /* 16 / 16 */
+  --t-cap: round(nearest, clamp(0.8125rem, 0.7966rem + 0.0654vw, 0.875rem), 1px);  /* 13 → 14 (1920) */
+}
+@media (max-width: 767.98px) {
+  .v3 .v2 { --fs-h2: 32px; --fs-h3: 24px; --fs-h4: 20px; --fs-m: 18px; --fs-s: 16px; --fs-cap: 13px; }
+  .v3 { --t-h2: 32px; }
+}
+
+/* ---------- МЕЖДУ БЛОКАМИ: 120 на ПК, 64 на телефоне ----------
+   Каждый блок — поле сверху и снизу; два подряд блока одного фона — без двойного зазора. */
+.v3 main > section.v2, .v3 main > .plans, .v3 main > .infra { padding-top: var(--k-block) !important; padding-bottom: var(--k-block) !important; }
+.v3 main > section[data-bg="#ffffff"] + section[data-bg="#ffffff"],
+.v3 main > section[data-bg="#f5f5f5"] + section[data-bg="#f5f5f5"] { padding-top: 0 !important; }
+/* отступ сверху раньше задавали заголовки внутри блока — теперь его даёт сам блок */
+.v3 .mg .v2-headrow, .v3 .bt-head, .v3 .cs-kicker { padding-top: 0 !important; }
+.v3 .nb .v2-crumbs, .v3 .fn .v2-crumbs { margin-top: 0; }
+
+/* ---------- КНОПКА · один компонент, радиус 2, ширина по тексту, стрелка ↗ по желанию ----------
+   M — Text S 16, поля 12/16, зазор 8 · L — Text M 22, поля 16/24, зазор 12 */
+.v3 .v2-btn, .v3 .by-btn, .v3 .cb__send, .v3 .mg-cta, .v3 .by-sum__go, .v3 .pill-btn, .v3 .nav__cta, .v3 .site-header .callback {
+  display: inline-flex !important; align-items: center; justify-content: flex-start !important; gap: var(--k-8);
+  width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important;
+  padding: 12px 16px !important; border-radius: var(--k-r-btn) !important;
+  font-family: var(--font); font-size: 16px !important; font-weight: 300; line-height: 1.23 !important; letter-spacing: 0;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.v3 .k-btn--l { gap: var(--k-12); padding: 16px 24px !important; font-size: 22px !important; line-height: 1.21 !important; letter-spacing: -0.045em; }
+.v3 .mg-cta span:first-child { flex: none; }
+.v3 .by-btn, .v3 .mg-cta { align-self: flex-start; }
+.v3 .v2-form__send, .v3 .cb__send { align-self: flex-start; }
+
+/* aria-disabled у форм — мягкое состояние (кнопка нажимается и показывает, что заполнить), выглядит как обычная.
+   тёмная: ink → наведение ink-hover → нажата ink + текст white-60 → неактивна ink-18 + текст ink-35 */
+.v3 .v2-btn, .v3 .cb__send, .v3 .by-sum__go, .v3 .pill-btn--dark, .v3 .nav__cta,
+.v3 .by-card--light .by-btn, .v3 .header-on-light .site-header .callback, .v3.header-on-light .site-header .callback {
+  background: var(--k-ink) !important; color: var(--k-paper) !important; border: 0 !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.v3 .v2-btn:hover, .v3 .cb__send:hover, .v3 .by-sum__go:hover, .v3 .pill-btn--dark:hover, .v3 .nav__cta:hover,
+.v3 .by-card--light .by-btn:hover, .v3.header-on-light .site-header .callback:hover { background: var(--k-ink-hover) !important; opacity: 1; }
+.v3 .v2-btn:active, .v3 .cb__send:active, .v3 .by-sum__go:active, .v3 .pill-btn--dark:active, .v3 .nav__cta:active,
+.v3 .by-card--light .by-btn:active, .v3.header-on-light .site-header .callback:active { background: var(--k-ink) !important; color: var(--k-white-60) !important; }
+.v3 .v2-btn:disabled, .v3 .cb__send:disabled { background: var(--k-ink-18) !important; color: var(--k-ink-35) !important; cursor: not-allowed; }
+
+/* светлая: paper → paper-2 → paper-press → неактивна paper-2 + ink-35 */
+.v3 .mg-cta, .v3 .pill-btn:not(.pill-btn--dark) { background: var(--k-paper) !important; color: var(--k-ink) !important; border: 0 !important; box-shadow: none !important; }
+.v3 .pill-btn:not(.pill-btn--dark) { box-shadow: inset 0 0 0 .8px var(--k-ink-18) !important; }
+.v3 .mg-cta:hover, .v3 .pill-btn:not(.pill-btn--dark):hover { background: var(--k-paper-2) !important; }
+.v3 .mg-cta:active, .v3 .pill-btn:not(.pill-btn--dark):active { background: var(--k-paper-press) !important; }
+.v3 .mg-cta:disabled, .v3 .pill-btn:not(.pill-btn--dark):disabled { background: var(--k-paper-2) !important; color: var(--k-ink-35) !important; }
+
+/* стекло: ink-18 + линия 1 px white-40, blur 24 → наведение ink-35 → нажата ink-60 → неактивна white-10 + линия white-10 + текст white-40.
+   «Заказать звонок» в шапке над фото и тёмными блоками = стекло M; над светлыми блоками — тёмная M (стекло на белом не читается). */
+.v3 .by-card:not(.by-card--light) .by-btn, .v3:not(.header-on-light) .site-header .callback {
+  background: var(--k-ink-18) !important; color: var(--k-paper) !important; border: 1px solid var(--k-white-40) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: blur(24px) !important; backdrop-filter: blur(24px) !important;
+}
+.v3 .by-card:not(.by-card--light) .by-btn:hover, .v3:not(.header-on-light) .site-header .callback:hover { background: var(--k-ink-35) !important; }
+.v3 .by-card:not(.by-card--light) .by-btn:active, .v3:not(.header-on-light) .site-header .callback:active { background: var(--k-ink-60) !important; }
+
+/* ---------- ПИЛЮЛЯ · состояния ----------
+   стекло: наведение ink-18, нажата ink-35 · обводка на фото: наведение white-10, нажата white-40 ·
+   обводка на светлом (#111 20 %): наведение paper-2 · неактивна — 40 % прозрачности */
+.v3 .cs-cams button:not(.is-on):hover, .v3 .map__place:hover { background: var(--k-ink-18) !important; }
+.v3 .cs-cams button:not(.is-on):active, .v3 .map__place:active { background: var(--k-ink-35) !important; }
+.v3 .chip:not([aria-pressed="true"]):hover, .v3 .v2-pill:not([aria-pressed="true"]):hover, .v3 .mg-pill:not([aria-pressed="true"]):hover,
+.v3 .mg-terms button:not([aria-checked="true"]):hover, .v3 .mg-chip--btn:not([aria-pressed="true"]):hover, .v3 .sort__btn:hover { background: var(--k-paper-2) !important; }
+.v3 .chip:disabled, .v3 .v2-pill:disabled, .v3 .mg-pill:disabled, .v3 .mg-terms button:disabled, .v3 .chip[aria-disabled="true"] { opacity: .4; }
+
+/* ---------- СТЕКЛО C · тон плашки сообщения (под фото) ----------
+   серое ink-18 (по умолчанию) · тёплое #6B5B51 20 % · чёрное ink-35 · белое white-40 с текстом ink и подписью ink-60 (= автотон над светлым местом) */
+html.msg-real.v3 .msg.msg--warm { background: var(--k-glass-warm) !important; }
+html.msg-real.v3 .msg.msg--black { background: var(--k-ink-35) !important; }
+html.msg-real.v3 .msg.msg--white { background: var(--k-white-40) !important; color: var(--k-ink); }
+html.msg-real.v3 .msg.msg--white .msg__text { color: var(--k-ink); }
+html.msg-real.v3 .msg.msg--white .msg__name, html.msg-real.v3 .msg.msg--white .msg__time, html.msg-real.v3 .msg.msg--white .msg__cap { color: var(--k-ink-60); }
+
+/* на телефоне и планшете-портрете кнопки звонка в шапке нет (там трубка и меню) — правило кнопки её не возвращает */
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .v3 .site-header .callback { display: none !important; }
+}
+
+/* сообщения-уведомления на фото «Познакомьтесь с будущими соседями» — то же стекло C, что у остальных сообщений */
+.v3 .ios-note {
+  border-radius: var(--k-r-msg) !important; background: var(--k-ink-18) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2) !important; backdrop-filter: blur(12px) saturate(1.2) !important;
+  font-family: var(--font); color: var(--k-paper);
+}
+.v3 .ios-note__name, .v3 .ios-note__time { font-weight: 400; color: var(--k-white-60) !important; }
+.v3 .ios-note__text { color: var(--k-paper) !important; }

@@ -659,7 +659,7 @@
       root.classList.toggle('header-on-light', on);
       // подложка шапки — стекло в тон блока под ней: над светлым — светлое (текст тёмный), над тёмным — тёмное (текст белый)
       var under = toned.filter(function (el) { var r = box(el); return r.top <= line && r.bottom > line; })[0];
-      var tone = (under && under.getAttribute('data-bg')) || (on ? '#ffffff' : '#0d0d0c');
+      var tone = (under && under.getAttribute('data-bg')) || (on ? '#ffffff' : '#111111');
       if (tone !== lastTone) { lastTone = tone; root.style.setProperty('--hdr-bg', tone); }
       var inScene = (!!hero && G.bottom(hero) > line) || (!!m && m.top <= line && m.bottom > line);
       root.classList.toggle('on-hero', !on && inScene && !living);

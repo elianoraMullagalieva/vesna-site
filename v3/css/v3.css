@@ -1292,3 +1292,22 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
   border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 .v3 .site-header::before { transition: opacity .35s ease, background-color .35s ease; }
+
+/* ==========================================================================
+   ШАПКА · телефон и стекло (Эли, 03.12, 2-й заход)
+   Телефон: тоньше линии меню и больше воздуха между ними; трубка с заливкой рядом с меню — звонок в одно касание, цвет шапки.
+   Стекло легче: над картинками шапка не белая полоса, а размытое фото в тон блока.
+   ========================================================================== */
+.hdr-tel { display: none; }
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .v3 .hdr-tel {
+    display: grid; place-items: center; order: 1; position: relative; top: auto; left: auto; transform: none; width: 44px; height: 44px; margin-left: auto; margin-right: 6px;
+    color: inherit; transition: color .35s ease;
+  }
+  .v3 .hdr-tel svg { width: 20px; height: 20px; transform: rotate(9.84deg); }
+}
+.v3.header-on-light .site-header::before {
+  background: color-mix(in srgb, var(--hdr-bg, #fff) 56%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+}
+.v3.header-on-dark .site-header::before { background: color-mix(in srgb, var(--hdr-bg, #0d0d0c) 52%, transparent); }

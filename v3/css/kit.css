@@ -257,10 +257,10 @@ html.msg-real.v3 .msg.msg--white .msg__name, html.msg-real.v3 .msg.msg--white .m
 .v3 .v2-crumbs a:hover { background-size: 100% 1px; }
 .v3 .v2-crumbs a:active { color: var(--k-ink-35); }
 
-/* ---------- 10 · Карточки: наведение — тонкая обводка (ink-18 на светлом, white-30 на тёмном), выбрана — обводка 1 px в цвет текста,
+/* ---------- 10 · Карточки: наведение — тонкая обводка (ink-18 на светлом, white-40 на тёмном), выбрана — обводка 1 px в цвет текста,
    фото при наведении медленно приближается 1 → 1.03 за 600 мс ---------- */
 .v3 .by-card { transition: box-shadow .3s ease, opacity .3s ease; }
-.v3 .by-card:hover { transform: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.v3 .by-card:hover { transform: none; box-shadow: inset 0 0 0 1px var(--k-white-40); }
 .v3 .by-card--light:hover { box-shadow: inset 0 0 0 1px var(--k-ink-18), 0 24px 48px -16px rgba(31, 36, 31, .08); }
 .v3 .by.is-combo .by-card--light, .v3 .by.is-combo .by-card--trade { box-shadow: inset 0 0 0 1px currentColor !important; }
 .v3 .by-photo img, .v3 .ivb-photo img, .v3 .bt-item img { transition: transform .6s cubic-bezier(.22, 1, .36, 1), filter .4s ease; }

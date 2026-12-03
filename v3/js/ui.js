@@ -88,10 +88,51 @@
     links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   }
 
+  /* верхняя строка меню — точно поверх шапки: та же высота (в т. ч. высокая шапка над первым экраном),
+     те же места и кегли у крестика, логотипа, телефона и «Заказать звонок» — при появлении ничего не двоится */
+  var navTop = nav.querySelector('.nav__top');
+  var PAIRS = [
+    ['.site-header .menu-btn', '.nav__close', 'box'],
+    ['.site-header .logo', '.nav__logo', 'font'],
+    ['.site-header .contacts', '.nav__tel', 'font'],
+    ['.site-header .hdr-tel', '.nav__tel', 'box'],
+    ['.site-header .callback', '.nav__call', 'btn']
+  ];
+  function alignTop() {
+    var hdr = document.querySelector('.site-header');
+    if (!hdr) return;
+    navTop.style.height = Math.round(hdr.getBoundingClientRect().height) + 'px';
+    var base = navTop.getBoundingClientRect();
+    PAIRS.forEach(function (p) {
+      var src = document.querySelector(p[0]), dst = nav.querySelector(p[1]);
+      if (!src || !dst) return;
+      var r = src.getBoundingClientRect();
+      if (!r.width) return;                          // элемента шапки нет на этой ширине — оставляем раскладку меню
+      var st = dst.style, cs = getComputedStyle(src);
+      st.position = 'absolute'; st.margin = '0'; st.transform = 'translateY(-50%)';
+      st.left = (r.left - base.left) + 'px'; st.top = (r.top + r.height / 2 - base.top) + 'px';
+      if (p[2] === 'box') { st.width = r.width + 'px'; st.height = Math.max(r.height, 40) + 'px'; }
+      if (p[2] === 'font') {
+        var t = src.querySelector('.logo__text, .contacts__phone') || src;
+        var ts = getComputedStyle(t);
+        st.fontSize = ts.fontSize; st.fontFamily = ts.fontFamily; st.textTransform = ts.textTransform; st.letterSpacing = ts.letterSpacing; st.fontWeight = ts.fontWeight; st.gap = getComputedStyle(src.querySelector('.contacts__phone') || src).columnGap;
+        var mk = src.querySelector('.logo__mark, .contacts__icon, svg'), dm = dst.querySelector('svg');
+        if (mk && dm) {
+          var mr = mk.getBoundingClientRect(); dm.style.width = mr.width + 'px'; dm.style.height = mr.height + 'px';
+          var su = mk.querySelector('use'), du = dm.querySelector('use');
+          if (su && du) { du.setAttribute('href', su.getAttribute('href')); dm.style.transform = getComputedStyle(mk).transform; }
+        }
+      }
+      if (p[2] === 'btn') { st.setProperty('font-size', cs.fontSize, 'important'); st.setProperty('height', r.height + 'px', 'important'); st.setProperty('width', r.width + 'px', 'important'); st.setProperty('padding', '0', 'important'); st.setProperty('justify-content', 'center', 'important'); }
+    });
+  }
+  window.addEventListener('resize', function () { if (navOpen) alignTop(); });
+
   function openNav() {
     if (navOpen) return;
     navOpen = true;
     lastFocus = document.activeElement;
+    alignTop();
     markCurrent();
     nav.classList.add('is-open');
     html.classList.add('nav-open');

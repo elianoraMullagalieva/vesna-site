@@ -337,3 +337,68 @@ html.msg-real.v3 .msg.msg--white .msg__name, html.msg-real.v3 .msg.msg--white .m
   .v3 .nav__call { display: none !important; }
   .v3 .nav__side .nav__cta { width: 100% !important; }
 }
+
+/* ==========================================================================
+   ШАПКА · ДВА ПОЛОЖЕНИЯ (Эли, 04.12)
+   На первом экране, пока не начали листать, — крупная: логотип, телефон и «Заказать звонок» (размер L) крупно.
+   Как только начали листать (html.hdr-mini) — элементы плавно уменьшаются и поднимаются в мини-шапку и дальше
+   так и живут. «Заказать звонок» везде стекло, без сплошной чёрной заливки:
+   над небом первого экрана — ink-35 с линией white-40, над светлыми блоками — темнее (ink-60), над фото и тёмными — ink-18 (кит).
+   ========================================================================== */
+.v3 .site-header { transition: color .35s ease, height .6s cubic-bezier(.22, 1, .36, 1), padding .6s cubic-bezier(.22, 1, .36, 1); }
+.v3 .site-header > * { transition: top .6s cubic-bezier(.22, 1, .36, 1); }
+.v3 .menu-btn, .v3 .logo, .v3 .logo__mark, .v3 .contacts__phone {
+  transition: width .6s cubic-bezier(.22, 1, .36, 1), height .6s cubic-bezier(.22, 1, .36, 1), font-size .6s cubic-bezier(.22, 1, .36, 1), top .6s cubic-bezier(.22, 1, .36, 1), color .35s ease;
+}
+.v3 .site-header .callback {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease,
+    font-size .6s cubic-bezier(.22, 1, .36, 1), padding .6s cubic-bezier(.22, 1, .36, 1), top .6s cubic-bezier(.22, 1, .36, 1) !important;
+}
+.v3 .site-header .callback::before { display: none !important; }
+
+/* мини-положение — те же размеры, что у компактной шапки на плашке */
+.v3.hdr-mini .site-header { height: 72px; --header-y: 36px; }
+@media (min-width: 1024px) {
+  .v3.hdr-mini .site-header { height: 64px; --header-y: 32px; }
+  .v3.hdr-mini .menu-btn { width: 40px; height: 26px; }
+  .v3.hdr-mini .logo { font-size: round(nearest, clamp(0.875rem, calc(20 * var(--ds)), 1.5rem), 1px); }
+  .v3.hdr-mini .logo__mark { width: 26px; height: 26px; }
+  .v3.hdr-mini .contacts__phone { font-size: round(nearest, clamp(1rem, calc(22 * var(--ds)), 1.625rem), 1px); }
+  /* «Заказать звонок»: в крупной шапке — L (22 / 16·24 на 1920), в мини — M (16 / 12·16) */
+  .v3 .site-header .callback { font-size: max(16px, calc(22 * var(--ds))) !important; padding: max(12px, calc(16 * var(--ds))) max(16px, calc(24 * var(--ds))) !important; letter-spacing: -0.02em; }
+  .v3.hdr-mini .site-header .callback { font-size: 16px !important; padding: 12px 16px !important; letter-spacing: 0; }
+}
+@media (min-width: 2200px) {
+  .v3.hdr-mini .site-header { height: calc(64 * var(--ds)); --header-y: calc(32 * var(--ds)); }
+  .v3.hdr-mini .menu-btn { width: calc(40 * var(--ds)); height: calc(26 * var(--ds)); }
+  .v3.hdr-mini .logo__mark { width: calc(26 * var(--ds)); height: calc(26 * var(--ds)); }
+}
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .v3.hdr-mini .site-header { height: 56px; padding-top: 0; }
+}
+
+/* тона стекла кнопки */
+.v3.on-hero .site-header .callback {
+  background: var(--k-ink-35) !important; color: var(--k-paper) !important; border: 1px solid var(--k-white-40) !important;
+  -webkit-backdrop-filter: blur(24px) !important; backdrop-filter: blur(24px) !important;
+}
+.v3.on-hero .site-header .callback:hover { background: var(--k-ink-60) !important; }
+.v3.header-on-light .site-header .callback {
+  background: var(--k-ink-60) !important; color: var(--k-paper) !important; border: 1px solid transparent !important;
+  -webkit-backdrop-filter: blur(24px) !important; backdrop-filter: blur(24px) !important;
+}
+.v3.header-on-light .site-header .callback:hover { background: var(--k-ink-hover) !important; }
+.v3.header-on-light .site-header .callback:active { background: var(--k-ink) !important; color: var(--k-white-60) !important; }
+
+/* ==========================================================================
+   СООБЩЕНИЯ НА КАДРАХ УДОБСТВ (Эли, 04.12): как остальные сообщения — стекло и аватарка соседа,
+   подпись «Чат соседей» без имени. Тон стекла — «чёрное» (ink-35) из кита: кадры светлые (водопад, окна).
+   ========================================================================== */
+html.msg-real.v3 .msg.msg--say { grid-template-columns: auto 1fr; width: max(300px, calc(520 * var(--mu))); }
+html.msg-real.v3 .msg.hs__say, html.msg-real.v3 .msg.hs__say.msg--tone.msg--light {
+  background: var(--k-ink-35) !important; color: var(--k-paper);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+}
+html.msg-real.v3 .hs__say .msg__cap { color: var(--k-white-60) !important; }
+html.msg-real.v3 .hs__say .msg__text { color: var(--k-paper) !important; }
+

@@ -663,6 +663,8 @@
       if (tone !== lastTone) { lastTone = tone; root.style.setProperty('--hdr-bg', tone); }
       var inScene = (!!hero && G.bottom(hero) > line) || (!!m && m.top <= line && m.bottom > line);
       root.classList.toggle('on-hero', !on && inScene && !living);
+      // два положения шапки: крупное — только на первом экране, пока не начали листать; дальше — мини
+      root.classList.toggle('hdr-mini', !(!on && inScene && !living && (window.pageYOffset || 0) < 24));
       // за пределами первого экрана над тёмными блоками — та же компактная шапка, но на тёмном стекле: ни логотип, ни телефон не ложатся на текст
       root.classList.toggle('header-on-dark', !on && (!inScene || living));
       // без подложки: фото во весь экран — гостиная манифеста, карта и кадры квартала

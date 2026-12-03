@@ -72,7 +72,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=63">
+  <link rel="stylesheet" href="v3/css/v3.css?v=64">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -164,17 +164,9 @@
             <span class="story__count">0%</span>
           </div>
           <div class="story__line"><b></b></div>
-          <p class="story__place">
-            <svg class="story__pin" aria-hidden="true"><use href="#i-pin"/></svg>
-            <span>15&nbsp;минут пешком до&nbsp;ВДНХ</span>
-          </p>
         </div>
 
         <div class="hero__content">
-          <a class="glass location hero__fade d-keep" href="#location">
-            <svg class="location__icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            <span>15&nbsp;минут пешком до&nbsp;ВДНХ</span>
-          </a>
 
           <div class="hero__heading hero__fade m-keep">
             <svg class="hero__mark" aria-hidden="true"><use href="#i-mark"/></svg>
@@ -558,11 +550,11 @@
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
           <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" loading="lazy" decoding="async"></figure>
-          <div class="hs__chips"><span class="glass hs__chip hs__chip--gym">230&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Ср&nbsp;· тренировки с&nbsp;соседями</span></div>
+          <div class="hs__chips"><span class="glass hs__chip hs__chip--gym">230&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Групповые каждый день</span></div>
           <h2 class="hs__word hs__word--fit">Спортзал</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="cowork" data-slide="Коворкинг" data-i="3">
-          <figure class="hs__media"><img src="assets/img/v3/cowork.webp" srcset="assets/img/v3/cowork-1280.webp 1280w, assets/img/v3/cowork.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" loading="lazy" decoding="async"></figure>
+          <figure class="hs__media"><img src="assets/img/v3/cowork-b.webp" srcset="assets/img/v3/cowork-b-1280.webp 1280w, assets/img/v3/cowork-b.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" loading="lazy" decoding="async"></figure>
           <div class="hs__chips"><span class="glass hs__chip hs__chip--cowork">120&nbsp;метров<i class="hs__dot" aria-hidden="true"></i>Вт&nbsp;· мафия в&nbsp;20:00</span></div>
           <h2 class="hs__word hs__word--fit">Коворкинг</h2>
         </article>
@@ -1087,11 +1079,11 @@
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
   <script src="v3/js/blocks.js?v=36" defer></script>
-  <script src="v3/js/ui.js?v=8" defer></script>
+  <script src="v3/js/ui.js?v=9" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=28" defer></script>
+  <script src="v3/js/score.js?v=29" defer></script>
 </body>
 </html>

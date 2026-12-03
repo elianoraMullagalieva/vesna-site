@@ -1259,7 +1259,7 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
 #cowork .hs__word--fit { font-size: 20.97vw; }
 .hs__note { position: absolute; left: var(--gutter); top: 25.4%; margin: 0; width: 12.5em; font-size: max(14px, calc(22 * var(--d))); font-weight: 400; line-height: 1.39; letter-spacing: -0.01em; text-transform: uppercase; color: #fff; }
 .hs__chip--pool { position: absolute; left: 50%; top: 41%; transform: translate(-50%, -50%); }
-.hs__chip--gym { position: absolute; left: 32.8%; bottom: 11.1vw; }
+.hs__chip--gym { position: absolute; left: 38.4%; bottom: 11.1vw; }
 .hs__chip--cowork { position: absolute; left: 21.5%; bottom: 11.2vw; }
 @media (max-width: 767.98px) { .hs__text { bottom: 120px; } }
 @media (max-width: 1023.98px) {
@@ -1274,3 +1274,21 @@ html.msg-real.v3 .hero .msg__text { line-height: 1.5; }
   .v3 #cs-title br { display: none; }
   .v3 #fn-title { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: -0.03em; }
 }
+
+/* ==========================================================================
+   ШАПКА · СТЕКЛО В ТОН БЛОКА (Эли, 03.12)
+   Фото во весь экран (первый экран, гостиная, карта, кадры квартала) — без подложки.
+   Белые и серые блоки с элементами — лёгкое полупрозрачное стекло с размытием в цвет блока, текст и кнопка тёмные;
+   тёмные блоки — то же стекло в их тон, всё белое. Цвет блока — --hdr-bg из data-bg (score.js headerTone).
+   ========================================================================== */
+.v3.header-on-light .site-header::before {
+  background: color-mix(in srgb, var(--hdr-bg, #fff) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid rgba(17, 17, 17, .06);
+}
+.v3.header-on-dark .site-header::before {
+  background: color-mix(in srgb, var(--hdr-bg, #0d0d0c) 62%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.v3 .site-header::before { transition: opacity .35s ease, background-color .35s ease; }

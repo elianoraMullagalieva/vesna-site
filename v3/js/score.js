@@ -636,11 +636,13 @@
     var light = $$('[data-light]').filter(function (el) { return el !== mf; });
     var raf = 0, G = window.VesnaGeo, hero = $('.hero'), hh = 0;
     // позиции блоков — из кэша (замер только при смене раскладки), высота шапки — из ResizeObserver
-    var bleeds = $$('[data-bleed]');   // бесшовные кадры во весь экран (лес, небо до верхнего края) — шапка без плашки
-    G.add(light.concat([mf, hero], bleeds).filter(Boolean));
+    var bleeds = $$('[data-bleed]');
+    var toned = $$('main > section[data-bg], footer[data-bg]');   // тон стекла шапки = цвет блока под ней   // бесшовные кадры во весь экран (лес, небо до верхнего края) — шапка без плашки
+    G.add(light.concat([mf, hero], bleeds, toned).filter(Boolean));
     var hdrRO = 'ResizeObserver' in window ? new ResizeObserver(function (e) { hh = e[0].target.offsetHeight; }) : null;
     if (hdrRO) hdrRO.observe(header);
     function box(el) { return { top: G.top(el), bottom: G.bottom(el) }; }
+    var lastTone = '';
     function upd() {
       raf = 0;
       var line = (hh || header.offsetHeight) * 0.6;
@@ -658,15 +660,16 @@
         if (p > 0.6) on = true; else if (p > 0.22) living = true;
       }
       root.classList.toggle('header-on-light', on);
-      if (on) {   // подложка светлой шапки — цвет блока под ней
-        var under = light.concat(mf ? [mf] : []).filter(function (el) { var r = box(el); return r.top <= line && r.bottom > line; })[0];
-        root.style.setProperty('--hdr-bg', (under && under.getAttribute('data-bg')) || '#ffffff');
-      }
+      // подложка шапки — стекло в тон блока под ней: над светлым — светлое (текст тёмный), над тёмным — тёмное (текст белый)
+      var under = toned.filter(function (el) { var r = box(el); return r.top <= line && r.bottom > line; })[0];
+      var tone = (under && under.getAttribute('data-bg')) || (on ? '#ffffff' : '#0d0d0c');
+      if (tone !== lastTone) { lastTone = tone; root.style.setProperty('--hdr-bg', tone); }
       var inScene = (!!hero && G.bottom(hero) > line) || (!!m && m.top <= line && m.bottom > line);
       root.classList.toggle('on-hero', !on && inScene && !living);
       // за пределами первого экрана над тёмными блоками — та же компактная шапка, но на тёмном стекле: ни логотип, ни телефон не ложатся на текст
       root.classList.toggle('header-on-dark', !on && (!inScene || living));
-      root.classList.toggle('header-bleed', !on && bleeds.some(function (el) { var r = box(el); return r.top <= line && r.bottom > line; }));
+      // без подложки: фото во весь экран — гостиная манифеста, карта и кадры квартала
+      root.classList.toggle('header-bleed', !on && (living || bleeds.some(function (el) { var r = box(el); return r.top <= line && r.bottom > line; })));
     }
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     ScrollTrigger.addEventListener('refresh', function () { G.measure(); upd(); });

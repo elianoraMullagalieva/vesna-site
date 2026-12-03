@@ -66,7 +66,7 @@
       '<div class="nav__top">' +
         '<button type="button" class="nav__close" aria-label="Закрыть меню" data-nav-close></button>' +
         '<a class="nav__logo" href="./"><svg aria-hidden="true"><use href="#i-mark"/></svg>Мелон Строй</a>' +
-        '<span class="nav__loc">ЖК «Весна» · 15 минут пешком до ВДНХ</span>' +
+        '<span class="nav__loc">ЖК «Весна»</span>' +
       '</div>' +
       '<ul class="nav__list">' + ITEMS.map(function (it, i) {
         return '<li class="nav__item"><a class="nav__link" href="' + (it.go.charAt(0) === '#' ? it.go : '#map') + '" data-go="' + it.go + '" data-i="' + i + '" style="--i:' + i + '">' +

@@ -409,7 +409,6 @@
         if (idx >= 0) { cur.textContent = '0' + (idx + 1); name.textContent = slides[idx].dataset.slide; }
         slides.forEach(function (s, j) { s.classList.toggle('is-on', j === idx); });
         if (map) map.classList.toggle('is-on', idx < 0);
-        root.classList.toggle('hs-plate', idx >= 0 && slides[idx].getAttribute('data-hdr') === 'plate');   // светлый верх кадра — шапка на плашке
       }
       for (var j = 0; j < n; j++) {
         if (t >= j + MH + 0.9 && !lives[j].played) { lives[j].played = true; lives[j].play(0); }

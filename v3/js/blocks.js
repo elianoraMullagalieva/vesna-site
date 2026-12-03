@@ -14,7 +14,12 @@
   function measure() {
     q = 0;
     G.y = scrollY;
-    list.forEach(function (el) { el._gt = docTop(el); el._gb = el._gt + el.offsetHeight; });
+    list.forEach(function (el) {
+      el._gt = docTop(el);
+      // сама закреплённая сцена тянется на всю распорку (весь пролёт), а не на один экран
+      var sp = el.parentElement, pinned = sp && sp.classList.contains('pin-spacer');
+      el._gb = el._gt + (pinned ? sp.offsetHeight : el.offsetHeight);
+    });
     G.v++;
   }
   function later() { if (!q) q = requestAnimationFrame(measure); }

@@ -72,7 +72,7 @@
   <link rel="stylesheet" href="v3/css/blocks.css?v=48">
   <link rel="stylesheet" href="v3/css/ui.css?v=4">
   <link rel="stylesheet" href="v3/css/v2.css?v=17">
-  <link rel="stylesheet" href="v3/css/v3.css?v=61">
+  <link rel="stylesheet" href="v3/css/v3.css?v=62">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -117,12 +117,11 @@
     </a>
 
     <div class="contacts">
-      <a class="contacts__phone" href="tel:+74951250810">+7 (495) 125-08-10</a>
+      <a class="contacts__phone" href="tel:+74951250810"><svg class="contacts__icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 (495) 125-08-10</span></a>
       <span class="contacts__hours">Ежедневно с&nbsp;9:00 до&nbsp;21:00</span>
     </div>
 
     <a class="glass glass--tint callback" href="#callback">
-      <span class="callback__icon" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
       <span>Заказать звонок</span>
     </a>
   </header>
@@ -552,7 +551,7 @@
           <div class="hs__chips"><span class="glass hs__chip hs__chip--a">Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip hs__chip--b">Зимой лыжи и&nbsp;каток</span></div>
           <p class="hs__word" aria-hidden="true">Парк</p>
         </article>
-        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-hdr="plate" data-i="1">
+        <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-i="1">
           <figure class="hs__media"><img src="assets/img/v3/pool.webp" srcset="assets/img/v3/pool-1280.webp 1280w, assets/img/v3/pool.webp 2048w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" loading="lazy" decoding="async"></figure>
           <div class="hs__text">
             <h2 class="hs__title t-h2"><span class="hs__ln">Бассейн 25&nbsp;метров</span><span class="hs__ln">на&nbsp;30&nbsp;этаже</span></h2>
@@ -1106,12 +1105,12 @@
   <script src="v3/planirovki/draw.js?v=17" defer></script>
   <script src="v3/planirovki/plans.js?v=9" defer></script>
   <script src="v3/js/plans.js?v=21" defer></script>
-  <script src="v3/js/blocks.js?v=33" defer></script>
+  <script src="v3/js/blocks.js?v=34" defer></script>
   <script src="v3/js/ui.js?v=8" defer></script>
   <script src="v3/js/v2.js?v=15" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=26" defer></script>
+  <script src="v3/js/score.js?v=27" defer></script>
 </body>
 </html>

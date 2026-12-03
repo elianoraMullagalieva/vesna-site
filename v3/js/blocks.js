@@ -393,6 +393,9 @@
     cTitle.textContent = d.title;
     cText.textContent = d.text;
     cCount.textContent = (i + 1) + '/' + PLACES.length;
+    // листалка по киту: на первом слайде левая стрелка серая, на последнем — правая
+    card.querySelector('[data-mc-prev]').disabled = i === 0;
+    card.querySelector('[data-mc-next]').disabled = i === PLACES.length - 1;
     if (cFacts) cFacts.innerHTML = (d.facts || []).map(function (f) { return '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>'; }).join('');
     if (cFlats) cFlats.hidden = !d.flats;
   }

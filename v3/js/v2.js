@@ -31,11 +31,12 @@
       if (d.length > 8) s += '-' + d.slice(8, 10);
       return s;
     }
-    input.addEventListener('focus', function () { if (!input.value) input.value = '+7 ('; });
+    // префикс +7 и каретка в конец: иначе после клика каретка может остаться перед «+7» и цифры перепутаются
+    input.addEventListener('focus', function () { if (!input.value) { input.value = '+7 ('; requestAnimationFrame(function () { input.setSelectionRange(input.value.length, input.value.length); }); } });
     input.addEventListener('blur', function () { if (!rest) input.value = ''; });
     input.addEventListener('input', function () {
       var v = input.value, d = v.replace(/\D/g, '');
-      if (v.trim().indexOf('+7') === 0) d = d.slice(1);
+      if (v.indexOf('+7') > -1) d = v.replace('+7', '').replace(/\D/g, '');
       else if (d.length >= 11 && /^[78]/.test(d)) d = d.slice(1);
       if (!rest && (d === '8' || d === '7')) d = '';
       if (d.length > 10 && /^[78]/.test(d)) d = d.slice(1);
@@ -45,15 +46,37 @@
     return { ok: function () { return rest.length === 10; }, reset: function () { rest = ''; } };
   }
 
+  /* Кнопка отправки по киту: загрузка — «Отправляем…» и три точки вместо стрелки, повторно не нажимается;
+     ошибка отправки — текст под кнопкой без красного и «Отправить ещё раз». В демо отправка всегда успешна,
+     состояние ошибки можно посмотреть, добавив к адресу ?form=error */
+  var FORM_FAIL = /[?&]form=error/.test(location.search);
+  function btnState(btn, state, label) {
+    var t = btn.firstElementChild, ar = btn.lastElementChild;
+    if (!btn._label) { btn._label = t.innerHTML; btn._arrow = ar.textContent; }
+    btn.classList.toggle('is-loading', state === 'loading');
+    btn.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
+    t.innerHTML = state === 'loading' ? 'Отправляем…' : (label || btn._label);
+    ar.textContent = state === 'loading' ? '···' : btn._arrow;
+  }
+  window.VesnaBtnState = btnState;
+  window.VesnaFormFail = FORM_FAIL;
+
   $$('[data-form]').forEach(function (form) {
     var name = form.elements.name, phone = form.elements.phone, agree = form.elements.agree;
-    var send = $('.v2-form__send', form), hint = $('.v2-form__hint', form);
+    var send = $('.v2-form__send', form), hint = $('.v2-form__hint', form), err = $('.v2-form__err', form);
     var mask = phoneMask(phone);
     var single = !!$('[data-single]', form);
 
-    function valid() { return name.value.trim().length > 1 && mask.ok() && agree.checked; }
+    // имя — только не пустое; телефон — 10 цифр после +7
+    function okName() { return name.value.trim().length > 0; }
+    function valid() { return okName() && mask.ok() && agree.checked; }
     function sync() { send.setAttribute('aria-disabled', valid() ? 'false' : 'true'); if (valid()) hint.textContent = ''; }
-    [name, phone].forEach(function (i) { i.addEventListener('input', function () { i.closest('.v2-field').classList.remove('is-bad'); sync(); }); });
+    function bad(i, on) { i.closest('.v2-field').classList.toggle('is-bad', on); }
+    // ошибку показываем после ухода из поля, а не во время ввода
+    [name, phone].forEach(function (i) {
+      i.addEventListener('input', function () { i._touched = true; bad(i, false); sync(); });
+      i.addEventListener('blur', function () { if (i._touched) bad(i, i === name ? !okName() : !mask.ok()); });
+    });
     agree.addEventListener('change', function () { agree.closest('.v2-agree').classList.remove('is-bad'); sync(); });
 
     $$('.v2-pill', form).forEach(function (p) {
@@ -66,9 +89,10 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (send.classList.contains('is-loading')) return;
       var miss = [];
-      if (name.value.trim().length < 2) { name.closest('.v2-field').classList.add('is-bad'); miss.push('имя'); }
-      if (!mask.ok()) { phone.closest('.v2-field').classList.add('is-bad'); miss.push('телефон'); }
+      if (!okName()) { bad(name, true); miss.push('имя'); }
+      if (!mask.ok()) { bad(phone, true); miss.push('телефон'); }
       if (!agree.checked) {
         var ag = agree.closest('.v2-agree'); ag.classList.remove('is-bad'); void ag.offsetWidth; ag.classList.add('is-bad');
         miss.push('согласие');
@@ -78,15 +102,30 @@
         (miss[0] === 'имя' ? name : miss[0] === 'телефон' ? phone : agree).focus();
         return;
       }
-      var n = name.value.trim(), ph = phone.value.replace(/ /g, '\u00a0');   // номер не разрывается на две строки
-      var picked = $$('.v2-pill[aria-pressed="true"]', form).map(function (p) { return p.textContent.trim().toLowerCase(); });
-      var text = form.getAttribute('data-form') === 'chat'
-        ? n + ', ссылка на чат придёт в SMS на ' + ph + '.' + (picked.length ? ' Отметили интересы: ' + picked.join(', ') + ' — позовём в нужные группы.' : '')
-        : n + ', менеджер позвонит на ' + ph + ' в рабочее время, чтобы подтвердить бронь. Цена держится 14 дней.';
-      $('[data-done-text]', form).textContent = text;
-      $('.v2-form__body', form).hidden = true;
-      $('.v2-form__done', form).hidden = false;
-      form.classList.add('is-done');
+      if (err) err.hidden = true;
+      btnState(send, 'loading');
+      setTimeout(function () {
+        if (FORM_FAIL) { btnState(send, 'idle', 'Отправить ещё раз'); if (err) err.hidden = false; return; }
+        btnState(send, 'idle');
+        var n = name.value.trim(), ph = phone.value.replace(/ /g, ' ');   // номер не разрывается на две строки
+        var picked = $$('.v2-pill[aria-pressed="true"]', form).map(function (p) { return p.textContent.trim().toLowerCase(); });
+        var text = form.getAttribute('data-form') === 'chat'
+          ? n + ', ссылка на чат придёт в SMS на ' + ph + '.' + (picked.length ? ' Отметили интересы: ' + picked.join(', ') + ' — позовём в нужные группы.' : '') + ' Пока можно выбрать планировку.'
+          : n + ', менеджер позвонит на ' + ph + ' в рабочее время, чтобы подтвердить бронь. Цена держится 14 дней.';
+        $('[data-done-text]', form).textContent = text;
+        $('.v2-form__body', form).hidden = true;
+        $('.v2-form__done', form).hidden = false;
+        form.classList.add('is-done');
+      }, 900);
+    });
+    // «Выбрать планировку» в «Спасибо» — к карточкам каталога
+    var go = $('.v2-form__go', form);
+    if (go) go.addEventListener('click', function (e) {
+      var el = document.querySelector(go.getAttribute('data-go'));
+      if (!el) return;
+      e.preventDefault();
+      var hdr = document.querySelector('.site-header');
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - (hdr ? hdr.offsetHeight : 0) - 24, behavior: 'smooth' });
     });
     sync();
   });
@@ -205,7 +244,9 @@
     }
     function push() {
       var m = MSGS[idx % MSGS.length]; idx++;
-      var el = make(m);
+      var el = make(m), txt = el.querySelector('.ios-note__text');
+      el.classList.add('is-typing'); txt.textContent = 'печатает…';
+      setTimeout(function () { el.classList.remove('is-typing'); txt.textContent = m[1]; layout(); }, 1100);
       el.style.setProperty('--y', '-24px');
       el.style.setProperty('--s', '.94');
       stack.appendChild(el);
@@ -265,13 +306,20 @@
     }
     function fill(input) { var p = (input.value - input.min) / (input.max - input.min) * 100; input.parentNode.style.setProperty('--f', p + '%'); }
 
-    var shownPay = 0, payRaf = 0;
+    var shownPay = 0, payRaf = 0, dimT = 0, payTo = 0, resCard = out.pay.closest('.mg-result');
     function animatePay(to) {
       if (reduce || !shownPay) { shownPay = to; out.pay.textContent = rub(to); return; }
+      payTo = to;
       cancelAnimationFrame(payRaf);
-      var from = shownPay, t0 = performance.now();
+      if (resCard) resCard.classList.add('is-recalc');
+      clearTimeout(dimT);
+      dimT = setTimeout(countUp, 400);
+    }
+    function countUp() {
+      if (resCard) resCard.classList.remove('is-recalc');
+      var from = shownPay, to = payTo, t0 = performance.now();
       (function step(t) {
-        var k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3);
+        var k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3);
         shownPay = from + (to - from) * e;
         out.pay.textContent = rub(Math.round(shownPay / 100) * 100);
         if (k < 1) payRaf = requestAnimationFrame(step); else shownPay = to;

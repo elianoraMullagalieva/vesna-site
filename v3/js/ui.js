@@ -11,24 +11,19 @@
   'use strict';
 
   var html = document.documentElement;
-  var IMG = 'assets/img/';
-  // основные разделы — крупно, с фото при наведении; сцены квартала — второй строкой, мелко
+  // пункты меню по киту (561:444 · «Меню открыто»): 10 разделов, номер слева
   var ITEMS = [
-    { t: 'Квартиры',            go: '#flats',        img: 'v3/hero-1280.webp',              cap: 'Каталог · 12 планировок' },
-    { t: 'Инфраструктура',      go: '#infra',        img: 'blocks/kindergarten-1000.webp',  cap: 'Сад, школа, поликлиника — пешком' },
-    { t: 'Квартал',             go: 'reel:0',        img: 'v3/park-1280.webp',              cap: 'Парк, бассейн, спортзал, коворкинг' },
-    { t: 'Жизнь в квартале',    go: '#life',         img: 'v2/terrace-open.webp',           cap: 'Пробежки, мафия, ужины на террасе' },
-    { t: 'Чат соседей',         go: '#neighbors',    img: 'v2/chat.webp',                   cap: 'Знакомьтесь до новоселья' },
-    { t: 'Способы покупки',     go: '#buy',          img: 'v3/tradein-1280.webp',           cap: '100% оплата, ипотека, трейд-ин' },
-    { t: 'Ипотека',             go: '#mortgage',     img: 'v2/best-lobby.webp',             cap: 'Платёж в трёх банках за минуту' },
-    { t: 'Лучшее в стоимости',  go: '#best',         img: 'v2/best.webp',                   cap: 'Потолки 3,1 м, окна в пол, отделка' },
-    { t: 'Сданные дома',        go: '#built',        img: 'v2/house-tihiy.webp',            cap: '4 дома, последний — раньше срока' },
-    { t: 'Ход стройки',         go: '#construction', img: 'v2/construction.webp',           cap: 'Камера на площадке 24/7' }
+    { t: 'Квартиры',         go: '#flats' },
+    { t: 'Планировки',       go: '#flats .cards' },
+    { t: 'Квартал на карте', go: 'reel:0' },
+    { t: 'Удобства',         go: 'reel:1' },
+    { t: 'Соседи',           go: '#neighbors' },
+    { t: 'Как купить',       go: '#buy' },
+    { t: 'Ипотека',          go: '#mortgage' },
+    { t: 'Сданные дома',     go: '#built' },
+    { t: 'Ход стройки',      go: '#construction' },
+    { t: 'Контакты',         go: '.ft' }
   ];
-  var SCENES = [
-    { t: 'Парк', go: 'reel:1' }, { t: 'Бассейн', go: 'reel:2' }, { t: 'Спортзал', go: 'reel:3' }, { t: 'Коворкинг', go: 'reel:4' }
-  ];
-  var PHONE_ICON = '<svg aria-hidden="true"><use href="#i-phone"/></svg>';
 
   function lock(on) {
     html.classList.toggle('ui-locked', on);
@@ -45,7 +40,7 @@
     var el = document.querySelector(go);
     if (!el) return null;
     var hdr = document.querySelector('.site-header');
-    var off = go === '#flats' || go === '#infra' ? (hdr ? hdr.offsetHeight : 0) * 0.4 : 0;
+    var off = go === '#flats' || go === '#infra' ? (hdr ? hdr.offsetHeight : 0) * 0.4 : go === '#flats .cards' ? (hdr ? hdr.offsetHeight : 0) + 24 : 0;
     return el.getBoundingClientRect().top + window.pageYOffset - off;
   }
   function jump(go) {
@@ -66,51 +61,40 @@
       '<div class="nav__top">' +
         '<button type="button" class="nav__close" aria-label="Закрыть меню" data-nav-close></button>' +
         '<a class="nav__logo" href="./"><svg aria-hidden="true"><use href="#i-mark"/></svg>Мелон Строй</a>' +
-        '<span class="nav__loc">ЖК «Весна»</span>' +
+        '<a class="nav__tel" href="tel:+74951250810" aria-label="Позвонить: +7 (495) 125-08-10"><svg aria-hidden="true"><use href="#i-phone-fill"/></svg><span>+7 (495) 125-08-10</span></a>' +
+        '<button type="button" class="nav__call" data-callback>Заказать звонок</button>' +
       '</div>' +
       '<ul class="nav__list">' + ITEMS.map(function (it, i) {
-        return '<li class="nav__item"><a class="nav__link" href="' + (it.go.charAt(0) === '#' ? it.go : '#map') + '" data-go="' + it.go + '" data-i="' + i + '" style="--i:' + i + '">' +
-          '<span class="nav__num">0' + (i + 1) + '</span><span>' + it.t + '</span></a></li>';
+        return '<li class="nav__item" style="--i:' + i + '"><a class="nav__link" href="' + (it.go.charAt(0) === '#' ? it.go.split(' ')[0] : '#map') + '" data-go="' + it.go + '" data-i="' + i + '">' +
+          '<span class="nav__num">' + (i < 9 ? '0' : '') + (i + 1) + '</span><i class="nav__dot" aria-hidden="true"></i><span>' + it.t + '</span><span class="nav__go" aria-hidden="true">↗</span></a></li>';
       }).join('') + '</ul>' +
-      '<p class="nav__scenes"><span>Внутри квартала</span>' + SCENES.map(function (sc) { return '<a href="#map" class="nav__scene" data-go="' + sc.go + '">' + sc.t + '</a>'; }).join('') + '</p>' +
-      '<div class="nav__media" aria-hidden="true"><span class="nav__cap"></span></div>' +
-      '<div class="nav__foot">' +
-        '<div><a class="nav__phone" href="tel:+74951250810">+7 (495) 125-08-10</a><p class="nav__hours">Ежедневно с 9:00 до 21:00</p></div>' +
-        '<button type="button" class="nav__cta" data-callback>' + PHONE_ICON + 'Заказать звонок</button>' +
+      '<div class="nav__side">' +
+        '<p class="nav__cap">Отдел продаж · ежедневно 9:00–21:00</p>' +
+        '<a class="nav__phone" href="tel:+74951250810">+7 (495) 125-08-10</a>' +
+        '<p class="nav__addr">Москва, Ярославское шоссе · офис на&nbsp;площадке</p>' +
+        '<button type="button" class="nav__cta" data-callback><span>Заказать звонок</span><span aria-hidden="true">↗</span></button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(nav);
 
   var menuBtn = document.querySelector('.menu-btn');
-  var media = nav.querySelector('.nav__media');
-  var cap = nav.querySelector('.nav__cap');
-  var imgs = [], navOpen = false, lastFocus = null;
-  var desktop = window.matchMedia('(min-width: 1024px)');
+  var links = [].slice.call(nav.querySelectorAll('.nav__link'));
+  var navOpen = false, lastFocus = null;
 
-  function buildImgs() {
-    if (imgs.length || !desktop.matches) return;
-    imgs = ITEMS.map(function (it) {
-      var im = new Image();
-      im.alt = '';
-      im.decoding = 'async';
-      im.src = IMG + it.img;
-      media.appendChild(im);
-      return im;
-    });
-  }
-  function show(i) {
-    if (!imgs.length) return;
-    imgs.forEach(function (im, j) { im.classList.toggle('is-on', j === i); });
-    cap.textContent = ITEMS[i].cap;
+  // текущий раздел — последний пункт, чьё начало уже выше середины экрана
+  function markCurrent() {
+    var line = window.pageYOffset + window.innerHeight * 0.5, cur = -1;
+    ITEMS.forEach(function (it, i) { var y = targetY(it.go); if (y != null && y <= line) cur = i; });
+    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   }
 
   function openNav() {
     if (navOpen) return;
     navOpen = true;
     lastFocus = document.activeElement;
-    buildImgs();
-    show(0);
+    markCurrent();
     nav.classList.add('is-open');
+    html.classList.add('nav-open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     lock(true);
     setTimeout(function () { var f = nav.querySelector('.nav__close'); if (f) f.focus({ preventScroll: true }); }, 60);
@@ -119,6 +103,7 @@
     if (!navOpen) return;
     navOpen = false;
     nav.classList.remove('is-open');
+    html.classList.remove('nav-open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     lock(false);
     if (!keepFocus && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -129,20 +114,12 @@
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.addEventListener('click', openNav);
   }
-  nav.addEventListener('mouseover', function (e) {
-    var a = e.target.closest('.nav__link');
-    if (a) show(+a.getAttribute('data-i'));
-  });
-  nav.addEventListener('focusin', function (e) {
-    var a = e.target.closest('.nav__link');
-    if (a) show(+a.getAttribute('data-i'));
-  });
   nav.addEventListener('click', function (e) {
     if (e.target.closest('[data-nav-close]')) { closeNav(); return; }
-    var a = e.target.closest('.nav__link, .nav__scene');
+    var a = e.target.closest('.nav__link');
     if (a) {
       e.preventDefault();
-      // прыжок под закрытым занавесом, потом занавес уезжает вверх
+      // прыжок под закрытым меню, потом фон гаснет за 300 мс
       lock(false);
       jump(a.getAttribute('data-go'));
       closeNav(true);
@@ -168,10 +145,11 @@
         '<h2 class="cb__title" id="cb-title"></h2>' +
         '<p class="cb__sub"></p>' +
         '<p class="cb__flat" hidden><span></span><b></b></p>' +
-        '<label class="cb__field"><span>Имя</span><input name="name" type="text" autocomplete="given-name" maxlength="60"></label>' +
-        '<label class="cb__field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>' +
+        '<label class="cb__field" data-err="Напишите, как к\u00a0вам обращаться"><input name="name" type="text" autocomplete="given-name" maxlength="60" placeholder=" "><span>Имя</span></label>' +
+        '<label class="cb__field" data-err="Нужен номер целиком: +7 и\u00a010 цифр"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Телефон</span></label>' +
         '<label class="cb__agree"><input name="agree" type="checkbox"><span class="cb__box" aria-hidden="true"></span><span>Я даю <a href="#" onclick="return false">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="#" onclick="return false">Политикой обработки персональных данных</a></span></label>' +
         '<button type="submit" class="cb__send"><span>Жду звонка</span><span aria-hidden="true">↗</span></button>' +
+        '<p class="cb__err" aria-live="polite" hidden>Не получилось отправить. Проверьте интернет и нажмите ещё раз — данные сохранились.</p>' +
         '<p class="cb__demo">Демо-версия сайта: заявка никуда не отправляется</p>' +
       '</form>' +
       '<div class="cb__done" hidden>' +
@@ -199,6 +177,7 @@
     form.hidden = false;
     done.hidden = true;
     cb.classList.remove('is-done');
+    if (cbErr) cbErr.hidden = true;
     [].forEach.call(cb.querySelectorAll('.is-bad'), function (el) { el.classList.remove('is-bad'); });
     cbFocus = document.activeElement;
     cbOpen = true;
@@ -220,7 +199,7 @@
   var rest = '';
   function restOf(v) {
     var d = v.replace(/\D/g, '');
-    if (v.trim().indexOf('+7') === 0) d = d.slice(1);
+    if (v.indexOf('+7') > -1) d = v.replace('+7', '').replace(/\D/g, '');
     else if (d.length >= 11 && (d.charAt(0) === '8' || d.charAt(0) === '7')) d = d.slice(1);   // вставили 8 999 … целиком
     return d;
   }
@@ -232,7 +211,7 @@
     return s;
   }
   function digits() { return rest.length; }
-  phone.addEventListener('focus', function () { if (!phone.value) phone.value = '+7 ('; });
+  phone.addEventListener('focus', function () { if (!phone.value) { phone.value = '+7 ('; requestAnimationFrame(function () { phone.setSelectionRange(phone.value.length, phone.value.length); }); } });
   phone.addEventListener('blur', function () { if (!rest) phone.value = ''; });
   phone.addEventListener('input', function () {
     var d = restOf(phone.value);
@@ -242,23 +221,37 @@
     phone.value = fmtPhone(rest);
   });
 
+  var cbSend = form.querySelector('.cb__send'), cbErr = form.querySelector('.cb__err');
+  phone.addEventListener('input', function () { phone._touched = true; phone.parentNode.classList.remove('is-bad'); });
+  phone.addEventListener('blur', function () { if (phone._touched) phone.parentNode.classList.toggle('is-bad', digits() !== 10); });
+  form.elements.agree.addEventListener('change', function () { form.querySelector('.cb__agree').classList.remove('is-bad'); });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (cbSend.classList.contains('is-loading')) return;
     var okPhone = digits() === 10;
     var okAgree = form.elements.agree.checked;
     phone.parentNode.classList.toggle('is-bad', !okPhone);
     form.querySelector('.cb__agree').classList.toggle('is-bad', !okAgree);
     if (!okPhone) { phone.focus(); return; }
     if (!okAgree) return;
-    send();
-    var name = form.elements.name.value.trim();
-    done.querySelector('.cb__title').textContent = name ? 'Спасибо, ' + name + '!' : 'Спасибо!';
-    done.querySelector('.cb__sub').textContent = 'Перезвоним на ' + phone.value.replace(/ /g, '\u00a0') + ' в течение 15 минут в рабочее время.';
-    form.hidden = true;
-    done.hidden = false;
-    cb.classList.add('is-done');
-    form.reset();
-    rest = '';
+    var bs = window.VesnaBtnState || function () {};
+    cbErr.hidden = true;
+    bs(cbSend, 'loading');
+    setTimeout(function () {
+      if (window.VesnaFormFail) { bs(cbSend, 'idle', 'Отправить ещё раз'); cbErr.hidden = false; return; }
+      bs(cbSend, 'idle');
+      send();
+      var name = form.elements.name.value.trim();
+      done.querySelector('.cb__title').textContent = name ? 'Спасибо, ' + name + '!' : 'Спасибо!';
+      done.querySelector('.cb__sub').textContent = 'Перезвоним на ' + phone.value.replace(/ /g, ' ') + ' в течение 15 минут в рабочее время.';
+      form.hidden = true;
+      done.hidden = false;
+      cb.classList.add('is-done');
+      form.reset();
+      rest = '';
+      phone._touched = false;
+    }, 900);
   });
   function send() { /* демо: сюда — отправка в Telegram-бота или CRM */ }
 

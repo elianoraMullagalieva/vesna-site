@@ -73,7 +73,7 @@
 
 /* ---------- КНОПКА · один компонент, радиус 2, ширина по тексту, стрелка ↗ по желанию ----------
    M — Text S 16, поля 12/16, зазор 8 · L — Text M 22, поля 16/24, зазор 12 */
-.v3 .v2-btn, .v3 .by-btn, .v3 .cb__send, .v3 .mg-cta, .v3 .by-sum__go, .v3 .pill-btn, .v3 .nav__cta, .v3 .site-header .callback {
+.v3 .v2-btn, .v3 .by-btn, .v3 .cb__send, .v3 .mg-cta, .v3 .by-sum__go, .v3 .pill-btn, .v3 .nav__cta, .v3 .nav__call, .v3 .site-header .callback {
   display: inline-flex !important; align-items: center; justify-content: flex-start !important; gap: var(--k-8);
   width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important;
   padding: 12px 16px !important; border-radius: var(--k-r-btn) !important;
@@ -88,32 +88,32 @@
 
 /* aria-disabled у форм — мягкое состояние (кнопка нажимается и показывает, что заполнить), выглядит как обычная.
    тёмная: ink → наведение ink-hover → нажата ink + текст white-60 → неактивна ink-18 + текст ink-35 */
-.v3 .v2-btn, .v3 .cb__send, .v3 .by-sum__go, .v3 .pill-btn--dark, .v3 .nav__cta,
+.v3 .v2-btn, .v3 .cb__send, .v3 .by-sum__go, .v3 .pill-btn--dark,
 .v3 .by-card--light .by-btn, .v3 .header-on-light .site-header .callback, .v3.header-on-light .site-header .callback {
   background: var(--k-ink) !important; color: var(--k-paper) !important; border: 0 !important; box-shadow: none !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
-.v3 .v2-btn:hover, .v3 .cb__send:hover, .v3 .by-sum__go:hover, .v3 .pill-btn--dark:hover, .v3 .nav__cta:hover,
+.v3 .v2-btn:hover, .v3 .cb__send:hover, .v3 .by-sum__go:hover, .v3 .pill-btn--dark:hover,
 .v3 .by-card--light .by-btn:hover, .v3.header-on-light .site-header .callback:hover { background: var(--k-ink-hover) !important; opacity: 1; }
-.v3 .v2-btn:active, .v3 .cb__send:active, .v3 .by-sum__go:active, .v3 .pill-btn--dark:active, .v3 .nav__cta:active,
+.v3 .v2-btn:active, .v3 .cb__send:active, .v3 .by-sum__go:active, .v3 .pill-btn--dark:active,
 .v3 .by-card--light .by-btn:active, .v3.header-on-light .site-header .callback:active { background: var(--k-ink) !important; color: var(--k-white-60) !important; }
 .v3 .v2-btn:disabled, .v3 .cb__send:disabled { background: var(--k-ink-18) !important; color: var(--k-ink-35) !important; cursor: not-allowed; }
 
 /* светлая: paper → paper-2 → paper-press → неактивна paper-2 + ink-35 */
-.v3 .mg-cta, .v3 .pill-btn:not(.pill-btn--dark) { background: var(--k-paper) !important; color: var(--k-ink) !important; border: 0 !important; box-shadow: none !important; }
+.v3 .mg-cta, .v3 .nav__cta, .v3 .pill-btn:not(.pill-btn--dark) { background: var(--k-paper) !important; color: var(--k-ink) !important; border: 0 !important; box-shadow: none !important; }
 .v3 .pill-btn:not(.pill-btn--dark) { box-shadow: inset 0 0 0 .8px var(--k-ink-18) !important; }
-.v3 .mg-cta:hover, .v3 .pill-btn:not(.pill-btn--dark):hover { background: var(--k-paper-2) !important; }
-.v3 .mg-cta:active, .v3 .pill-btn:not(.pill-btn--dark):active { background: var(--k-paper-press) !important; }
+.v3 .mg-cta:hover, .v3 .nav__cta:hover, .v3 .pill-btn:not(.pill-btn--dark):hover { background: var(--k-paper-2) !important; }
+.v3 .mg-cta:active, .v3 .nav__cta:active, .v3 .pill-btn:not(.pill-btn--dark):active { background: var(--k-paper-press) !important; }
 .v3 .mg-cta:disabled, .v3 .pill-btn:not(.pill-btn--dark):disabled { background: var(--k-paper-2) !important; color: var(--k-ink-35) !important; }
 
 /* стекло: ink-18 + линия 1 px white-40, blur 24 → наведение ink-35 → нажата ink-60 → неактивна white-10 + линия white-10 + текст white-40.
    «Заказать звонок» в шапке над фото и тёмными блоками = стекло M; над светлыми блоками — тёмная M (стекло на белом не читается). */
-.v3 .by-card:not(.by-card--light) .by-btn, .v3:not(.header-on-light) .site-header .callback {
+.v3 .by-card:not(.by-card--light) .by-btn, .v3:not(.header-on-light) .site-header .callback, .v3 .nav__call {
   background: var(--k-ink-18) !important; color: var(--k-paper) !important; border: 1px solid var(--k-white-40) !important; box-shadow: none !important;
   -webkit-backdrop-filter: blur(24px) !important; backdrop-filter: blur(24px) !important;
 }
-.v3 .by-card:not(.by-card--light) .by-btn:hover, .v3:not(.header-on-light) .site-header .callback:hover { background: var(--k-ink-35) !important; }
-.v3 .by-card:not(.by-card--light) .by-btn:active, .v3:not(.header-on-light) .site-header .callback:active { background: var(--k-ink-60) !important; }
+.v3 .by-card:not(.by-card--light) .by-btn:hover, .v3:not(.header-on-light) .site-header .callback:hover, .v3 .nav__call:hover { background: var(--k-ink-35) !important; }
+.v3 .by-card:not(.by-card--light) .by-btn:active, .v3:not(.header-on-light) .site-header .callback:active, .v3 .nav__call:active { background: var(--k-ink-60) !important; }
 
 /* ---------- ПИЛЮЛЯ · состояния ----------
    стекло: наведение ink-18, нажата ink-35 · обводка на фото: наведение white-10, нажата white-40 ·
@@ -145,3 +145,195 @@ html.msg-real.v3 .msg.msg--white .msg__name, html.msg-real.v3 .msg.msg--white .m
 }
 .v3 .ios-note__name, .v3 .ios-note__time { font-weight: 400; color: var(--k-white-60) !important; }
 .v3 .ios-note__text { color: var(--k-paper) !important; }
+
+/* ==========================================================================
+   ФИНАЛЬНЫЕ КОМПОНЕНТЫ КИТА 561:444 · СОСТОЯНИЯ (Эли, 03.12)
+   ========================================================================== */
+
+/* ---------- 05 · Кнопка: ширина ----------
+   по тексту — везде, кроме карточек, форм и итога расчёта: там по контейнеру, текст слева, стрелка у правого края */
+.v3 .by-btn, .v3 .mg-cta, .v3 .v2-form__send, .v3 .v2-form__go, .v3 .cb__send {
+  width: 100% !important; justify-content: space-between !important; align-self: stretch !important;
+}
+.v3 .mg-cta span:first-child { flex: 1; }
+/* стрелка ↗ при наведении сдвигается на 2 px вправо-вверх */
+.v3 :is(.v2-btn, .by-btn, .cb__send, .mg-cta, .by-sum__go, .nav__cta) > span[aria-hidden="true"]:last-child {
+  display: inline-block; transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.v3 :is(.v2-btn, .by-btn, .cb__send, .mg-cta, .by-sum__go, .nav__cta):hover > span[aria-hidden="true"]:last-child { transform: translate(2px, -2px); }
+/* загрузка: «Отправляем…» и три точки вместо стрелки, кнопка повторно не нажимается */
+.v3 .is-loading { pointer-events: none; cursor: progress; }
+.v3 .v2-btn.is-loading, .v3 .cb__send.is-loading { background: var(--k-ink-hover) !important; color: var(--k-white-60) !important; }
+.v3 .is-loading > span[aria-hidden="true"]:last-child { letter-spacing: .1em; transform: none !important; animation: k-dots 1s steps(2, jump-none) infinite; }
+@keyframes k-dots { 0% { opacity: .35; } 100% { opacity: 1; } }
+
+/* ---------- 05 · Кнопка-ссылка «Выбрать квартиру»: кружок отъезжает на 6 px, линия толще; нажата — тусклее ---------- */
+.v3 .hero__cta, .v3 .mf__cta { transition: box-shadow .25s ease, opacity .2s ease; }
+.v3 .hero__cta:hover, .v3 .mf__cta:hover { box-shadow: 0 1px 0 0 currentColor; }
+.v3 .hero__cta-icon, .v3 .mf__cta-ico { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.v3 .hero__cta:hover .hero__cta-icon, .v3 .mf__cta:hover .mf__cta-ico { transform: translateX(6px); }
+.v3 .hero__cta:active, .v3 .mf__cta:active { opacity: .7; }
+
+/* ---------- 05 · Кнопка-иконка ↗ в квадрате ----------
+   тёмная: ink → ink-hover → ink + стрелка white-60 → неактивна ink-35 · светлая: paper → paper-2 → paper-press → неактивна paper-2 + ink-35 */
+.v3 .v2-thumb__btn { transition: background-color .2s ease, color .2s ease; }
+.v3 .v2-thumb:hover .v2-thumb__btn { background: var(--k-ink-hover); }
+.v3 .v2-thumb:active .v2-thumb__btn { background: var(--k-ink); color: var(--k-white-60); }
+.v3 .cs-escrow:hover .cs-escrow__go, .v3 .mg-bank:not(.is-on):hover .mg-bank__go { background: var(--k-paper-2); }
+.v3 .cs-escrow:active .cs-escrow__go, .v3 .mg-bank:not(.is-on):active .mg-bank__go { background: var(--k-paper-press); }
+.v3 .mg-bank.is-on:hover .mg-bank__go { background: var(--k-ink-hover); }
+
+/* ---------- 06 · Пилюля выбора в форме: обычная (обводка ink-18) → наведение (обводка ink-60) → выбрана (ink) → неактивна (ink-35) ---------- */
+.v3 .v2-pill:not([aria-pressed="true"]):hover { background: transparent !important; border-color: var(--k-ink-60) !important; }
+.v3 .v2-pill[aria-pressed="true"] { transform: none; }
+.v3 .v2-pill:disabled { opacity: 1; color: var(--k-ink-35); border-color: var(--k-ink-18) !important; }
+
+/* ---------- 07 · Поле формы ----------
+   подпись и тонкая линия, без рамки. Пустое — подпись стоит на линии крупно; фокус или заполнено — подпись
+   уменьшается и уходит наверх. Ошибка без красного: линия темнее и толще (ink, 2 px), под ней пояснение.
+   Неактивно — текст и подпись ink-35. Подпись в разметке после поля — так её положение задаёт CSS, без JS. */
+.v3 .v2-field, .v3 .cb__field { position: relative; display: block; padding-top: 18px; background: none !important; }
+.v3 .v2-field input, .v3 .cb__field input {
+  display: block; width: 100%; height: 34px; min-height: 0; margin: 0; padding: 0 0 6px; border: 0; border-radius: 0;
+  border-bottom: 1px solid var(--k-ink-18); background: transparent; box-shadow: none;
+  font: inherit; font-size: 16px; line-height: 28px; color: var(--k-ink); outline: none;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.v3 .v2-field input::placeholder, .v3 .cb__field input::placeholder { color: transparent; }
+.v3 .v2-field > span, .v3 .cb__field > span {
+  position: absolute; left: 0; top: 18px; margin: 0; display: block;
+  font-size: 16px; line-height: 28px; color: var(--k-ink-60); pointer-events: none;
+  transform-origin: 0 0; transition: transform .25s cubic-bezier(.22, 1, .36, 1), color .25s ease;
+}
+.v3 .v2-field input:focus + span, .v3 .v2-field input:not(:placeholder-shown) + span,
+.v3 .cb__field input:focus + span, .v3 .cb__field input:not(:placeholder-shown) + span { transform: translateY(-22px) scale(.8125); }
+.v3 .v2-field input:focus, .v3 .cb__field input:focus { border-color: var(--k-ink); }
+.v3 .v2-field.is-bad input, .v3 .cb__field.is-bad input { border-color: var(--k-ink); box-shadow: 0 1px 0 0 var(--k-ink); }
+.v3 .v2-field.is-bad > span, .v3 .cb__field.is-bad > span { color: var(--k-ink); }
+.v3 .v2-field.is-bad::after, .v3 .cb__field.is-bad::after { content: attr(data-err); display: block; margin-top: 8px; font-size: 13px; line-height: 1.25; color: var(--k-ink); }
+.v3 .v2-field input:disabled, .v3 .cb__field input:disabled { color: var(--k-ink-35); border-color: var(--k-ink-18); }
+.v3 .v2-field input:disabled + span, .v3 .cb__field input:disabled + span { color: var(--k-ink-35); }
+.v3 .v2-field + .v2-field { margin-top: 20px; }
+.v3 .v2-form__title + .v2-field { margin-top: calc(24 * var(--u, 1px)); }
+
+/* ---------- 07 · Чекбокс согласия: пусто (ink-18) → наведение (ink-60) → отмечен (ink, галочка) → ошибка (ink, 2 px); радиус 5 ---------- */
+.v3 .v2-agree__box, .v3 .cb__box { border: 1px solid var(--k-ink-35); border-radius: var(--k-r-check, 5px); }
+.v3 .v2-agree:hover .v2-agree__box, .v3 .cb__agree:hover .cb__box { border-color: var(--k-ink-60); }
+.v3 .v2-agree input:checked + .v2-agree__box, .v3 .cb__agree input:checked + .cb__box { background: var(--k-ink); border-color: var(--k-ink); }
+.v3 .v2-agree.is-bad, .v3 .cb__agree.is-bad { color: var(--k-ink); }
+.v3 .v2-agree.is-bad .v2-agree__box, .v3 .cb__agree.is-bad .cb__box { border: 2px solid var(--k-ink); }
+.v3 .v2-form__hint { color: var(--k-ink); }
+
+/* ---------- 10 · Форма заявки: отправка / спасибо / ошибка отправки ---------- */
+.v3 .v2-form__err, .v3 .cb__err { margin: 12px 0 0; font-size: 13px; line-height: 1.3; color: var(--k-ink); }
+.v3 .v2-form__err[hidden], .v3 .cb__err[hidden] { display: none; }
+.v3 .v2-form__done { justify-content: flex-start; }
+.v3 .v2-form__done .v2-form__title { margin-top: 14px; }
+.v3 .v2-form__done .v2-s { margin-top: 14px; }
+.v3 .v2-form__go { margin-top: 28px; }
+
+/* ---------- 09 · Метка на карте: обычная — знак белым · наведение — знак в тонком белом круге · выбрана — белый круг, знак ink ---------- */
+.v3 .map__pin { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; background-image: none !important; border-radius: 50%; color: #fff; box-shadow: inset 0 0 0 1px transparent; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease; }
+.v3 .map__pin::before, .v3 .map__pin::after { display: none; }
+.v3 .map__pin svg { position: absolute; inset: 22%; width: 56%; height: 56%; pointer-events: none; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35)); }
+.v3 .map__pin:hover, .v3 .map__pin.is-active { animation: none !important; }
+.v3 .map__pin:hover { transform: none; box-shadow: inset 0 0 0 1px #fff; background-color: var(--k-white-10); }
+.v3 .map__pin.is-active { transform: none; background-color: #fff; color: var(--k-ink); box-shadow: none; }
+.v3 .map__pin.is-active svg { filter: none; }
+
+/* ---------- 09 · Листалка: ← 2/5 →; наведение — круг под стрелкой; на первом слайде левая стрелка серая ---------- */
+.v3 .map-card__nav button, .v3 .lf-arrow {
+  display: grid; place-items: center; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0;
+  border: 0 !important; border-radius: 50%; background: transparent; color: var(--k-ink); font-size: 18px; line-height: 1;
+  transition: background-color .2s ease, color .2s ease;
+}
+.v3 .map-card__nav button:hover, .v3 .lf-arrow:hover { background: var(--k-paper-2); color: var(--k-ink); }
+.v3 .map-card__nav button:active, .v3 .lf-arrow:active { background: var(--k-paper-press); }
+.v3 .map-card__nav button:disabled, .v3 .lf-arrow:disabled { opacity: 1; color: var(--k-ink-35); background: transparent; pointer-events: none; }
+.v3 .lf-arrow--next { background: transparent; color: var(--k-ink); }
+
+/* ---------- 09 · Навигация внутри блока «Знакомства / Клубы / Ужины / Дети»: наведение — подчёркивание, нажата — ink-35 ---------- */
+.v3 .v2-crumbs a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s cubic-bezier(.22, 1, .36, 1), color .2s ease; }
+.v3 .v2-crumbs a:hover { background-size: 100% 1px; }
+.v3 .v2-crumbs a:active { color: var(--k-ink-35); }
+
+/* ---------- 10 · Карточки: наведение — тонкая обводка (ink-18 на светлом, white-30 на тёмном), выбрана — обводка 1 px в цвет текста,
+   фото при наведении медленно приближается 1 → 1.03 за 600 мс ---------- */
+.v3 .by-card { transition: box-shadow .3s ease, opacity .3s ease; }
+.v3 .by-card:hover { transform: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.v3 .by-card--light:hover { box-shadow: inset 0 0 0 1px var(--k-ink-18), 0 24px 48px -16px rgba(31, 36, 31, .08); }
+.v3 .by.is-combo .by-card--light, .v3 .by.is-combo .by-card--trade { box-shadow: inset 0 0 0 1px currentColor !important; }
+.v3 .by-photo img, .v3 .ivb-photo img, .v3 .bt-item img { transition: transform .6s cubic-bezier(.22, 1, .36, 1), filter .4s ease; }
+.v3 .by-card:hover .by-photo img, .v3 .ivb-item:hover .ivb-photo img { transform: scale(1.03); }
+
+/* банк: обычная — белая, наведение — обводка ink-18, лучшее предложение — обводка ink, бейдж и тёмная кнопка */
+.v3 .mg-bank { transition: border-color .25s ease, box-shadow .25s ease; }
+.v3 .mg-bank:hover { transform: none; }
+.v3 .mg-bank:not(.is-on):hover { border-color: var(--k-ink-18) !important; box-shadow: inset 0 0 0 1px var(--k-ink-18); }
+.v3 .mg-bank.is-on { box-shadow: inset 0 0 0 1px var(--k-ink); }
+
+/* планировка: наведение — обводка ink-18 и кнопка темнее; нажата — обводка ink; кнопка — тёмный круг со стрелкой → */
+.v3 .card { border-color: rgba(17, 17, 17, .08); transition: border-color .25s ease, box-shadow .25s ease; }
+.v3 .card:hover { transform: none; box-shadow: inset 0 0 0 1px var(--k-ink-18); border-color: var(--k-ink-18); }
+.v3 .card:active, .v3 .card:has(.card__btn:focus-visible) { border-color: var(--k-ink); box-shadow: inset 0 0 0 1px var(--k-ink); }
+.v3 .card .plan-ph--drawn svg { transition: scale .6s cubic-bezier(.22, 1, .36, 1); }
+.v3 .card:hover .plan-ph--drawn svg { scale: 1.03; }
+@media (hover: hover) { .v3 .cards:has(.card:hover) .card:not(:hover) { opacity: 1; } }
+.v3 .card .arrow { width: 44px; height: 44px; border-radius: 50%; background: var(--k-ink); transition: background-color .2s ease; }
+.v3 .card .arrow svg { rotate: 0deg; }
+.v3 .card:hover .arrow { transform: none; background: var(--k-ink-hover); }
+
+/* «Детям»: при наведении пилюля заливается (в макете — ink, текст белый) */
+.v3 .ivb-photo .chip-glass { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+.v3 .ivb-item:hover .ivb-photo .chip-glass { background: var(--k-ink) !important; border-color: var(--k-ink) !important; color: #fff !important; }
+
+/* сданный дом: наведение — фон paper-2; выбран — тёмный бейдж срока, фото в большом кадре */
+.v3 .bt-item { border-radius: 4px; transition: background-color .25s ease, box-shadow .25s ease; }
+.v3 .bt-item:hover { background: var(--k-paper-2); box-shadow: 0 0 0 8px var(--k-paper-2); }
+.v3 .bt-item:hover b { transform: none; }
+
+/* сообщение в чате: «печатает…» до появления текста */
+.v3 .ios-note.is-typing .ios-note__text { color: var(--k-white-60) !important; }
+
+/* ---------- 11 · Калькулятор и фильтры ---------- */
+/* ползунок: белый круг с точкой ink; наведение — тень; перетаскивание — большое кольцо ink-18; неактивен — серый */
+.v3 .mg-range input::-webkit-slider-thumb { width: 18px; height: 18px; min-width: 18px; min-height: 18px; background: radial-gradient(circle, #111 0 3px, #fff 3.5px); box-shadow: 0 0 0 1px var(--k-ink-18), 0 2px 6px rgba(17, 17, 17, .12); transition: box-shadow .2s ease, transform .2s ease; }
+.v3 .mg-range input::-moz-range-thumb { width: 18px; height: 18px; background: radial-gradient(circle, #111 0 3px, #fff 3.5px); box-shadow: 0 0 0 1px var(--k-ink-18), 0 2px 6px rgba(17, 17, 17, .12); }
+.v3 .mg-range input:hover::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--k-ink-35), 0 3px 10px rgba(17, 17, 17, .18); }
+.v3 .mg-range input:active::-webkit-slider-thumb { transform: none; box-shadow: 0 0 0 7px var(--k-ink-18), 0 0 0 1px var(--k-ink-35); }
+.v3 .mg-range input:active::-moz-range-thumb { box-shadow: 0 0 0 7px var(--k-ink-18), 0 0 0 1px var(--k-ink-35); }
+.v3 .mg-range:has(input:disabled) { opacity: .4; }
+.v3 .range__thumb { width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 0; background: var(--k-ink); box-shadow: 0 0 0 1px var(--k-ink); transition: box-shadow .2s ease; }
+.v3 .range__thumb:hover { transform: none; box-shadow: 0 0 0 4px var(--k-ink-18); }
+.v3 .range__thumb.is-drag { transform: none; box-shadow: 0 0 0 7px var(--k-ink-18); }
+
+/* сегмент срока, чип условия, кнопка комнатности, сортировка: обычный — обводка ink-18 · наведение — обводка ink-60 · выбран — ink */
+.v3 .mg-terms button:not([aria-checked="true"]):hover, .v3 .mg-pill:not([aria-pressed="true"]):hover,
+.v3 .chip:not([aria-pressed="true"]):hover, .v3 .sort__btn:hover {
+  background: #fff !important; border-color: var(--k-ink-60) !important; box-shadow: inset 0 0 0 .2px var(--k-ink-60);
+}
+.v3 .sort__btn[aria-expanded="true"] { border-color: var(--k-ink) !important; }
+.v3 .sort__menu li:hover, .v3 .sort__menu li.is-active { background: var(--k-paper-2); }
+
+/* бейджи калькулятора: тёмный (доля взноса), светлый (квартира), с точкой (опция) — мелкие, 13 px, белая заливка без обводки */
+.v3 .mg-chip { height: auto !important; min-height: 0 !important; padding: 5px 10px !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.2 !important; border: 0 !important; box-shadow: none !important; background: #fff !important; color: var(--k-ink) !important; }
+.v3 .mg-chip--btn { cursor: pointer; }
+.v3 .mg-chip--btn:hover { background: var(--k-paper-2) !important; }
+.v3 .mg-chip--btn[aria-pressed="true"] { background: var(--k-ink) !important; color: #fff !important; }
+.v3 .mg-badge { display: inline-block; height: auto; min-height: 0; padding: 4px 9px; border-radius: 999px; background: var(--k-ink); color: #fff; font-size: 13px; font-weight: 400; line-height: 1.2; vertical-align: middle; }
+
+/* итог расчёта: при пересчёте цифры гаснут до 35 % на 400 мс, затем платёж докручивается к новому значению */
+.v3 .mg-result [data-out] { transition: opacity .2s ease; }
+.v3 .mg-result.is-recalc .mg-pay, .v3 .mg-result.is-recalc .mg-dl dd, .v3 .mg-result.is-recalc .mg-legend b { opacity: .35; }
+
+/* кнопка-ссылка в манифесте — тот же компонент, что на первом экране: заглавные, кружок со стрелкой */
+.v3 .mf__cta { display: inline-flex; align-items: center; gap: .45em; text-transform: uppercase; letter-spacing: -0.02em; }
+.v3 .mf__cta .mf__cta-ico { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; border-radius: 50%; background: currentColor; }
+.v3 .mf__cta-ico svg { width: 70%; height: 70%; transform: scaleX(-1); color: var(--mf-cta-arrow, #fff); }
+
+/* меню: светлая кнопка во всю колонку отдела продаж, стекло «Заказать звонок» в верхней строке — только на ПК */
+.v3 .nav__side .nav__cta { margin-top: 24px; width: min(100%, max(320px, calc(437 * var(--d)))) !important; justify-content: space-between !important; }
+@media (max-width: 1023.98px) {
+  .v3 .nav__call { display: none !important; }
+  .v3 .nav__side .nav__cta { width: 100% !important; }
+}

@@ -1355,3 +1355,59 @@ html.msg-real.v3 .msg--say { grid-template-columns: 1fr; width: max(280px, calc(
   .hs__say--pool, .hs__say--gym, .hs__say--cowork { left: 20px; right: auto; top: auto; bottom: calc(19vw + 24px); transform: none; max-width: calc(100% - 40px); }
   #pool .hs__note { bottom: calc(19vw + 140px); }
 }
+
+/* ==========================================================================
+   СЕТКА 70 (Эли, 03.12): на ПК контент всех блоков идёт до 70 px макета от края экрана —
+   по той же линии, что меню и кнопка в шапке (--gutter). Раньше блоки стояли в колонке 1600 (поле 160).
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .v3 .v2-in { width: auto; margin-left: var(--gutter); margin-right: var(--gutter); }
+  .v3 .lf-track { --pad: var(--gutter); }
+  .v3 .lf-card { width: calc((100vw - 2 * var(--gutter) - 48 * var(--u)) / 3); }
+  .v3 .plans { --pl-gut: var(--gutter); }
+  .v3 .infra { padding-left: var(--gutter); padding-right: var(--gutter); }
+}
+
+/* ==========================================================================
+   ПИЛЮЛИ И КНОПКИ ПО КИТУ 561:444 · «06 · Пилюли и чипы» (Эли, 03.12)
+   Пилюля одна на сайт: вид — стекло (тёплое стекло #6B5B51 20 % + линия белая 40 %, blur 10) или обводка;
+   размер S — Text S 16 Light, поля 8/16, линия 0,8; M — Text M 22 Light, поля 8/24, линия 1. На телефоне всё — S.
+   M — только крупные пилюли на больших фото (цены первого экрана, парк). На светлом фоне — пилюля выбора: обводка, Light 16.
+   Метки внутри карточек (номера, «Выгоднее всего», бейджи процента, теги планировок) — не пилюли, остаются как в макете.
+   Кнопки — почти квадратные, радиус 2.
+   ========================================================================== */
+/* размер S — всем */
+.v3 .hero .price, .v3 .hs__chip, .v3 .bs-pill, .v3 .bt-pill, .v3 .cs-live, .v3 .cs-cams button, .v3 .lf-when, .v3 .ivb-photo .chip-glass,
+.v3 .mg-prog, .v3 .by-pill, .v3 .mq__item, .v3 .map__place,
+.v3 .chip, .v3 .by-chip, .v3 .v2-pill, .v3 .mg-pill, .v3 .mg-terms button, .v3 .mg-chip, .v3 .sort__btn {
+  height: auto !important; min-height: 0 !important; padding: 8px 16px !important; border-radius: 999px !important;
+  font-family: var(--font); font-size: 16px !important; font-weight: 300 !important; line-height: 1.23 !important; letter-spacing: 0;
+}
+.v3 .chips[data-filter="rooms"] .chip:not([data-v="s"]) { padding: 8px 0 !important; min-width: calc(1.23em + 16px); justify-content: center; }
+/* вид «стекло» — на фото и тёмных карточках */
+.v3 .hero .price, .v3 .hs__chip.glass, .v3 .bs-pill, .v3 .bt-pill, .v3 .cs-live, .v3 .cs-cams button:not(.is-on), .v3 .lf-when, .v3 .ivb-more,
+.v3 .mg-prog, .v3 .by-card:not(.by-card--light) .by-pill, .v3 .mq__item, .v3 .map__place {
+  background: rgba(107, 91, 81, .2) !important; border: .8px solid rgba(255, 255, 255, .4) !important; box-shadow: none !important; color: #fff !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+/* вид «обводка» — на светлом фоне (пилюли выбора, условия, фильтры) */
+.v3 .chip:not([aria-pressed="true"]), .v3 .by-chip:not(.by-chip--dark), .v3 .v2-pill:not([aria-pressed="true"]):not(.is-on), .v3 .mg-pill:not(.is-on):not([aria-pressed="true"]),
+.v3 .mg-terms button:not([aria-checked="true"]), .v3 .mg-chip:not([aria-pressed="true"]), .v3 .sort__btn, .v3 .by-card--light .by-pill {
+  background: transparent !important; border: .8px solid rgba(17, 17, 17, .2) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+/* обводка на светлых фото инфраструктуры — тёмная линия, размер S */
+.v3 .chip-glass.chip-line { border-width: .8px !important; }
+/* размер M — крупные пилюли на больших фото, только ПК */
+@media (min-width: 1024px) {
+  .v3 .hero .price, .v3 .hs__chip { padding: 8px 24px !important; font-size: 22px !important; line-height: 1.21 !important; letter-spacing: -0.045em; border-width: 1px !important; }
+}
+/* кнопки — радиус 2 везде, включая кнопку в меню */
+.v3 .nav__cta { border-radius: 2px !important; }
+
+/* телефон: пилюли S крупнее прежних 13–14 px — строки с ними переносятся, а не уходят за край */
+@media (max-width: 767.98px) {
+  .v3 .by-combo, .v3 .by-combo__row { align-items: flex-start; flex-wrap: wrap; }
+  .v3 .mg-row__head { flex-wrap: wrap; row-gap: 10px; }
+  .v3 .mg-row__head .mg-chip { margin-top: 0; }
+}

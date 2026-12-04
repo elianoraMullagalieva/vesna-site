@@ -359,11 +359,9 @@
       tl.addLabel('s' + k, at + 1);
       if (p.winter) {
         tl.fromTo(p.winter, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: 'power1.inOut' }, at + 1 + HOLD)
-          .fromTo(p.word, { color: '#ffffff' }, { color: '#111111', duration: 0.45, ease: 'power1.inOut', immediateRender: false }, at + 1 + HOLD)   // на снегу слово «Парк» тёмное — без затемнений на фото
           .addLabel('s' + k + 'w', at + 1 + WX);
-        // телефон и планшет стоя: зимнее сообщение встаёт на место летнего — летнее уходит
-        if (p.say1 && matchMedia('(max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait)').matches)
-          tl.to(p.say1, { autoAlpha: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power1.in' }, at + 1 + HOLD + 0.22);
+        // зимний кадр (Эли, 04.12): летнее сообщение уходит вместе с летом, приходит только зимнее; слово «Парк» остаётся светлым
+        if (p.say1) tl.to(p.say1, { autoAlpha: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power1.in' }, at + 1 + HOLD + 0.22);
         if (p.say2) tl.fromTo(p.say2, { autoAlpha: 0, y: 14, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }, at + 1 + HOLD + 0.4);
       }
     });

@@ -402,3 +402,57 @@ html.msg-real.v3 .msg.hs__say, html.msg-real.v3 .msg.hs__say.msg--tone.msg--ligh
 html.msg-real.v3 .hs__say .msg__cap { color: var(--k-white-60) !important; }
 html.msg-real.v3 .hs__say .msg__text { color: var(--k-paper) !important; }
 
+/* ==========================================================================
+   ПЕРВЫЙ ЭКРАН → ГОСТИНАЯ, ШАПКА, «ЗАКАЗАТЬ ЗВОНОК» (Эли, 04.12, 2-й заход)
+   ========================================================================== */
+/* сообщение первого экрана — вернули тонкую обводку стекла (её перебивал border: 0 из блока «СООБЩЕНИЯ ПО КИТУ») */
+html.msg-real.v3 .hero .msg { border: 1px solid var(--k-white-40) !important; }
+
+/* сцена «семья»: кадра-прямоугольника и манифеста больше нет — гостиная во весь экран и одно сообщение, как на первом экране */
+.v3 .mf__note { position: absolute; z-index: 2; left: var(--gutter, 70px); bottom: max(48px, calc(120 * var(--d, 1px))); }
+html.msg-real.v3 .msg.mf__say {
+  width: max(300px, calc(580 * var(--mu)));
+  background: var(--k-ink-18) !important; color: var(--k-paper); border: 1px solid var(--k-white-40) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+@media (min-width: 1024px) { .v3 .mf__stage > .mf__note { visibility: visible; } }
+@media (max-width: 1023.98px) {
+  .v3 .mf__photo { height: 100svh; }
+  .v3 .mf__photo img { object-position: 56% 50%; }
+  .v3 .mf__note { left: 20px; right: 20px; bottom: 32px; }
+  html.msg-real.v3 .msg.mf__say { width: auto; max-width: 320px; }
+}
+
+/* без теней на шапке: над фото текст и значки чистые (раньше держались мягкой тенью) */
+.v3 .site-header .logo, .v3 .site-header .contacts, .v3 .site-header .callback, .v3 .site-header .contacts__phone { text-shadow: none !important; }
+.v3 .site-header .logo__mark, .v3 .site-header .menu-btn__icon, .v3 .site-header .contacts__icon { filter: none !important; }
+/* компактная шапка на плашке — без линии снизу (читалась как тень); над гостиной — та же лёгкая светлая плашка в тон сцены:
+   на фото есть и тёмный дверной проём, и светлый потолок — тёмный текст держится только на плашке */
+.v3.header-on-light .site-header::before, .v3.header-on-dark .site-header::before { border-bottom-color: transparent !important; box-shadow: none !important; }
+
+/* мини-шапка крупнее (было 64 / логотип 20 / кнопка 16 — мелко) */
+@media (min-width: 1024px) {
+  .v3.hdr-mini .site-header { height: max(72px, calc(92 * var(--ds))); --header-y: max(36px, calc(46 * var(--ds))); }
+  .v3.hdr-mini .menu-btn { width: max(42px, calc(46 * var(--ds))); height: max(28px, calc(30 * var(--ds))); }
+  .v3.hdr-mini .logo { font-size: round(nearest, max(16px, calc(22 * var(--ds))), 1px); }
+  .v3.hdr-mini .logo__mark { width: max(26px, calc(30 * var(--ds))); height: max(26px, calc(30 * var(--ds))); }
+  .v3.hdr-mini .contacts__phone { font-size: round(nearest, max(17px, calc(22 * var(--ds))), 1px); }
+  .v3.hdr-mini .site-header .callback { font-size: max(16px, calc(19 * var(--ds))) !important; padding: max(11px, calc(13 * var(--ds))) max(18px, calc(22 * var(--ds))) !important; }
+}
+
+/* «Заказать звонок» по макету (516:1027): тёплое стекло #6B5B51 20 %, линия 1 px white-30, лёгкий блюр 10, радиус 2.
+   Над светлыми блоками — то же лёгкое стекло, но линия и текст тёмные. Сплошной заливки нет нигде */
+.v3 .site-header .callback { height: auto !important; border-radius: 2px !important; box-shadow: none !important; }
+.v3:not(.header-on-light) .site-header .callback, .v3.on-hero .site-header .callback, .v3.header-on-dark .site-header .callback, .v3 .nav__call {
+  background: var(--k-glass-warm) !important; color: var(--k-paper) !important; border: 1px solid rgba(255, 255, 255, .3) !important;
+  -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important;
+}
+.v3:not(.header-on-light) .site-header .callback:hover, .v3.on-hero .site-header .callback:hover, .v3 .nav__call:hover { background: rgba(107, 91, 81, .38) !important; }
+.v3:not(.header-on-light) .site-header .callback:active, .v3.on-hero .site-header .callback:active, .v3 .nav__call:active { background: rgba(107, 91, 81, .5) !important; }
+.v3.header-on-light .site-header .callback {
+  background: rgba(255, 255, 255, .16) !important; color: var(--k-ink) !important; border: 1px solid rgba(17, 17, 17, .3) !important;
+  -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important;
+}
+.v3.header-on-light .site-header .callback:hover { background: rgba(107, 91, 81, .12) !important; }
+.v3.header-on-light .site-header .callback:active { background: rgba(107, 91, 81, .2) !important; color: var(--k-ink) !important; }
+

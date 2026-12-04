@@ -151,17 +151,15 @@
      ========================================================================== */
   function manifest() {
     var sec = $('#manifest'); if (!sec) return;
-    var photo = $('.mf__photo', sec), img = $('img', photo), frame = $('.mf__c', sec), body = $('.mf__body', sec);
+    var photo = $('.mf__photo', sec), img = $('img', photo), say = $('.mf__say', sec);
     // текст манифеста — на своём месте из лёгкого блюра, без выездов
     var words = gsap.timeline({ paused: true });
-    fog(words, $('.mf__mark', sec), 0, { blur: 10, y: 0, d: 0.8 });
-    fog(words, $$('.mf__ln', sec), 0.1, { blur: 16, y: 0, d: 1.1, step: 0.15 });
-    fog(words, $$('.mf__facts li', sec), 0.6, { blur: 10, y: 0, d: 0.8, step: 0.1 });
+    fog(words, say, 0, { blur: 10, y: 0, d: 0.8 });
     if (!desktop()) {
       var tl = gsap.timeline({ paused: true });
       tl.from(photo, { autoAlpha: 0, duration: 1.2, ease: EASE.photo }, 0.2);
       onEnter(sec, tl, 'top 70%');
-      onEnter(sec, words, 'top 40%');
+      onEnter(sec, words, 'top 20%');
       return;
     }
     // ПК: кадр сменяет кадр на месте; скролл — перемотка (вперёд и назад), без таймеров:
@@ -169,7 +167,7 @@
     // B (?exit=plane) — первый экран уезжает вверх одной плоскостью, под ним уже стоит гостиная
     var PLANE = root.classList.contains('exit-plane');
     var hb = $('.hero__bg'), hf = $('.hero__front');
-    gsap.set([frame, body], { autoAlpha: 0 });
+    gsap.set(say, { autoAlpha: 0 });
     gsap.set(photo, { autoAlpha: PLANE ? 1 : 0 });
     var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
       trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.8,
@@ -181,13 +179,10 @@
         .fromTo(photo, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14 }, 0.2)
         .fromTo(img, { scale: 1.4, filter: 'blur(10px) brightness(1.25)' }, { scale: 1, filter: 'blur(0px) brightness(1)', duration: 0.32, ease: 'power2.out' }, 0.2);
     }
-    var c0 = PLANE ? 0.7 : 0.55;
-    tl.fromTo(frame, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, c0)
-      .set(body, { autoAlpha: 1 }, c0 + 0.05)
-      .fromTo($('.mf__mark', sec), { autoAlpha: 0, filter: 'blur(10px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.1 }, c0 + 0.06)
-      .fromTo($$('.mf__ln', sec), { autoAlpha: 0, filter: 'blur(14px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.12, stagger: 0.04 }, c0 + 0.08)
-      .fromTo($$('.mf__facts li', sec), { autoAlpha: 0, filter: 'blur(8px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.1, stagger: 0.03 }, c0 + 0.16)
-      .to({}, { duration: 1 - (c0 + 0.32) });
+    // гостиная проявилась — следом из лёгкого блюра сообщение соседей, дальше кадр просто стоит
+    var c0 = PLANE ? 0.62 : 0.5;
+    tl.fromTo(say, { autoAlpha: 0, filter: 'blur(10px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.12 }, c0)
+      .to({}, { duration: 1 - (c0 + 0.12) });
   }
 
 
@@ -654,8 +649,11 @@
       var living = false;
       if (m && innerWidth >= 1024 && m.top <= 0 && m.bottom > line) {
         var p = -m.top / Math.max(1, m.height - innerHeight);
-        if (p > 0.6) on = true; else if (p > 0.22) living = true;
+        if (p > 0.22) living = true;
       }
+      // гостиная во весь экран: потолок светлый — шапка тёмным текстом, без подложки и без теней (Эли, 04.12)
+      root.classList.toggle('hdr-clear', living);
+      if (living) on = true;
       root.classList.toggle('header-on-light', on);
       // подложка шапки — стекло в тон блока под ней: над светлым — светлое (текст тёмный), над тёмным — тёмное (текст белый)
       var under = toned.filter(function (el) { var r = box(el); return r.top <= line && r.bottom > line; })[0];

@@ -600,3 +600,35 @@ html.msg-real.v3 .lf-side .msg { width: max(320px, calc(520 * var(--mu))); backg
 @keyframes says-swap { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hs__says .hs__say:nth-child(2) { display: none; } }
 @media (max-width: 1023.98px) { .v3 .lf-count { margin-left: 16px; } }
+
+/* 04.12, ночь (Эли, 548:477): у всех сообщений чата один контур — 1 px white-20, как у сообщения первого экрана (бассейн, спортзал, коворкинг, парк, соседи, «Вся неделя») */
+html.msg-real.v3 body .msg.msg, .v3 body .ios-note.ios-note { border: 1px solid rgba(255, 255, 255, .2) !important; }
+
+/* 04.12, ночь (Эли): блок 09 «Лучшее входит в стоимость»
+   — зачёркнуто только само значение, без длинной линии до правой колонки;
+   — «Обычно в новостройках» и «У нас» ближе на 18 px (колонка 372 → 354);
+   — фото при наведении крупнее: 160×212 → 200×265 */
+.v3 .bs-old { justify-self: start; background: none; text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: currentColor; }
+@media (min-width: 768px) {
+  .v3 .bs-thead, .v3 .bs-row { grid-template-columns: calc(80 * var(--u)) calc(819 * var(--u)) calc(354 * var(--u)) 1fr; }
+}
+@media (min-width: 1024px) { .v3 .bs-float { width: calc(200 * var(--u)); height: calc(265 * var(--u)); } }
+
+/* 04.12, ночь (Эли, эталон 107:6411 «11 — Стройка»): кольца корпусов и шкала этапов
+   — серая дорожка кольца снова видна: полный круг #e2e2de, толщина 8 (внешний 104, внутренний 88);
+   — число 32 Light и подпись ближе друг к другу: число с y 97, подпись с y 132 в карточке 145×214 (#f5f5f3) */
+.v3 .cs-ring { background: #f5f5f3; }
+.v3 .cs-ring circle { stroke-width: 8; }
+.v3 .cs-ring .t { stroke: #e2e2de; }
+.v3 .cs-ring .p { stroke-dasharray: 301.59; stroke-dashoffset: 301.59; }
+.v3 .cs.is-in .cs-ring .p { stroke-dashoffset: calc(301.59 * (1 - var(--p))); }
+.v3 .cs-ring b { top: calc(97 * var(--u)); font-size: max(24px, calc(32 * var(--u))); line-height: 1.28; letter-spacing: -0.03em; }
+.v3 .cs-ring small { top: calc(132 * var(--u)); line-height: 1.17; }
+/* шкала: дорожка #e0e0dd, будущие этапы ink 50 % / сроки 45 %, текущий — сплошная точка 18 и срок ink 80 % */
+.v3 .cs-track { background: #e0e0dd; }
+.v3 .cs-steps li b { color: rgba(17, 17, 17, .5); }
+.v3 .cs-steps li span { color: rgba(17, 17, 17, .45); }
+.v3 .cs-steps li.done b, .v3 .cs-steps li.now b { color: #111; }
+.v3 .cs-steps li.now span { color: rgba(17, 17, 17, .8); }
+.v3 .cs-steps li.now::before { border: 0; box-shadow: none; margin: -8px 0 0 -9px; }
+.v3 .cs-steps li:not(.done):not(.now)::before { border-color: rgba(17, 17, 17, .25); }

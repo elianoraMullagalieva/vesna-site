@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="v3/css/ui.css?v=7">
   <link rel="stylesheet" href="v3/css/v2.css?v=18">
   <link rel="stylesheet" href="v3/css/v3.css?v=70">
-  <link rel="stylesheet" href="v3/css/kit.css?v=26">
+  <link rel="stylesheet" href="v3/css/kit.css?v=27">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -950,9 +950,9 @@
           <div class="cs-side">
             <div class="cs-side__head v2-cap" data-a="fade" style="--dl:260ms"><span>Готовность корпусов</span><span class="v2-mute2" data-today>на сегодня</span></div>
             <div class="cs-rings">
-              <div class="cs-ring" data-a="fade" style="--dl:320ms"><p class="v2-s">Корпус&nbsp;1</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="46"/><circle class="p" cx="52" cy="52" r="46" style="--p:.647"/></svg><b>11</b><small>из&nbsp;17&nbsp;эт.</small></div>
-              <div class="cs-ring" data-a="fade" style="--dl:380ms"><p class="v2-s">Корпус&nbsp;2</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="46"/><circle class="p" cx="52" cy="52" r="46" style="--p:.353"/></svg><b>6</b><small>из&nbsp;17&nbsp;эт.</small></div>
-              <div class="cs-ring is-zero" data-a="fade" style="--dl:440ms"><p class="v2-s">Корпус&nbsp;3</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="46"/></svg><b>0</b><small>котлован</small></div>
+              <div class="cs-ring" data-a="fade" style="--dl:320ms"><p class="v2-s">Корпус&nbsp;1</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="48"/><circle class="p" cx="52" cy="52" r="48" style="--p:.647"/></svg><b>11</b><small>из&nbsp;17&nbsp;эт.</small></div>
+              <div class="cs-ring" data-a="fade" style="--dl:380ms"><p class="v2-s">Корпус&nbsp;2</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="48"/><circle class="p" cx="52" cy="52" r="48" style="--p:.353"/></svg><b>6</b><small>из&nbsp;17&nbsp;эт.</small></div>
+              <div class="cs-ring is-zero" data-a="fade" style="--dl:440ms"><p class="v2-s">Корпус&nbsp;3</p><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="t" cx="52" cy="52" r="48"/></svg><b>0</b><small>котлован</small></div>
             </div>
             <ul class="cs-docs v2-s">
               <li data-a="fade" style="--dl:460ms"><a href="#" onclick="return false"><span>Проектная декларация</span><span class="cs-doc__m">PDF · 2,4 МБ</span><span aria-hidden="true">↓</span></a></li>

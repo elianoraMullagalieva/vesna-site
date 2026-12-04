@@ -376,12 +376,6 @@ html.msg-real.v3 .msg.msg--white .msg__name, html.msg-real.v3 .msg.msg--white .m
   -webkit-backdrop-filter: blur(24px) !important; backdrop-filter: blur(24px) !important;
 }
 .v3.on-hero .site-header .callback:hover { background: var(--k-ink-60) !important; }
-.v3.header-on-light .site-header .callback {
-  background: var(--k-ink-60) !important; color: var(--k-paper) !important; border: 1px solid transparent !important;
-  -webkit-backdrop-filter: blur(24px) !important; backdrop-filter: blur(24px) !important;
-}
-.v3.header-on-light .site-header .callback:hover { background: var(--k-ink-hover) !important; }
-.v3.header-on-light .site-header .callback:active { background: var(--k-ink) !important; color: var(--k-white-60) !important; }
 
 /* ==========================================================================
    СООБЩЕНИЯ НА КАДРАХ УДОБСТВ (Эли, 04.12): как остальные сообщения — стекло и аватарка соседа,

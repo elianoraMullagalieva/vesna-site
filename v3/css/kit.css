@@ -233,13 +233,6 @@ html.msg-real.v3 .msg.msg--white .msg__name, html.msg-real.v3 .msg.msg--white .m
 .v3 .v2-form__go { margin-top: 28px; }
 
 /* ---------- 09 · Метка на карте: обычная — знак белым · наведение — знак в тонком белом круге · выбрана — белый круг, знак ink ---------- */
-.v3 .map__pin { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; background-image: none !important; border-radius: 50%; color: #fff; box-shadow: inset 0 0 0 1px transparent; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease; }
-.v3 .map__pin::before, .v3 .map__pin::after { display: none; }
-.v3 .map__pin svg { position: absolute; inset: 22%; width: 56%; height: 56%; pointer-events: none; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35)); }
-.v3 .map__pin:hover, .v3 .map__pin.is-active { animation: none !important; }
-.v3 .map__pin:hover { transform: none; box-shadow: inset 0 0 0 1px #fff; background-color: var(--k-white-10); }
-.v3 .map__pin.is-active { transform: none; background-color: #fff; color: var(--k-ink); box-shadow: none; }
-.v3 .map__pin.is-active svg { filter: none; }
 
 /* ---------- 09 · Листалка: ← 2/5 →; наведение — круг под стрелкой; на первом слайде левая стрелка серая ---------- */
 .v3 .map-card__nav button, .v3 .lf-arrow {
@@ -496,8 +489,8 @@ html.msg-real.v3 .hero .msg, html.msg-real.v3 .msg.mf__say { border-color: rgba(
   background: transparent !important; color: var(--k-ink) !important; border: 1px solid rgba(17, 17, 17, .3) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
-.v3.on-hero .site-header .callback:hover { background: rgba(107, 91, 81, .12) !important; }
-.v3.on-hero .site-header .callback:active { background: rgba(107, 91, 81, .2) !important; }
+.v3.on-hero .site-header .callback:hover { background: rgba(17, 17, 17, .08) !important; }
+.v3.on-hero .site-header .callback:active { background: rgba(17, 17, 17, .12) !important; }
 
 /* бассейн: сообщение M слева (x 82, y 337 на 1920×1122), тон «тёплое» без линии */
 @media (min-width: 768px) and (orientation: landscape), (min-width: 1200px) {
@@ -513,9 +506,16 @@ html.msg-real.v3 .msg.hs__say.msg--warm { background: var(--k-glass-warm) !impor
 }
 
 
-/* сообщение Оли на кадре семьи (512:1377 / 610:729): справа по полю 70, y 150 — под шапкой, над картиной и окном; внизу оно закрывало девочку */
-@media (min-width: 1024px) {
-  .v3 .mf__note { left: auto; right: var(--gutter, 70px); bottom: auto; top: max(110px, calc(150 * var(--d, 1px))); }
-}
 /* сообщения на кадрах квартала — «Чёрное» ink-35 (кроме тёплого на бассейне), сильнее общего правила ink-18 */
 html.msg-real.v3 .hs__chips .msg.hs__say:not(.msg--warm) { background: var(--k-ink-35) !important; }
+
+/* 04.12, 19:16 (Эли): крупная шапка первого экрана на 15 px выше — кнопка и телефон не упираются в верх дома */
+@media (min-width: 1024px) {
+  .v3:not(.hdr-mini) .site-header { --header-y: round(nearest, calc(63 * var(--d)), 1px); }
+}
+/* кадр с семьёй: шапка без плашки, белая, как над остальными фото; сообщение Оли — внизу слева.
+   Потолок светлый — верх кадра чуть приглушён мягким переходом, чтобы белые логотип и телефон читались без теней у текста */
+.v3 .mf__photo::after { content: ""; position: absolute; inset: 0 0 auto; height: max(140px, calc(200 * var(--d, 1px))); background: linear-gradient(180deg, rgba(17, 17, 17, .32), rgba(17, 17, 17, 0)); pointer-events: none; }
+
+
+/* метки на карте (Эли, 04.12): как было — плюс на белой сердцевине в стеклянном кольце и мягкая волна, сразу видно, что нажимается (стили — blocks.css) */

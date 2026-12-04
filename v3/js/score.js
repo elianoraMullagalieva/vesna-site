@@ -651,9 +651,7 @@
         var p = -m.top / Math.max(1, m.height - innerHeight);
         if (p > 0.22) living = true;
       }
-      // гостиная во весь экран: потолок светлый — шапка тёмным текстом, без подложки и без теней (Эли, 04.12)
-      root.classList.toggle('hdr-clear', living);
-      if (living) on = true;
+      // гостиная во весь экран — шапка белая без плашки (header-bleed ниже), как над остальными фото (Эли, 04.12)
       root.classList.toggle('header-on-light', on);
       // подложка шапки — стекло в тон блока под ней: над светлым — светлое (текст тёмный), над тёмным — тёмное (текст белый)
       var under = toned.filter(function (el) { var r = box(el); return r.top <= line && r.bottom > line; })[0];

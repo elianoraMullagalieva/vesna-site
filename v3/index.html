@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="v3/css/ui.css?v=7">
   <link rel="stylesheet" href="v3/css/v2.css?v=18">
   <link rel="stylesheet" href="v3/css/v3.css?v=70">
-  <link rel="stylesheet" href="v3/css/kit.css?v=15">
+  <link rel="stylesheet" href="v3/css/kit.css?v=17">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -491,15 +491,15 @@
           <div class="map__canvas" data-map-canvas>
             <img class="map__img" src="assets/img/blocks/map-aerial.webp?v=1" srcset="assets/img/blocks/map-aerial-1280.webp 1280w, assets/img/blocks/map-aerial-1600.webp 1600w, assets/img/blocks/map-aerial.webp?v=1 2048w" sizes="max(100vw, 178vh)" width="2048" height="1152" alt="Квартал с высоты: три корпуса среди леса, двор с детской площадкой, садик, школа и поликлиника" loading="lazy" decoding="async">
             <!-- точки: координаты в % от картинки; порядок = порядок листания стрелками -->
-            <button class="map__pin" type="button" style="--x:44.7%;--y:78.5%" data-i="0" aria-label="Детский сад"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:55.3%;--y:67.5%" data-i="1" aria-label="Детская площадка"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:89.5%;--y:35.5%" data-i="2" aria-label="Школа"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:25.3%;--y:81%" data-i="3" aria-label="Площадка для малышей"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:76.5%;--y:82%" data-i="4" aria-label="Поликлиника"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:27%;--y:44%" data-i="5" aria-label="Корпус 1"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:46.7%;--y:33%" data-i="6" aria-label="Корпус 2"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:69.7%;--y:45%" data-i="7" aria-label="Корпус 3"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
-            <button class="map__pin" type="button" style="--x:47%;--y:17%" data-i="8" aria-label="Бассейн и детская чаша"><svg aria-hidden="true"><use href="#i-mark"/></svg></button>
+            <button class="map__pin" type="button" style="--x:44.7%;--y:78.5%" data-i="0" aria-label="Детский сад"></button>
+            <button class="map__pin" type="button" style="--x:55.3%;--y:67.5%" data-i="1" aria-label="Детская площадка"></button>
+            <button class="map__pin" type="button" style="--x:89.5%;--y:35.5%" data-i="2" aria-label="Школа"></button>
+            <button class="map__pin" type="button" style="--x:25.3%;--y:81%" data-i="3" aria-label="Площадка для малышей"></button>
+            <button class="map__pin" type="button" style="--x:76.5%;--y:82%" data-i="4" aria-label="Поликлиника"></button>
+            <button class="map__pin" type="button" style="--x:27%;--y:44%" data-i="5" aria-label="Корпус 1"></button>
+            <button class="map__pin" type="button" style="--x:46.7%;--y:33%" data-i="6" aria-label="Корпус 2"></button>
+            <button class="map__pin" type="button" style="--x:69.7%;--y:45%" data-i="7" aria-label="Корпус 3"></button>
+            <button class="map__pin" type="button" style="--x:47%;--y:17%" data-i="8" aria-label="Бассейн и детская чаша"></button>
           </div>
         </div>
 
@@ -1074,6 +1074,6 @@
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=35" defer></script>
+  <script src="v3/js/score.js?v=36" defer></script>
 </body>
 </html>

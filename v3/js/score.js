@@ -349,7 +349,7 @@
         .fromTo(p.media, { scale: 1.12 }, { scale: 1, duration: 0.8, ease: 'power2.out' }, at + HOLD + 0.02)
         .fromTo(p.word, { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.35, ease: 'power2.out' }, at + 0.55)
         .fromTo(p.lines, { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.3, stagger: 0.05, ease: 'power2.out' }, at + 0.6)
-        .fromTo(p.soft, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22, stagger: 0.04 }, at + 0.72);
+        .fromTo(p.soft, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, stagger: 0.09 }, at + 0.7);
       tl.addLabel('s' + k, at + 1);
     });
     tl.to({}, { duration: 0.4 }).addLabel('end');           // последний кадр: дальше сцена отпускает

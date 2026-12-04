@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="v3/css/ui.css?v=7">
   <link rel="stylesheet" href="v3/css/v2.css?v=18">
   <link rel="stylesheet" href="v3/css/v3.css?v=70">
-  <link rel="stylesheet" href="v3/css/kit.css?v=9">
+  <link rel="stylesheet" href="v3/css/kit.css?v=10">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -546,12 +546,12 @@
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
           <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" loading="lazy" decoding="async"></figure>
-          <div class="hs__chips"><div class="msg msg--say hs__say hs__say--gym"><span class="msg__ava"><img src="assets/img/v2/ava/a10.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Чат соседей · 12&nbsp;мин</span><span class="msg__text">Зал на&nbsp;230&nbsp;метров, групповые тренировки каждый день</span></span></div></div>
+          <div class="hs__chips"><div class="msg msg--say hs__say hs__say--gym"><span class="msg__ava"><img src="assets/img/v2/ava/a12.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Чат соседей · 12&nbsp;мин</span><span class="msg__text">Зал на&nbsp;230&nbsp;метров, групповые тренировки каждый день</span></span></div></div>
           <h2 class="hs__word hs__word--fit">Спортзал</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="cowork" data-slide="Коворкинг" data-i="3">
           <figure class="hs__media"><img src="assets/img/v3/cowork-b.webp" srcset="assets/img/v3/cowork-b-1280.webp 1280w, assets/img/v3/cowork-b.webp 2048w" sizes="100vw" alt="Коворкинг: стеклянные перегородки, диваны и рабочие места" loading="lazy" decoding="async"></figure>
-          <div class="hs__chips"><div class="msg msg--say hs__say hs__say--cowork"><span class="msg__ava"><img src="assets/img/v2/ava/a14.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Чат соседей · вчера</span><span class="msg__text">Во&nbsp;вторник в&nbsp;20:00 мафия, на&nbsp;120&nbsp;метрах места хватит всем</span></span></div></div>
+          <div class="hs__chips"><span class="glass hs__chip hs__chip--cw">120&nbsp;метров · 40+&nbsp;рабочих мест</span><div class="hs__says"><div class="msg msg--say msg--s hs__say hs__say--cw"><span class="msg__ava"><img src="assets/img/v2/ava/a7.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Дима, корпус&nbsp;1 · вчера</span><span class="msg__text">Мафия по&nbsp;вторникам</span></span></div><div class="msg msg--say msg--s hs__say hs__say--cw"><span class="msg__ava"><img src="assets/img/v2/ava/a1.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Катя · сегодня</span><span class="msg__text">Нетворкинг-вечера по&nbsp;четвергам</span></span></div></div></div>
           <h2 class="hs__word hs__word--fit">Коворкинг</h2>
         </article>
         </div>
@@ -582,7 +582,7 @@
         <div class="v2-headrow v2-headrow--h2 lf-head">
           <h2 class="v2-h2" id="lf-title" data-lines style="--dl:0ms">Вся неделя<br>уже расписана</h2>
           <div class="lf-side msgs" aria-label="Переписка соседей">
-            <div class="msg" data-a="fade" style="--dl:200ms"><span class="msg__ava"><img src="assets/img/v2/ava/a1.webp?v=3" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Аня, корпус 2</b><span class="msg__time">2 мин назад</span></span><span class="msg__text">Кто в&nbsp;субботу на&nbsp;пробежку? Потом можно кофе в&nbsp;лобби</span></span></div>
+            <div class="msg" data-a="fade" style="--dl:200ms"><span class="msg__ava"><img src="assets/img/v2/ava/a9.webp?v=4" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Аня, корпус 2</b><span class="msg__time">2 мин назад</span></span><span class="msg__text">Кто в&nbsp;субботу на&nbsp;пробежку? Потом можно кофе в&nbsp;лобби</span></span></div>
           </div>
         </div>
         <div class="lf-track" data-life tabindex="0" aria-label="События соседей, листаются вбок">
@@ -1070,10 +1070,10 @@
   <script src="v3/js/plans.js?v=21" defer></script>
   <script src="v3/js/blocks.js?v=37" defer></script>
   <script src="v3/js/ui.js?v=11" defer></script>
-  <script src="v3/js/v2.js?v=16" defer></script>
+  <script src="v3/js/v2.js?v=17" defer></script>
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=33" defer></script>
+  <script src="v3/js/score.js?v=34" defer></script>
 </body>
 </html>

@@ -456,3 +456,34 @@ html.msg-real.v3 .msg.mf__say {
 .v3.header-on-light .site-header .callback:hover { background: rgba(107, 91, 81, .12) !important; }
 .v3.header-on-light .site-header .callback:active { background: rgba(107, 91, 81, .2) !important; color: var(--k-ink) !important; }
 
+/* ==========================================================================
+   ВЕСНА v4 (04.12) · сообщение «чат соседей» 548:477, размеры S / M, тон «Чёрное» = ink-35
+   ========================================================================== */
+/* размер S (= M × 0,755): фото 53, подпись 11,3, текст 16,6, отступы 13,6 / 21 / 13,6 / 13,6, радиус 20 */
+html.msg-real.v3 .msg.msg--s {
+  width: max(260px, calc(347 * var(--mu)));
+  padding: max(11px, calc(13.6 * var(--mu))) max(16px, calc(21 * var(--mu))) max(11px, calc(13.6 * var(--mu))) max(11px, calc(13.6 * var(--mu)));
+  column-gap: max(10px, calc(12.8 * var(--mu))); border-radius: 20px;
+}
+html.msg-real.v3 .msg--s .msg__ava { width: max(40px, calc(53 * var(--mu))); height: max(40px, calc(53 * var(--mu))); }
+html.msg-real.v3 .msg--s .msg__cap { font-size: max(11px, calc(11.3 * var(--mu))) !important; }
+html.msg-real.v3 .msg--s .msg__text { font-size: max(14px, calc(16.6 * var(--mu))) !important; line-height: 1.24; letter-spacing: -0.02em; }
+
+/* коворкинг B 516:1007: пилюля «Стекло M» по центру над диваном; справа у кабинета два сообщения, шаг 16, правый край по полю 70 */
+.hs__chip--cw { position: absolute; left: 50%; top: 35.7%; transform: translateX(-50%); white-space: nowrap; }
+.hs__says { position: absolute; z-index: 2; right: var(--gutter, 70px); top: 33.9%; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.hs__says .hs__say { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; }
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .hs__chip--cw { top: 18%; }
+  .hs__says { left: var(--gutter, 20px); right: auto; top: auto; bottom: calc(19vw + 24px); align-items: flex-start; gap: 12px; }
+  .hs__says .hs__say { max-width: none; }
+}
+
+/* «Соседи появятся раньше ключей»: уведомления — тёмное стекло S (ink-35), как на бассейне */
+.v3 .ios-note { background: var(--k-ink-35) !important; border-radius: 20px !important; }
+.v3 .ios-note__name, .v3 .ios-note__time { font-size: max(11px, calc(11.3 * var(--ds))) !important; }
+.v3 .ios-note__text { font-size: max(14px, calc(16.6 * var(--ds))) !important; line-height: 1.24 !important; }
+
+/* карточки способа покупки: выбранная — обводка 2 px ink */
+.v3 .by.is-combo .by-card--light, .v3 .by.is-combo .by-card--trade { box-shadow: inset 0 0 0 2px var(--k-ink) !important; }
+

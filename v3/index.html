@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="v3/css/ui.css?v=7">
   <link rel="stylesheet" href="v3/css/v2.css?v=18">
   <link rel="stylesheet" href="v3/css/v3.css?v=70">
-  <link rel="stylesheet" href="v3/css/kit.css?v=11">
+  <link rel="stylesheet" href="v3/css/kit.css?v=15">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -536,12 +536,12 @@
               <li><b class="t-h3"><span data-n="3000">3&nbsp;000</span> га</b><span class="t-cap">леса в&nbsp;черте Москвы</span></li>
             </ul>
             </div>
-          <div class="hs__chips"><span class="glass hs__chip hs__chip--a"><i class="hs__dot" aria-hidden="true"></i>Летом велосипеды и&nbsp;прогулки</span><span class="glass hs__chip hs__chip--b"><i class="hs__dot" aria-hidden="true"></i>Зимой лыжи и&nbsp;каток</span></div>
+          <div class="hs__chips"><div class="msg msg--say msg--s hs__say hs__say--park1"><span class="msg__ava"><img src="assets/img/v2/ava/a15.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Маша, корпус&nbsp;1 · сейчас</span><span class="msg__text">Летом велосипеды и&nbsp;прогулки</span></span></div><div class="msg msg--say msg--s hs__say hs__say--park2"><span class="msg__ava"><img src="assets/img/v2/ava/a14.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Денис · сейчас</span><span class="msg__text">Зимой лыжи и&nbsp;каток</span></span></div></div>
           <p class="hs__word" aria-hidden="true">Парк</p>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="pool" data-slide="Бассейн" data-i="1">
           <figure class="hs__media"><img src="assets/img/v3/pool.webp?v=6" srcset="assets/img/v3/pool-1280.webp?v=6 1280w, assets/img/v3/pool.webp?v=6 1920w" sizes="100vw" alt="Мама с дочкой в бассейне у водопада, панорамные окна" loading="lazy" decoding="async"></figure>
-          <div class="hs__chips"><p class="hs__note">2&nbsp;бассейна&nbsp;— взрослый и&nbsp;детский</p><div class="msg msg--say hs__say hs__say--pool"><span class="msg__ava"><img src="assets/img/v2/ava/a6.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Чат соседей · сейчас</span><span class="msg__text">Дорожки по&nbsp;25&nbsp;метров, а&nbsp;по&nbsp;понедельникам&nbsp;— йога у&nbsp;воды</span></span></div></div>
+          <div class="hs__chips"><div class="msg msg--say msg--warm hs__say hs__say--pool"><span class="msg__ava"><img src="assets/img/v2/ava/a-mama.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Чат соседей · 12&nbsp;мин</span><span class="msg__text">2&nbsp;бассейна&nbsp;— детский и&nbsp;взрослый на&nbsp;23&nbsp;метра и&nbsp;лаундж-зона</span></span></div></div>
           <h2 class="hs__word hs__word--fit">Бассейн</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
@@ -1074,6 +1074,6 @@
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=34" defer></script>
+  <script src="v3/js/score.js?v=35" defer></script>
 </body>
 </html>

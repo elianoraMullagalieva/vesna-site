@@ -632,3 +632,13 @@ html.msg-real.v3 body .msg.msg, .v3 body .ios-note.ios-note { border: 1px solid 
 .v3 .cs-steps li.now span { color: rgba(17, 17, 17, .8); }
 .v3 .cs-steps li.now::before { border: 0; box-shadow: none; margin: -8px 0 0 -9px; }
 .v3 .cs-steps li:not(.done):not(.now)::before { border-color: rgba(17, 17, 17, .25); }
+
+/* 05.12 — низкие широкие экраны (шире 16:9: 1280×600, 1366×657, 1536×730, 1920×950, 2560×1300):
+   кадр первого экрана не поднимается выше, чем на 16:9 — крыша башни остаётся ≈150 px макета под шапкой, кнопка и телефон на небе */
+@media (min-width: 1024px) {
+  .v3 .hero__photo, .v3 .hero__front-photo, .v3 .hero__soft { top: max(calc(100% - 1240 * var(--d)), calc(-160 * var(--d))); }
+}
+/* кольца корпусов: число и подпись считаются от центра кольца (у кольца нижний предел 84 px — на низких экранах оно крупнее шкалы) */
+.v3 .cs-ring { --rc: calc(72 * var(--u) + max(42px, 52 * var(--u))); --fb: max(24px, calc(32 * var(--u))); }
+.v3 .cs-ring b { font-size: var(--fb); top: calc(var(--rc) - 0.84 * var(--fb)); }
+.v3 .cs-ring small { top: calc(var(--rc) + 0.25 * var(--fb)); }

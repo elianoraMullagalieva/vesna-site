@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="v3/css/ui.css?v=7">
   <link rel="stylesheet" href="v3/css/v2.css?v=18">
   <link rel="stylesheet" href="v3/css/v3.css?v=70">
-  <link rel="stylesheet" href="v3/css/kit.css?v=18">
+  <link rel="stylesheet" href="v3/css/kit.css?v=25">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -529,8 +529,9 @@
         <div class="hs__track">
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="park" data-slide="Парк" data-i="0">
           <figure class="hs__media"><img src="assets/img/v3/park.webp" srcset="assets/img/v3/park-1280.webp 1280w, assets/img/v3/park.webp 2048w" sizes="100vw" alt="Вечерний Лосиный остров: дорожка вдоль реки, девушка читает на траве" loading="lazy" decoding="async"></figure>
+          <figure class="hs__media hs__media--winter" aria-hidden="true"><img src="assets/img/v3/park-winter.webp" srcset="assets/img/v3/park-winter-1280.webp 1280w, assets/img/v3/park-winter.webp 2048w" sizes="100vw" alt="" loading="lazy" decoding="async"></figure>
           <div class="hs__text">
-            <h2 class="hs__title t-h2" id="park-title"><span class="hs__ln">Лосиный остров</span><span class="hs__ln">начинается за&nbsp;двором</span></h2>
+            <h2 class="hs__title t-h2" id="park-title"><span class="hs__ln">Парк прямо</span><span class="hs__ln">за&nbsp;окном</span></h2>
             <ul class="hs__stats">
               <li><b class="t-h3"><span data-n="6">6</span> мин</b><span class="t-cap">до парка</span></li>
               <li><b class="t-h3"><span data-n="3000">3&nbsp;000</span> га</b><span class="t-cap">леса в&nbsp;черте Москвы</span></li>
@@ -545,7 +546,7 @@
           <h2 class="hs__word hs__word--fit">Бассейн</h2>
         </article>
         <article class="hs__slide" tabindex="0" role="button" aria-haspopup="dialog" data-hs-open id="gym" data-slide="Спортзал" data-i="2">
-          <figure class="hs__media"><img src="assets/img/v3/gym.webp" srcset="assets/img/v3/gym-1280.webp 1280w, assets/img/v3/gym.webp 2048w" sizes="100vw" alt="Спортзал вечером: тренажёры у окон с видом на квартал" loading="lazy" decoding="async"></figure>
+          <figure class="hs__media"><img src="assets/img/v3/gym2.webp" srcset="assets/img/v3/gym2-1280.webp 1280w, assets/img/v3/gym2.webp 1920w" sizes="100vw" alt="Спортзал у панорамных окон: беговые дорожки, зеркальная стена, мама с дочкой у гантелей" loading="lazy" decoding="async"></figure>
           <div class="hs__chips"><div class="msg msg--say hs__say hs__say--gym"><span class="msg__ava"><img src="assets/img/v2/ava/a12.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="msg__main"><span class="msg__cap">Чат соседей · 12&nbsp;мин</span><span class="msg__text">Зал на&nbsp;230&nbsp;метров, групповые тренировки каждый день</span></span></div></div>
           <h2 class="hs__word hs__word--fit">Спортзал</h2>
         </article>
@@ -580,7 +581,7 @@
     <section class="v2 lf" id="life" data-seq data-light data-bg="#ffffff" aria-labelledby="lf-title">
       <div class="v2-in">
         <div class="v2-headrow v2-headrow--h2 lf-head">
-          <h2 class="v2-h2" id="lf-title" data-lines style="--dl:0ms">Вся неделя<br>уже расписана</h2>
+          <h2 class="v2-h2" id="lf-title" data-lines style="--dl:0ms">Вся неделя уже продумана<br>и&nbsp;расписана за&nbsp;вас</h2>
           <div class="lf-side msgs" aria-label="Переписка соседей">
             <div class="msg" data-a="fade" style="--dl:200ms"><span class="msg__ava"><img src="assets/img/v2/ava/a9.webp?v=4" alt="" width="64" height="64" decoding="async"></span><span class="msg__main"><span class="msg__head"><b class="msg__name">Аня, корпус 2</b><span class="msg__time">2 мин назад</span></span><span class="msg__text">Кто в&nbsp;субботу на&nbsp;пробежку? Потом можно кофе в&nbsp;лобби</span></span></div>
           </div>
@@ -600,7 +601,7 @@
               <p class="lf-who v2-cap" data-a="fade" style="--dl:500ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a7.webp?v=4" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a3.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a14.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="22">22</b> соседа играют</span></p>
             </li>
             <li class="lf-card" style="--dl:380ms">
-              <div class="lf-photo" data-a="curtain" style="--dl:380ms"><img src="assets/img/v2/terrace-open.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="lf-when" data-a="pop" style="--dl:580ms">Раз в&nbsp;месяц&nbsp;·&nbsp;19:00</span></div>
+              <div class="lf-photo" data-a="curtain" style="--dl:380ms"><img src="assets/img/v3/dinner-1280.webp" alt="" loading="lazy" decoding="async" style="object-position:42% 50%"><span class="lf-when" data-a="pop" style="--dl:580ms">Раз в&nbsp;месяц&nbsp;·&nbsp;19:00</span></div>
               <h3 class="v2-h4 lf-title" data-a="fade" style="--dl:460ms">Ужины на&nbsp;террасе</h3>
               <p class="v2-cap lf-meta" data-a="fade" style="--dl:520ms">общий стол на&nbsp;30&nbsp;этаже</p>
               <p class="lf-who v2-cap" data-a="fade" style="--dl:580ms"><span class="nb-faces" aria-hidden="true"><i><img src="assets/img/v2/ava/a9.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a2.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i><i><img src="assets/img/v2/ava/a16.webp?v=3" alt="" width="64" height="64" loading="lazy" decoding="async"></i></span><span><b data-countup="38">38</b> соседей за&nbsp;столом</span></p>
@@ -636,8 +637,8 @@
           <div class="lf-progress" aria-hidden="true"><i></i></div>
           <div class="lf-nav" data-a="fade" style="--dl:760ms">
             <span class="lf-count v2-cap" aria-live="polite"><b data-lf-cur>01</b> / <span data-lf-total>07</span></span>
-            <button type="button" class="lf-arrow" data-lf="-1" aria-label="Назад">←</button>
-            <button type="button" class="lf-arrow lf-arrow--next" data-lf="1" aria-label="Вперёд">→</button>
+            <button type="button" class="lf-arrow lf-arrow--prev" data-lf="-1" aria-label="Назад"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
+            <button type="button" class="lf-arrow lf-arrow--next" data-lf="1" aria-label="Вперёд"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
           </div>
         </div>
       </div>
@@ -1074,6 +1075,6 @@
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="v3/js/score.js?v=36" defer></script>
+  <script src="v3/js/score.js?v=38" defer></script>
 </body>
 </html>

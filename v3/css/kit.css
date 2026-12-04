@@ -523,3 +523,86 @@ html.msg-real.v3 .hs__chips .msg.hs__say:not(.msg--warm) { background: var(--k-i
 html.msg-real.v3 .msg.mf__say { width: max(300px, calc(460 * var(--mu))); }
 html.msg-real.v3 .mf__say .msg__text { line-height: 1.5; }
 @media (min-width: 1024px) { .v3 .mf__note { bottom: max(32px, calc(70 * var(--d, 1px))); } }
+
+/* ==========================================================================
+   04.12, 20:00 (Эли, «ИТОГОВЫЙ ДИЗАЙН» 512:1317): парк, спортзал, коворкинг
+   ========================================================================== */
+/* парк: летний кадр → со скроллом зимний (тот же экран, кадр проявляется поверх) */
+.hs__media--winter { z-index: 0; opacity: 0; visibility: hidden; }
+#park .hs__text, #park .hs__chips, #park .hs__word { z-index: 2; }
+/* «Летом велосипеды и прогулки» — над заголовком по полю 70 (макет: y 623–703, заголовок с 788);
+   «Зимой лыжи и каток» — справа по полю 70, над словом «Парк» (макет: y 788–868 на 1920×1082) */
+.hs__say--park1 { left: var(--gutter, 70px); top: auto; bottom: calc(var(--gutter, 70px) + 302 * var(--d, 1px)); }
+.hs__say--park2 { left: auto; right: var(--gutter, 70px); top: auto; bottom: calc(214 * var(--d, 1px)); }
+/* спортзал (623:644): сообщение M ниже — x 715, низ на 229 от низа кадра 1920×1122 */
+.hs__say--gym { left: 37.24%; bottom: 11.93vw; }
+/* коворкинг: пилюля «120 метров · 40+ рабочих мест» — по центру над словом (x 776–1144, низ на 230 от низа) */
+.hs__chip--cw { top: auto; bottom: 11.98vw; }
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .hs__say--park1 { left: var(--gutter, 20px); right: auto; top: auto; bottom: calc(120px + 150px); }
+  .hs__say--park2 { left: auto; right: var(--gutter, 20px); top: auto; bottom: calc(120px + 150px + 92px); }
+  .hs__say--gym { left: var(--gutter, 20px); bottom: calc(19vw + 24px); }
+  .hs__chip--cw { top: auto; bottom: calc(19vw + 24px); }
+}
+
+/* ==========================================================================
+   04.12, 20:05 (Эли, 604:701): «Вся неделя уже продумана и расписана за вас»
+   ========================================================================== */
+/* сообщение Ани — тон «Белое»: серая подложка paper-2 без тени, ширина 520, по верху заголовка */
+.v3 .lf .lf-head { align-items: flex-start; }
+.v3 .lf-side.msgs { margin: calc(10 * var(--u)) 0 0; }
+html.msg-real.v3 .lf-side .msg { width: max(320px, calc(520 * var(--mu))); background: var(--k-paper-2) !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* лента: карточка 582 × фото 444, шаг 24; лента уходит за правый край — край четвёртой карточки виден, понятно, что листается */
+.v3 .lf-track { margin-top: calc(73 * var(--u)); }
+@media (min-width: 768px) { .v3 .lf-photo { height: calc(444 * var(--u)); } }
+@media (min-width: 1024px) {
+  .v3 .lf-track { margin-right: calc(-1 * var(--gutter)); }
+  .v3 .lf-list { padding-right: var(--gutter); }
+  .v3 .lf-card { width: calc(582 * var(--u)); }
+}
+/* низ: «Хочу в эту компанию ↓» · трек 5 px (ink-18) с линией 2 px · 01 / 07 · две круглые стрелки как у карточек планировок */
+.v3 .lf-foot { grid-template-columns: auto 1fr auto auto; gap: 0; margin-top: calc(42 * var(--u)); }
+.v3 .lf-progress { align-self: center; height: max(3px, calc(5 * var(--u))); margin: 0 calc(50 * var(--u)) 0 calc(75 * var(--u)); background: rgba(17, 17, 17, .18); }
+.v3 .lf-progress i { top: 50%; height: 2px; margin-top: -1px; }
+.v3 .lf-nav { gap: 8px; }
+.v3 .lf-count { margin-right: calc(56 * var(--u)); }
+.v3 .lf .lf-arrow {
+  width: max(40px, calc(48 * var(--u))); height: max(40px, calc(48 * var(--u))); min-width: 0; min-height: 0;
+  border-radius: 50%; border: 0 !important; background: var(--k-paper-2); color: var(--k-ink);
+  transition: background-color .2s ease, color .2s ease;
+}
+.v3 .lf .lf-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.v3 .lf .lf-arrow--prev svg { transform: scaleX(-1); }
+.v3 .lf .lf-arrow--prev:hover { background: var(--k-paper-press); color: var(--k-ink); }
+.v3 .lf .lf-arrow--next { background: var(--k-ink); color: #fff; }
+.v3 .lf .lf-arrow--next:hover { background: var(--k-ink-hover); color: #fff; }
+.v3 .lf .lf-arrow:disabled { opacity: 1; background: var(--k-paper-2); color: var(--k-ink-35); pointer-events: none; }
+@media (max-width: 1023.98px) {
+  .v3 .lf-foot { grid-template-columns: 1fr auto; row-gap: 18px; }
+  .v3 .lf-go { grid-column: 1 / -1; justify-self: start; }
+  .v3 .lf-progress { margin: 0 24px 0 0; }
+  .v3 .lf-count { margin-right: 16px; }
+}
+
+/* 04.12 (Эли, «Карточка корпуса» 571:2545): число этажей и подпись подтянуты к центру кольца — число с y 96, подпись с y 128 в карточке 145×214 */
+.v3 .cs-ring b { top: calc(96 * var(--u)); line-height: 0.92; }
+.v3 .cs-ring small { top: calc(128 * var(--u)); line-height: 1.17; }
+/* телефон и планшет стоя: пилюля коворкинга — наверху кадра (внизу стоят два сообщения); зимний кадр сдвинут влево — под заголовком и цифрами тёмная вода, а не снег */
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  .hs__chip--cw { top: 16%; bottom: auto; }
+  .hs__media--winter img { object-position: 28% 50%; }
+}
+/* 04.12 (Эли): на телефоне два сообщения на кадре сменяют друг друга на одном месте и чуть крупнее — не тесно и не мелко */
+@media (max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait) {
+  html.msg-real.v3 .hs__chips .msg.msg--s { width: min(360px, calc(100vw - 40px)); padding: 14px 22px 14px 14px; gap: 14px; }
+  html.msg-real.v3 .hs__chips .msg--s .msg__ava { width: 52px; height: 52px; }
+  html.msg-real.v3 .hs__chips .msg--s .msg__cap { font-size: 12px !important; }
+  html.msg-real.v3 .hs__chips .msg--s .msg__text { font-size: 16px !important; line-height: 1.3; }
+  .hs__say--park2 { left: var(--gutter, 20px); right: auto; bottom: calc(120px + 150px); }
+  .hs__says { display: grid; }
+  .hs__says .hs__say { grid-area: 1 / 1; animation: says-swap 9s ease-in-out infinite; }
+  .hs__says .hs__say:nth-child(2) { animation-delay: -4.5s; }
+}
+@keyframes says-swap { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hs__says .hs__say:nth-child(2) { display: none; } }
+@media (max-width: 1023.98px) { .v3 .lf-count { margin-left: 16px; } }

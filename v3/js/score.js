@@ -323,24 +323,29 @@
     function parts(s) {
       if (s === map) return { out: [mHead].concat($$('.map__hint, .map__places', map)).filter(Boolean) };   // точки — классом .pins-off в tick()
       return {
-        word: $('.hs__word', s), lines: $$('.hs__ln', s), media: $('.hs__media', s),
-        soft: $$('.hs__stats li, .hs__note, .hs__chip, .hs__say, .hs__msg', s),
+        word: $('.hs__word', s), lines: $$('.hs__ln', s), media: $$('.hs__media', s), winter: $('.hs__media--winter', s),
+        say1: $('.hs__say--park1', s), say2: $('.hs__say--park2', s),
+        soft: $$('.hs__stats li, .hs__note, .hs__chip, .hs__say:not(.hs__say--park1):not(.hs__say--park2), .hs__msg', s),
         out: $$('.hs__text, .hs__chips, .hs__msg, .hs__word', s)
       };
     }
     slides.forEach(function (sl, i) { gsap.set(sl, { zIndex: i + 2, '--m': 0 }); });
+    // парк (Эли, 04.12): сначала лето — текст, потом «Летом велосипеды»; следующий шаг скролла — кадр сменяется на зиму
+    // и приходит «Зимой лыжи и каток». Зима — свой шаг сцены, поэтому кадры после парка сдвинуты на WX.
+    var WX = 0.8, starts = [], acc = MH;
+    slides.forEach(function (sl) { starts.push(acc); acc += 1 + ($('.hs__media--winter', sl) ? WX : 0); });
 
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: sec, pin: pin, start: 'top top', scrub: 0.9, anticipatePin: 1, invalidateOnRefresh: true,
-        end: function () { return '+=' + innerHeight * ((n + MH) * 1.1 + 0.4); }
+        end: function () { return '+=' + innerHeight * ((n + MH + WX) * 1.1 + 0.4); }
       },
       onUpdate: tick
     });
     tl.addLabel('map', 0);
     slides.forEach(function (sl, k) {
-      var at = k + MH, prev = k ? slides[k - 1] : map, p = parts(sl), q = prev ? parts(prev) : null;
+      var at = starts[k], prev = k ? slides[k - 1] : map, p = parts(sl), q = prev ? parts(prev) : null;
       // уходит текущий: текст гаснет на месте, кадр чуть приближается
       if (q) tl.to(q.out, { autoAlpha: 0, duration: 0.25, ease: 'power1.in' }, at + HOLD);
       if (q && q.media) tl.to(q.media, { scale: 1.06, duration: 0.8, ease: 'power1.in' }, at + HOLD);
@@ -350,7 +355,17 @@
         .fromTo(p.word, { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.35, ease: 'power2.out' }, at + 0.55)
         .fromTo(p.lines, { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.3, stagger: 0.05, ease: 'power2.out' }, at + 0.6)
         .fromTo(p.soft, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, stagger: 0.09 }, at + 0.58);
+      if (p.say1) tl.fromTo(p.say1, { autoAlpha: 0, y: 14, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }, at + 0.8);
       tl.addLabel('s' + k, at + 1);
+      if (p.winter) {
+        tl.fromTo(p.winter, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: 'power1.inOut' }, at + 1 + HOLD)
+          .fromTo(p.word, { color: '#ffffff' }, { color: '#111111', duration: 0.45, ease: 'power1.inOut', immediateRender: false }, at + 1 + HOLD)   // на снегу слово «Парк» тёмное — без затемнений на фото
+          .addLabel('s' + k + 'w', at + 1 + WX);
+        // телефон и планшет стоя: зимнее сообщение встаёт на место летнего — летнее уходит
+        if (p.say1 && matchMedia('(max-width: 767.98px), (max-width: 1199.98px) and (orientation: portrait)').matches)
+          tl.to(p.say1, { autoAlpha: 0, filter: 'blur(8px)', duration: 0.15, ease: 'power1.in' }, at + 1 + HOLD + 0.22);
+        if (p.say2) tl.fromTo(p.say2, { autoAlpha: 0, y: 14, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }, at + 1 + HOLD + 0.4);
+      }
     });
     tl.to({}, { duration: 0.4 }).addLabel('end');           // последний кадр: дальше сцена отпускает
 
@@ -396,17 +411,18 @@
     var last = -2, pinsOff = false;
     function tick() {
       var t = tl.time(), idx = -1;
-      for (var k = 0; k < n; k++) if (t >= k + MH + 0.6) idx = k;
+      for (var k = 0; k < n; k++) if (t >= starts[k] + 0.6) idx = k;
       if (idx !== last) {
         last = idx;
         slides.forEach(function (s, j) { s.classList.toggle('is-on', j === idx); });
         if (map) map.classList.toggle('is-on', idx < 0);
       }
       for (var j = 0; j < n; j++) {
-        if (t >= j + MH + 0.9 && !lives[j].played) { lives[j].played = true; lives[j].play(0); }
-        if (t < j + MH + 0.3 && lives[j].played) lives[j].played = false;
+        if (t >= starts[j] + 0.9 && !lives[j].played) { lives[j].played = true; lives[j].play(0); }
+        if (t < starts[j] + 0.3 && lives[j].played) lives[j].played = false;
       }
-      if (openSlide && Math.abs(t - tl.labels['s' + (+openSlide.dataset.i)]) > 0.15) close();
+      if (openSlide) { var oi = +openSlide.dataset.i, la = tl.labels['s' + oi], lw = tl.labels['s' + oi + 'w'];
+        if (Math.abs(t - la) > 0.15 && !(lw != null && t >= la - 0.15 && t <= lw + 0.15)) close(); }
       if (map) { var off = t > MH + HOLD; if (off !== pinsOff) { pinsOff = off; map.classList.toggle('pins-off', off); } }
       if (map && t > MH + HOLD && map.classList.contains('has-open')) { var x = $('[data-mc-close]', map); if (x) x.click(); }
     }

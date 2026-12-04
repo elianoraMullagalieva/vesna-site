@@ -447,7 +447,7 @@ html.msg-real.v3 .msg.mf__say {
   background: var(--k-glass-warm) !important; color: var(--k-paper) !important; border: 1px solid rgba(255, 255, 255, .3) !important;
   -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important;
 }
-.v3:not(.header-on-light) .site-header .callback:hover, .v3.on-hero .site-header .callback:hover, .v3 .nav__call:hover { background: rgba(107, 91, 81, .38) !important; }
+.v3:not(.header-on-light) .site-header .callback:hover, .v3.on-hero .site-header .callback:hover, .v3 .nav__call:hover { background: rgba(107, 91, 81, .35) !important; }
 .v3:not(.header-on-light) .site-header .callback:active, .v3.on-hero .site-header .callback:active, .v3 .nav__call:active { background: rgba(107, 91, 81, .5) !important; }
 .v3.header-on-light .site-header .callback {
   background: rgba(255, 255, 255, .16) !important; color: var(--k-ink) !important; border: 1px solid rgba(17, 17, 17, .3) !important;

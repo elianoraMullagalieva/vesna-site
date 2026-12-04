@@ -519,3 +519,7 @@ html.msg-real.v3 .hs__chips .msg.hs__say:not(.msg--warm) { background: var(--k-i
 
 
 /* метки на карте (Эли, 04.12): как было — плюс на белой сердцевине в стеклянном кольце и мягкая волна, сразу видно, что нажимается (стили — blocks.css) */
+/* 04.12, 19:26 (Эли): сообщение на кадре семьи — та же плашка, что на первом экране (ширина 460, межстрочный 1,5), и ниже — по полю 70 от низа */
+html.msg-real.v3 .msg.mf__say { width: max(300px, calc(460 * var(--mu))); }
+html.msg-real.v3 .mf__say .msg__text { line-height: 1.5; }
+@media (min-width: 1024px) { .v3 .mf__note { bottom: max(32px, calc(70 * var(--d, 1px))); } }

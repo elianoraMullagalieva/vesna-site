@@ -642,3 +642,6 @@ html.msg-real.v3 body .msg.msg, .v3 body .ios-note.ios-note { border: 1px solid 
 .v3 .cs-ring { --rc: calc(72 * var(--u) + max(42px, 52 * var(--u))); --fb: max(24px, calc(32 * var(--u))); }
 .v3 .cs-ring b { font-size: var(--fb); top: calc(var(--rc) - 0.84 * var(--fb)); }
 .v3 .cs-ring small { top: calc(var(--rc) + 0.25 * var(--fb)); }
+
+/* «Заказать звонок» в шапке — круглая (Элианора, 30.12); остальные кнопки остаются с радиусом 2 */
+.v3 .site-header .callback { border-radius: var(--k-r-pill) !important; }

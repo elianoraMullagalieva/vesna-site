@@ -523,8 +523,8 @@
     }
     watch(cam, function (v) { clearInterval(clockT); if (v) { tickClock(); clockT = setInterval(tickClock, 1000); } });
     var VIEWS = {
-      '2': { z: 1, ox: '50%', oy: '50%', label: 'Камера 02 · Корпус 1 · Вид с севера', name: 'Корпус 1', meta: 'монолит · 11 из 17 этажей', archive: false },
-      '1': { z: 1.55, ox: '72%', oy: '42%', label: 'Камера 01 · Корпус 2 · Вид с юга', name: 'Корпус 2', meta: 'монолит · 6 из 17 этажей', archive: false },
+      '2': { z: 1, ox: '50%', oy: '50%', label: 'Камера 02 · Корпус 1 · Вид с севера', name: 'Корпус 1', meta: 'монолит · 11 из 24 этажей', archive: false },
+      '1': { z: 1.55, ox: '72%', oy: '42%', label: 'Камера 01 · Корпус 2 · Вид с юга', name: 'Корпус 2', meta: 'монолит · 6 из 30 этажей', archive: false },
       'archive': { z: 1.25, ox: '80%', oy: '75%', label: 'Архив · 5 ноября · Корпус 3', name: 'Корпус 3', meta: 'котлован · фундаментная плита', archive: true }
     };
     $$('[data-view]', cam).forEach(function (b) {

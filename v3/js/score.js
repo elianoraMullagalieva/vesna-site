@@ -726,6 +726,25 @@
     if (y != null && Math.abs(y - scrollY) > 2) window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
   }
   addEventListener('load', function () { setTimeout(function () { ScrollTrigger.refresh(); toHash(); }, 60); });
+  /* каталог отфильтровали, раскрылся блок: высота страницы другая — пересчитываем, где появляются блоки ниже,
+     иначе последним (подвал с контактами) не хватает скролла и они остаются невидимыми.
+     refresh(true) ждёт конца прокрутки — страница под пальцем не дёргается.
+     Сцены первого экрана, манифеста и квартала не слушаем: их высота зависит только от окна */
+  if ('ResizeObserver' in window) addEventListener('load', function () {
+    var seen = new Map(), t = 0;
+    var ro = new ResizeObserver(function (list) {
+      var moved = false;
+      list.forEach(function (e) {
+        var hh = Math.round(e.contentRect.height), was = seen.get(e.target);
+        if (was !== undefined && Math.abs(was - hh) > 1) moved = true;
+        seen.set(e.target, hh);
+      });
+      if (!moved) return;
+      clearTimeout(t);
+      t = setTimeout(function () { ScrollTrigger.refresh(true); }, 200);
+    });
+    $$('main > section').forEach(function (s) { if (!s.matches('.hero, #manifest, #kvartal')) ro.observe(s); });
+  });
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
     requestAnimationFrame(function () { requestAnimationFrame(start); });

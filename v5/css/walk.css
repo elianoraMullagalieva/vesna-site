@@ -1,0 +1,68 @@
+/* Блок 2b — три интерьера одной квартиры: оттенок, комната и вход в 3D-прогулку */
+.walk { --g: 16px; position: relative; scroll-margin-top: 88px; background: #fff; color: #111; padding: 120px var(--g) 0; }
+.walk .iv-lede { text-wrap: balance; }
+.walk__grid { display: grid; gap: 16px; }
+.walk__stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: #efece9; }
+.walk__open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.walk__shot { position: absolute; inset: 0; overflow: hidden; }
+.walk__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.walk__open:focus-visible { outline: 2px solid #111; outline-offset: -6px; }
+/* смена: оттенок «перекрашивает» комнату слева направо, новая комната открывается снизу. Без растворения */
+.walk__shot.is-tone { animation: walk-tone 1.1s cubic-bezier(.65, 0, .35, 1) both; }
+.walk__shot.is-room { animation: walk-room .95s cubic-bezier(.25, 1, .5, 1) both; }
+.walk__shot.is-room img { animation: walk-zoom 1.3s cubic-bezier(.25, 1, .5, 1) both; }
+@keyframes walk-tone { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes walk-room { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes walk-zoom { from { transform: scale(1.06); } to { transform: none; } }
+.walk__rooms { display: flex; gap: 8px; margin: 0 calc(var(--g) * -1); padding: 2px var(--g); overflow-x: auto; scrollbar-width: none; }
+.walk__rooms::-webkit-scrollbar { display: none; }
+.walk__rooms > * { flex: none; }
+.walk__styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.walk__style { position: relative; display: block; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #efece9; color: #111; font: inherit; text-align: left; cursor: pointer; }
+.walk__mini, .walk__mini img { display: block; width: 100%; height: 100%; }
+.walk__mini img { object-fit: cover; transition: scale 1s cubic-bezier(.16, 1, .3, 1); }
+.walk__style:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+/* имя оттенка — та же пилюля, что у комнат: белая, у выбранного чёрная */
+.walk__name { position: absolute; left: 6px; bottom: 6px; display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 999px; background: #fff; white-space: nowrap; transition: background-color .3s ease, color .3s ease; }
+.walk__style[aria-pressed="true"] .walk__name { background: #111; color: #fff; }
+.walk__name > span:last-child { display: inline-block; }
+.walk__name > span:last-child::first-letter { text-transform: uppercase; }
+.walk__dots { display: flex; flex: none; }
+.walk__dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+.walk__dots i + i { margin-left: -4px; }
+.walk__long { display: none; }
+.walk .walk__go { width: 100% !important; justify-content: space-between !important; }
+.walk__go > span { flex: none; font-size: .9em; transition: transform .25s ease; }
+@media (hover: hover) { .walk__go:hover > span { transform: translate(2px, -2px); } }
+@media (hover: hover) { .walk__style:hover .walk__mini img { scale: 1.04; } }
+@media (max-width: 599px) { .walk__name { left: 5px; bottom: 5px; gap: 5px; padding: 6px 8px 6px 6px; font-size: 14px; line-height: 1; } .walk__dots i { width: 12px; height: 12px; } }
+@media (min-width: 600px) { .walk__long { display: inline; } }
+@media (min-width: 600px) and (max-width: 1023px) { .walk__stage { aspect-ratio: 1; } .walk .walk__go { width: auto !important; justify-self: start; } }
+@media (min-width: 1024px) {
+  /* сетка главной: поле --gutter, четыре колонки, шаг 33. Кадр — три колонки; оттенки, вводный текст и кнопка — ровно четвёртая */
+  .walk { --gap: calc(33 * var(--d)); --col: calc((100% - 3 * var(--gap)) / 4); --sh: max(360px, min(calc(780 * var(--d)), calc(100svh - 180px - 200 * var(--d)))); padding: max(140px, calc(200 * var(--d))) var(--gutter) 0; }
+  .walk .iv-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: var(--gap); }
+  .walk .iv-head h2 { grid-column: 1; }
+  .walk .iv-head, .walk__grid { grid-template-columns: minmax(0, 1fr) var(--col); }
+  .walk .iv-lede { width: auto; }
+  .walk__grid { gap: calc(24 * var(--d)) var(--gap); }
+  .walk__stage { aspect-ratio: auto; height: var(--sh); }
+  .walk__styles { grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(24 * var(--d)); height: var(--sh); }
+  .walk__style { aspect-ratio: auto; min-height: 0; }
+  .walk__name { left: calc(12 * var(--d)); bottom: calc(12 * var(--d)); padding: 8px 14px 8px 8px; gap: 8px; }
+  .walk__rooms { align-items: center; margin: 0; padding: 0; overflow: visible; }
+}
+/* «Заказать звонок» в шапке — круглая */
+.v3 .site-header .callback { border-radius: 999px !important; }
+@media (prefers-reduced-motion: reduce) { .walk__shot, .walk__shot img { animation: none !important; } .walk__mini img { transition: none; } }
+.walk-full { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #efece9; overflow: hidden; }
+.walk-full::backdrop { background: #efece9; }
+.walk-full[open] { animation: walk-in .8s cubic-bezier(.16, 1, .3, 1); }
+@keyframes walk-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+.walk-full iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.walk-full__close { position: absolute; z-index: 2; top: max(clamp(1rem, .5rem + 2.2vw, 4.375rem), env(safe-area-inset-top)); left: clamp(1rem, .5rem + 2.2vw, 4.375rem); height: 3rem; padding: 0 1.375rem 0 1rem; display: flex; align-items: center; gap: .5rem; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; background: rgba(34, 38, 35, .44); color: #fff; font: 400 1rem/1 var(--font, Onest), sans-serif; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: pointer; }
+.walk-full__close:hover { background: rgba(34, 38, 35, .66); }
+.walk-full__close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.walk-full__close svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
+@media (max-width: 760px) { .walk-full__close { height: 2.75rem; padding: 0 .9375rem 0 .75rem; font-size: .875rem; } }
+@media (prefers-reduced-motion: reduce) { .walk-full[open] { animation: none; } }

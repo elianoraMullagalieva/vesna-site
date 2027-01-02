@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="v3/css/v2.css?v=18">
   <link rel="stylesheet" href="v3/css/v3.css?v=70">
   <link rel="stylesheet" href="v3/css/kit.css?v=30">
-  <link rel="stylesheet" href="v5/css/walk.css?v=7">
+  <link rel="stylesheet" href="v5/css/progulka.css?v=1">
   <!-- первый экран пуст, пока GSAP не выставит начальные состояния; если библиотека не загрузилась — через 2,5 с показываем всё -->
   <script>(function(d){var m=(location.search.match(/[?&]msg=(ios|eli|real)/)||[])[1]||"real";d.classList.add("msg-"+m);if(/[?&]exit=plane/.test(location.search))d.classList.add("exit-plane")})(document.documentElement)</script>
   <!-- первый кадр — пустое небо: слои первого экрана скрыты до первой отрисовки, показывает их score.js (release) в начале анимации входа.
@@ -441,46 +441,26 @@
       </div>
     </section>
 
-    <!-- ===================== Блок 2b — Прогулка по квартире (v5) ===================== -->
-    <section class="walk" id="walk" data-bg="#ffffff" data-light data-seq aria-labelledby="walk-title">
-      <div class="iv-head">
-        <h2 class="t-h2" id="walk-title" data-lines style="--dl:0ms">Зайдите в&nbsp;квартиру,<br> <span class="nw">пока дом строится</span></h2>
-        <p class="iv-lede" data-a="fade" style="--dl:180ms">Три интерьера одной квартиры. Выберите оттенок и&nbsp;комнату и&nbsp;прогуляйтесь до&nbsp;самой набережной.</p>
+    <!-- ===================== Блок 2b — Прогулка по квартире (v5): одна квартира во весь экран, ходим по точкам ===================== -->
+    <section class="pg" id="walk" data-bg="#ffffff" data-light data-seq aria-labelledby="walk-title">
+      <div class="pg__view" data-pg-view>
+        <picture class="pg__shot"><source media="(max-aspect-ratio: 1/1)" srcset="v5/img/progulka/cherry-m.webp"><img src="v5/img/progulka/cherry.webp" srcset="v5/img/progulka/cherry-s.webp 1440w, v5/img/progulka/cherry.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Гостиная с&nbsp;библиотекой, за&nbsp;ней кухня и&nbsp;столовая" loading="lazy" decoding="async"></picture>
       </div>
-      <div class="walk__grid">
-        <div class="walk__stage" data-a="curtain">
-          <button class="walk__open" type="button" data-walk-open aria-label="Войти в 3D-квартиру">
-            <picture class="walk__shot"><source media="(max-width: 1023px)" srcset="v5/img/walk/living-cherry-m.webp"><img src="v5/img/walk/living-cherry.webp" width="1800" height="1200" alt="Гостиная, интерьер «Олива и вишня»" loading="lazy" decoding="async"></picture>
-          </button>
+      <div class="pg__head">
+        <h2 class="pg__title" id="walk-title" data-lines style="--dl:0ms">Зайдите в&nbsp;квартиру,<br> <span class="nw">пока дом строится</span></h2>
+        <p class="pg__lede" data-a="fade" style="--dl:180ms">Нажимайте на&nbsp;точки и&nbsp;гуляйте по&nbsp;комнатам до&nbsp;самой набережной. <span class="pg__more">Оттенок внизу меняет интерьер во&nbsp;всей квартире.</span></p>
+      </div>
+      <div class="pg__spots" data-pg-spots role="group" aria-label="Куда пойти"></div>
+      <div class="pg__bar">
+        <span class="pg__room" data-pg-room role="status">Гостиная</span>
+        <div class="pg__tones" role="group" aria-label="Интерьер квартиры">
+          <button class="pg__tone" type="button" data-tone="0" data-name="Олива и вишня" aria-pressed="true" aria-label="Интерьер «Олива и вишня»"><i style="--a:#77744c;--b:#5f3337"></i></button>
+          <button class="pg__tone" type="button" data-tone="1" data-name="Олива и пудра" aria-pressed="false" aria-label="Интерьер «Олива и пудра»"><i style="--a:#77744c;--b:#c9a294"></i></button>
+          <button class="pg__tone" type="button" data-tone="2" data-name="Олива и голубой" aria-pressed="false" aria-label="Интерьер «Олива и голубой»"><i style="--a:#77744c;--b:#8fa3ac"></i></button>
         </div>
-        <div class="walk__styles" role="group" aria-label="Интерьер" data-a="fade" style="--dl:260ms">
-          <button class="walk__style" type="button" data-style="cherry" aria-pressed="true" aria-label="Интерьер «Олива и вишня»">
-            <span class="walk__mini"><img src="v5/img/walk/living-cherry-s.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span>
-            <span class="walk__name t-s"><span class="walk__dots" aria-hidden="true"><i style="background:#77744c"></i><i style="background:#5f3337"></i></span><span><span class="walk__long">Олива и&nbsp;</span>вишня</span></span>
-          </button>
-          <button class="walk__style" type="button" data-style="powder" aria-pressed="false" aria-label="Интерьер «Олива и пудра»">
-            <span class="walk__mini"><img src="v5/img/walk/living-powder-s.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span>
-            <span class="walk__name t-s"><span class="walk__dots" aria-hidden="true"><i style="background:#77744c"></i><i style="background:#c9a294"></i></span><span><span class="walk__long">Олива и&nbsp;</span>пудра</span></span>
-          </button>
-          <button class="walk__style" type="button" data-style="blue" aria-pressed="false" aria-label="Интерьер «Олива и голубой»">
-            <span class="walk__mini"><img src="v5/img/walk/living-blue-s.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span>
-            <span class="walk__name t-s"><span class="walk__dots" aria-hidden="true"><i style="background:#77744c"></i><i style="background:#8fa3ac"></i></span><span><span class="walk__long">Олива и&nbsp;</span>голубой</span></span>
-          </button>
-        </div>
-        <div class="walk__rooms" role="group" aria-label="Комната" data-a="fade" style="--dl:320ms">
-          <button class="v2-pill" type="button" data-room="living" aria-pressed="true">Гостиная</button>
-          <button class="v2-pill" type="button" data-room="kitchen" aria-pressed="false">Кухня</button>
-          <button class="v2-pill" type="button" data-room="bedroom" aria-pressed="false">Спальня</button>
-          <button class="v2-pill" type="button" data-room="wardrobe" aria-pressed="false">Гардероб</button>
-          <button class="v2-pill" type="button" data-room="bath" aria-pressed="false">Ванная</button>
-        </div>
-        <button class="pill-btn pill-btn--dark walk__go" type="button" data-walk-open>Войти в&nbsp;3D-квартиру<span aria-hidden="true">↗</span></button>
+        <span class="pg__name" data-pg-name aria-hidden="true">Олива и&nbsp;вишня</span>
       </div>
     </section>
-    <dialog class="walk-full" id="walk-full" aria-label="Прогулка по квартире">
-      <div data-walk-frame></div>
-      <button class="walk-full__close" type="button" data-walk-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>На&nbsp;сайт</button>
-    </dialog>
 
     <!-- ===================== Блок 3 — Инфраструктура: галерея из четырёх кадров ===================== -->
     <section class="infra" id="infra" data-bg="#ffffff" data-light data-seq aria-labelledby="infra-title">
@@ -1116,7 +1096,7 @@
   <!-- Версия 3: вся анимация — GSAP 3 + ScrollTrigger (ТЗ «4 · На верстку»), партитура блоков — js/score.js -->
   <script src="v5/js/vendor/gsap.min.js" defer></script>
   <script src="v5/js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="v5/js/walk.js?v=6" defer></script>
+  <script src="v5/js/progulka.js?v=1" defer></script>
   <script src="v3/js/score.js?v=41" defer></script>
 </body>
 </html>

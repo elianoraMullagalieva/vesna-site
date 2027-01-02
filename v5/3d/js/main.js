@@ -2,6 +2,7 @@ import * as THREE from 'three';
 const A = n => (window.__A && window.__A[n]) || 'data/' + n;
 const Q = new URLSearchParams(location.search), CAP = Q.has('capture'), $ = i => document.getElementById(i);
 const MOB = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
+const INL = Q.has('inline') ? await import('./inline.js') : null; let WALK = null; // прогулка по точкам прямо в блоке сайта, см. inline.js
 if (CAP) document.documentElement.classList.add('capture');
 const F = 27.2, V = (x, y, z) => new THREE.Vector3(x, y, z), lin = h => new THREE.Color(h);
 const SUN = V(.52, .40, -.74).normalize();
@@ -299,15 +300,18 @@ function step(dt) {
   if (tween) { tween.t += dt / tween.d; const k = Math.min(1, tween.t); T = goal = k >= 1 ? tween.to : w2t(tween.a + (tween.b - tween.a) * ease(k)); if (k >= 1) tween = null; }
   else if (playing) { let v = 1; for (const s of STOPS) v = Math.min(v, .42 + Math.abs(T - s[1]) * .5); T = goal = w2t(Math.min(WE, t2w(T) + dt * v)); if (T >= END - .06) setPlay(false); }
   else { const o = T; T += (goal - T) * Math.min(1, dt * 3.2); if (Math.abs(T - o) > .002) { ty *= 1 - Math.min(1, dt * 2.5); tp *= 1 - Math.min(1, dt * 2.5); } }
-  U.uT.value += dt; for (const m of movers) m(U.uT.value, dt); for (const q of fades) q[0].lerp(q[1], Math.min(1, dt * 5)); pose(dt); cam.updateMatrixWorld(); sunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse); label();
+  U.uT.value += dt; for (const m of movers) m(U.uT.value, dt); for (const q of fades) q[0].lerp(q[1], Math.min(1, dt * 5)); WALK && !planOn ? WALK.pose(dt) : pose(dt); cam.updateMatrixWorld(); sunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse); label();
   if (planOn) for (const { b, p } of pins) { L.copy(p).project(cam); b.style.transform = `translate(${(L.x + 1) / 2 * innerWidth}px,${(1 - L.y) / 2 * innerHeight}px) translate(-50%,-50%)`; } }
-const pc = p => $('pc').textContent = `Открываем двери, ${Math.round(p)}\u00a0%`, rest = () => new Promise(r => setTimeout(r, 16)); // пауза, чтобы страница не замирала
+const say100 = p => { if (INL && parent.walkHost) parent.walkHost.load(p); }, pc = p => (say100(p), 0) || ($('pc').textContent = `Открываем двери, ${Math.round(p)}\u00a0%`), rest = () => new Promise(r => setTimeout(r, 16)); // пауза, чтобы страница не замирала
 const ti = setInterval(() => pc(done / jobs.length * 60), 80);
 (async () => { let n = -1; while (n !== jobs.length) { n = jobs.length; await Promise.all(jobs); } clearInterval(ti); pc(60); await rest(); { const i = Math.min(7, Math.max(0, +(Q.get('style') || 1) - 1)); setStyle(i, true); $('styn').textContent = STYLES[i][0]; } if (Q.has('embed')) document.documentElement.classList.add('embed'); if (Q.has('t')) T = goal = +Q.get('t'); if (Q.has('plan')) setPlan(true);
+  if (INL) { WALK = INL.walker({ THREE, cam, F, spline, t2w, w2t, seekT: t => { T = goal = t; }, basePose: pose, calm: RED }); document.documentElement.classList.add('inline'); if (Q.has('at')) WALK.place(Q.get('at')); }
   { const v = OUT.visible; OUT.visible = true; try { await Promise.race([R.compileAsync(S, cam), new Promise(r => setTimeout(r, 6000))]); } catch (e) { console.warn(e); } OUT.visible = v; } pc(75); await rest();
   // отражения снимаем один раз из центра каждой комнаты
   const vis = OUT.visible; OUT.visible = true; R.shadowMap.needsUpdate = true; const tm = R.toneMapping; R.toneMapping = THREE.NoToneMapping; for (const [i, r] of RM.entries()) { const c = new THREE.CubeCamera(.05, 1500, envs[i]); c.position.copy(r[2]).add(V(0, F, 0)); S.add(c); c.update(R, S); S.remove(c); pc(75 + 24 * (i + 1) / RM.length); await rest(); } R.toneMapping = tm; envs.forEach((e, i) => IU['e' + i].value = e.texture); IU.uOn.value = 1; OUT.visible = vis;
   step(.016); R.render(S, cam); pc(100); $('load').classList.add('done'); window.ready = true; window.dbg = { S, R, cam, sun, THREE, stat: () => R.info.render };
   window.next = (t, d) => w2t(Math.min(WE, t2w(t) + d)); window.seek = (t, dt = 1 / 30) => { T = goal = t; tween = null; step(dt); R.render(S, cam); };
   setTimeout(() => { ['p', 'b'].forEach(k => { ['rug_', 'arta_', 'artb_', 'mar_', 'str_'].forEach(n => tx(n + k)); FT['flw_' + k] ||= tex('flw_' + k + '.png', { clamp: 1 }); }); if (SHOW > 3) ['rug4', 'rug5', 'checker2', 'checker3', 'mdark', 'mblue', 'rug2', 'rug3'].forEach(tx); }, 1500);
-  if (CAP) return; let last = performance.now(), acc = 0, fr = 0; const loop = now => { const dt = Math.min(.05, (now - last) / 1000); acc += now - last; fr++; last = now; if (fr === 40) { const ms = acc / fr; if (ms > 24 && DPR > .8 && document.visibilityState === 'visible') { DPR = Math.max(.8, DPR * .82); R.setPixelRatio(DPR); size(); } fr = acc = 0; } step(dt); R.render(S, cam); requestAnimationFrame(loop); }; requestAnimationFrame(loop); })();
+  if (INL) window.walk = Object.assign(WALK, { style: (i, now) => { fades.length = 0; setStyle(i, now); }, setPlan: v => { setPlan(v); WALK.plan = v; }, spin: d => { orbT += d; }, rooms: () => pins.map(({ b, p }) => { L.copy(p).project(cam); return { name: b.firstChild.textContent, x: (L.x + 1) / 2, y: (1 - L.y) / 2 }; }), draw: () => { step(0); R.render(S, cam); return R.domElement; } });
+  if (INL && parent.walkHost) parent.walkHost.ready(window.walk);
+  if (CAP) return; let last = performance.now(), acc = 0, fr = 0; const loop = now => { if (WALK && !WALK.on) { last = now; fr = acc = 0; requestAnimationFrame(loop); return; } const dt = Math.min(.05, (now - last) / 1000); acc += now - last; fr++; last = now; if (fr === 40) { const ms = acc / fr; if (ms > 24 && DPR > .8 && document.visibilityState === 'visible') { DPR = Math.max(.8, DPR * .82); R.setPixelRatio(DPR); size(); } fr = acc = 0; } step(dt); R.render(S, cam); if (WALK && WALK.onframe) WALK.onframe(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); })();

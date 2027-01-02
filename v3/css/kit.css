@@ -645,3 +645,15 @@ html.msg-real.v3 body .msg.msg, .v3 body .ios-note.ios-note { border: 1px solid 
 
 /* «Заказать звонок» в шапке — круглая (Элианора, 30.12); остальные кнопки остаются с радиусом 2 */
 .v3 .site-header .callback { border-radius: var(--k-r-pill) !important; }
+
+/* камера стройки на телефоне: «Корпус 1 · 11 из 24 этажей» стоит над кнопками, а не под ними; кнопки — в одну строку на ширину кадра */
+@media (max-width: 767.98px) {
+  .v3 .cs-cam .cs-cams { left: 20px; right: 20px; bottom: 20px; gap: 6px; }
+  .v3 .cs-cam .cs-cams button { flex: 1 1 auto; padding: 8px 6px !important; font-size: 14px !important; white-space: nowrap; }
+  .v3 .cs-cam .cs-cap { left: 20px; bottom: 68px !important; }
+}
+@media (max-width: 369.98px) {
+  .v3 .cs-cam .cs-cams { left: 12px; right: 12px; gap: 4px; }
+  .v3 .cs-cam .cs-cap { left: 14px; }
+  .v3 .cs-cam .cs-cams button { padding: 8px 4px !important; font-size: 13px !important; }
+}
